@@ -25,7 +25,7 @@ public class ErrorMessage
         FailureReason = Environment.NewLine + e.Message;
 
         // Retrieves the stack trace from the exception.
-        StackTrace = e.StackTrace;
+        StackTrace = e.StackTrace ?? string.Empty;
     }
 
     /// <summary>

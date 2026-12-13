@@ -18,7 +18,7 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
     /// <summary>
     /// Property representing the expected value for comparison
     /// </summary>
-    public object Expected { get; set; }
+    public object? Expected { get; set; }
 
     /// <summary>
     /// Property representing the actual value for comparison
@@ -32,7 +32,7 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
     /// <param name="message"></param>
     /// <param name="nullValueHandling"></param>
     /// <param name="formatting"></param>
-    public void Equals(object expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented)
+    public void Equals(object? expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented)
     {
         Expected = expected; // Update the expected value
         AreEqual(message, nullValueHandling, formatting); // Perform equality check
@@ -88,7 +88,7 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
     {
         var expected = Expected;
         var stringFromActual = Actual.GetJsonFromObject(formatting: formatting);
-        var stringFromExpected = expected.GetJsonFromObject(formatting: formatting);
+        var stringFromExpected = expected?.GetJsonFromObject(formatting: formatting) ?? "null";
 
         try
         {
@@ -97,13 +97,13 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
             var description = new StringBuilder()
                 .AppendLine()
                 .AppendLine($"{count}. ASSERTION: Checking Objects are equal for '{message}'")
-                .AppendLine($"Expected: {expected.GetJsonFromObject(formatting: formatting)}")
+                .AppendLine($"Expected: {expected?.GetJsonFromObject(formatting: formatting) ?? "null"}")
                 .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: formatting)}");
 
             Logging.Write(description.ToString());
 
             // Trim whitespace and compare actual and expected strings
-            var expectedString = expected.GetJsonFromObject(formatting: formatting);
+            var expectedString = expected?.GetJsonFromObject(formatting: formatting) ?? "null";
             var actualString = Actual.GetJsonFromObject(formatting: formatting);
 
             expectedString = expectedString.Trim();
@@ -164,7 +164,7 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
     }
 
     // Method to find differences between two JTokens (JSON objects)
-    private static JObject FindDiff(JToken currentParam, JToken modelParam)
+    private static JObject FindDiff(JToken? currentParam, JToken? modelParam)
     {
         var diff = new JObject();
 
@@ -173,14 +173,31 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
             return diff; // Return empty object if no differences are found
         }
 
+        if (currentParam is null)
+        {
+            diff["-"] = modelParam;
+            return diff;
+        }
+
+        if (modelParam is null)
+        {
+            diff["+"] = currentParam;
+            return diff;
+        }
+
         // ReSharper disable once SwitchStatementHandlesSomeKnownEnumValuesWithDefault
         switch (currentParam.Type)
         {
             case JTokenType.Object:
                 // Find differences in JSON objects
-                var currentObj = currentParam as JObject;
-                var modelObj = modelParam as JObject;
-                var addedKeys = currentObj!.Properties().Select(c => c.Name).Except(modelObj!.Properties().Select(c => c.Name)).ToList();
+                if (currentParam is not JObject currentObj || modelParam is not JObject modelObj)
+                {
+                    diff["+"] = currentParam;
+                    diff["-"] = modelParam;
+                    break;
+                }
+
+                var addedKeys = currentObj.Properties().Select(c => c.Name).Except(modelObj.Properties().Select(c => c.Name)).ToList();
                 var removedKeys = modelObj.Properties().Select(c => c.Name).Except(currentObj.Properties().Select(c => c.Name)).ToList();
                 var unchangedKeys = currentObj.Properties().Where(c => JToken.DeepEquals(c.Value, modelParam[c.Name])).Select(c => c.Name);
 
@@ -209,9 +226,14 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
             case JTokenType.Array:
                 {
                     // Find differences in JSON arrays
-                    var current = currentParam as JArray;
-                    var model = modelParam as JArray;
-                    var plus = new JArray(current!.Except(model!, new JTokenEqualityComparer()));
+                if (currentParam is not JArray current || modelParam is not JArray model)
+                {
+                    diff["+"] = currentParam;
+                    diff["-"] = modelParam;
+                    break;
+                }
+
+                var plus = new JArray(current.Except(model, new JTokenEqualityComparer()));
                     var minus = new JArray(model.Except(current, new JTokenEqualityComparer()));
 
                     if (plus.HasValues)

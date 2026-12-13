@@ -14,7 +14,7 @@ public class AssertionsStrings(string actual, BaseLog logging) : IAssertionsStri
     /// <summary>
     /// Gets or sets the expected string value for assertions.
     /// </summary>
-    public string Expected { get; set; }
+    public string Expected { get; set; } = string.Empty;
 
     /// <summary>
     /// Gets the actual string value to be validated.

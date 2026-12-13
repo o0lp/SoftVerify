@@ -8,12 +8,12 @@ public class BaseConsoleLog
     /// <summary>
     /// Gets or sets the log message associated with this entry.
     /// </summary>
-    public string Message { get; set; }
+    public string Message { get; set; } = string.Empty;
 
     /// <summary>
     /// Gets the error details associated with this log entry (if any).
     /// </summary>
-    public ErrorMessage Error { get; }
+    public ErrorMessage? Error { get; }
 
     /// <summary>
     /// Gets the logging level indicating the severity or type of the log entry.
@@ -23,7 +23,7 @@ public class BaseConsoleLog
     /// <summary>
     /// Gets additional information related to the log entry.
     /// </summary>
-    public string AdditionalInfo { get; }
+    public string AdditionalInfo { get; } = string.Empty;
 
     /// <summary>
     /// Gets the date and time when the log entry was created.

@@ -13,7 +13,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging) :
     /// <summary>
     /// Gets or sets the expected collection of string lists for assertion comparison.
     /// </summary>
-    public List<List<string>> Expected { get; set; }
+    public List<List<string>> Expected { get; set; } = [];
 
     /// <summary>
     /// Gets the actual collection of string lists for assertion comparison.

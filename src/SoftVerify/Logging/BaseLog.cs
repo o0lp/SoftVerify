@@ -398,7 +398,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
                     .Append(errorNum);
 
                 WriteLine(message.ToString(), false);
-                WriteLine(errorEntry.Error.FailureReason, false);
+                WriteLine(errorEntry.Error?.FailureReason ?? string.Empty, false);
                 errorNum++;
             });
     }
@@ -422,7 +422,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
                     .Append(failNumber);
                 WriteLine(message.ToString(), false);
                 WriteLine(failEntry.Message, false);
-                WriteLine(failEntry.Error.FailureReason, false);
+                WriteLine(failEntry.Error?.FailureReason ?? string.Empty, false);
                 failNumber++;
             });
     }

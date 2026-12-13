@@ -18,7 +18,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging) : IAssertions
     /// <summary>
     /// Gets or sets the expected list of strings for assertion comparison.
     /// </summary>
-    public List<string> Expected { get; set; }
+    public List<string> Expected { get; set; } = [];
 
     /// <summary>
     /// Verifies that the actual value matches one of the expected values in the provided list.

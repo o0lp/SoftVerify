@@ -5,7 +5,7 @@
 /// </summary>
 public class TestLogs
 {
-    private static BaseLog _log;
+    private static BaseLog _log = new([]);
 
     /// <summary>
     /// Gets or sets the shared base log instance.

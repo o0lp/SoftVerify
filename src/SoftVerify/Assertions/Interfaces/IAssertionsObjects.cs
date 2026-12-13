@@ -13,7 +13,7 @@ public interface IAssertionsObjects
     /// <summary>
     /// Gets the expected value in the assertion.
     /// </summary>
-    object Expected { get; }
+    object? Expected { get; }
 
     /// <summary>
     /// Gets the actual value being compared in the assertion.
@@ -29,7 +29,7 @@ public interface IAssertionsObjects
     /// <param name="message">A descriptive message for the assertion.</param>
     /// <param name="nullValueHandling">Specifies how null values are handled during JSON comparison. Default is <see cref="NullValueHandling.Ignore"/>.</param>
     /// <param name="formatting">Specifies the formatting style for JSON output. Default is <see cref="Formatting.Indented"/>.</param>
-    void Equals(object expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented);
+    void Equals(object? expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented);
 
     /// <summary>
     /// Asserts that the provided object is null.
