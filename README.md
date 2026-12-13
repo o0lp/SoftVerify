@@ -10,7 +10,7 @@ Both packages currently target .NET 10.
 
 ## Usage
 
-For MSTest, install both `SoftVerify` and `SoftVerify.MSTest`. Create a separate `BaseLog` per test, run assertions against it, then check the collected results at the end of the test.
+For MSTest, install both `SoftVerify` and `SoftVerify.MSTest`. Create a separate `BaseLog` per test, run assertions against it, then check the collected results at the end of the test. By default, failed assertions are recorded and execution continues. Pass `failHard: true` to a `Verify` overload to throw `SoftAssertionException` immediately when that assertion fails.
 
 ```csharp
 using SoftVerify.Assertions;

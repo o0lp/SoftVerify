@@ -5,7 +5,7 @@
 /// Provides methods to verify expected and actual HTTP status codes
 /// with detailed logging functionality.
 /// </summary>
-public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging) : IAssertionsStatusCodes
+public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool failHard = false) : IAssertionsStatusCodes
 {
     /// <summary>
     /// Property for logging mechanism used to record assertion results.
@@ -34,7 +34,7 @@ public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging) : IAs
             Logging.Pass(message, $"Status code is {Actual} for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected status code {expected} but was {Actual}"), true);
+            Logging.Fail(message, new ErrorMessage($"Expected status code {expected} but was {Actual}"), true, failHard);
         }
     }
 }

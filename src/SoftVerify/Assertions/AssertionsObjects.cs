@@ -6,7 +6,7 @@ namespace SoftVerify.Assertions;
 /// <summary>
 /// Provides structural assertions for object values.
 /// </summary>
-public class AssertionsObjects(object? actual, BaseLog logging) : IAssertionsObjects
+public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = false) : IAssertionsObjects
 {
     /// <summary>
     /// Gets the logging mechanism used to record assertion results.
@@ -45,7 +45,7 @@ public class AssertionsObjects(object? actual, BaseLog logging) : IAssertionsObj
                 .AppendLine(expectedJson)
                 .AppendLine("Actual:")
                 .AppendLine(actualJson);
-            Logging.Fail(message, new ErrorMessage(failure.ToString()), true);
+            Logging.Fail(message, new ErrorMessage(failure.ToString()), true, failHard);
         }
     }
 
@@ -60,7 +60,7 @@ public class AssertionsObjects(object? actual, BaseLog logging) : IAssertionsObj
             Logging.Pass(message, $"Value is null for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected value to be null but was '{Actual}'"), true);
+            Logging.Fail(message, new ErrorMessage($"Expected value to be null but was '{Actual}'"), true, failHard);
         }
     }
 }

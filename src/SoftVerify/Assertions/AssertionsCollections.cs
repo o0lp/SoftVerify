@@ -3,7 +3,7 @@
 /// <summary>
 /// Provides assertion methods for comparing collections of string lists and logs assertion results.
 /// </summary>
-public class AssertionsCollections(List<List<string>> actual, BaseLog logging) : IAssertionsCollections
+public class AssertionsCollections(List<List<string>> actual, BaseLog logging, bool failHard = false) : IAssertionsCollections
 {
     /// <summary>
     /// Gets the logging mechanism used to record assertion results and errors.
@@ -54,7 +54,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging) :
             Logging.Pass(message, $"Collections are equal for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage("String collections differ in dimensions or values."), true);
+            Logging.Fail(message, new ErrorMessage("String collections differ in dimensions or values."), true, failHard);
         }
     }
 }

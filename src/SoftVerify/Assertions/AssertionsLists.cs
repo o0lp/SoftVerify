@@ -3,7 +3,7 @@
 /// <summary>
 /// Class for handling assertion logic between two lists of strings.
 /// </summary>
-public class AssertionsLists(List<string> actual, BaseLog logging) : IAssertionsLists
+public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard = false) : IAssertionsLists
 {
     /// <summary>
     /// Gets the logging mechanism used to record assertion results and errors.
@@ -63,7 +63,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging) : IAssertions
             Logging.Pass(message, $"Lists are equal for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage("String lists are not equal."), true);
+            Logging.Fail(message, new ErrorMessage("String lists are not equal."), true, failHard);
         }
     }
 

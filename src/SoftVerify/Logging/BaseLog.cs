@@ -311,7 +311,7 @@ public class BaseLog
     /// <param name="msg">The message to log.</param>
     /// <param name="error">The associated error.</param>
     /// <param name="isAssertion">If log is from assertion.</param>
-    public void Fail(string msg, ErrorMessage error, bool isAssertion)
+    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
         var message = new StringBuilder();
         message.Append("FAILED:");
@@ -319,6 +319,11 @@ public class BaseLog
         WriteLine(message.ToString(), false);
         var line = new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion);
         AddEntry(line);
+
+        if (failHard)
+        {
+            throw new SoftAssertionException([line]);
+        }
     }
 
     /// <summary>

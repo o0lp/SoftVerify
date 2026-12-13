@@ -3,7 +3,7 @@
 /// <summary>
 /// Provides assertion methods for integer values and logs assertion results.
 /// </summary>
-public class AssertionsIntegers(int actual, BaseLog logging) : IAssertionsIntegers
+public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = false) : IAssertionsIntegers
 {
     /// <summary>
     /// Gets the logging mechanism used to record assertion results and errors.
@@ -52,7 +52,7 @@ public class AssertionsIntegers(int actual, BaseLog logging) : IAssertionsIntege
             Logging.Pass(message, $"Actual and expected values satisfy the assertion for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")}'{Expected}' but was '{Actual}'"), true);
+            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard);
         }
     }
 }
