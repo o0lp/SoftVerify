@@ -1,4 +1,6 @@
-﻿namespace SoftVerify.Assertions;
+﻿using SoftVerify.Extensions;
+
+namespace SoftVerify.Assertions;
 
 /// <summary>
 /// Provides assertion methods for comparing collections of string lists and logs assertion results.
@@ -46,8 +48,8 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging) :
             var description = new StringBuilder()
                 .AppendLine()
                 .AppendLine($"{count}. ASSERTION: Checking Collections Are Equal for '{message}'")
-                .AppendLine($"Expected: {Expected.GetJsonFromModel(formatting: Formatting.None)}")
-                .AppendLine($"Actual: {Actual.GetJsonFromModel(formatting: Formatting.None)}")
+                .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
+                .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}")
                 .ToString();
 
             // Log the description of the assertion process.
@@ -79,8 +81,8 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging) :
             // Handle assertion failure due to mismatched values and log the failure.
             var failMessage = new StringBuilder()
                 .AppendLine("Actual and Expected are not equal")
-                .AppendLine($"Expected: {Expected.GetJsonFromModel(formatting: Formatting.None)}")
-                .AppendLine($"Actual: {Actual.GetJsonFromModel(formatting: Formatting.None)}");
+                .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
+                .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
             var errorMessage = new ErrorMessage(failMessage.ToString());
 
             Logging.Fail(message, errorMessage, true);
@@ -89,8 +91,8 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging) :
             // Handle exception when collections are empty or have fewer items and log the details.
             var failMessage = new StringBuilder()
                 .AppendLine("One of the collections has less items or is empty")
-                .AppendLine($"Expected: {Expected.GetJsonFromModel(formatting: Formatting.None)}")
-                .AppendLine($"Actual: {Actual.GetJsonFromModel(formatting: Formatting.None)}");
+                .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
+                .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
             var errorMessage = new ErrorMessage(failMessage.ToString());
 
             Logging.Fail(message, errorMessage, true);

@@ -65,9 +65,9 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     /// <summary>
     /// Writes log entries to a file in the "automation/Reporting" directory with a timestamped filename (synchronous).
     /// </summary>
-    public void DisposeBaseLog()
+    public void DisposeBaseLog(bool enableOutputLogs)
     {
-        if (DomainSettings.ENABLE_OUTPUT_LOGS)
+        if (enableOutputLogs)
         {
             GenerateBaseLogOutputAsync().ConfigureAwait(false).GetAwaiter().GetResult();
         } else
@@ -79,9 +79,9 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     /// <summary>
     /// Writes log entries to a file in the "automation/Reporting" directory with a timestamped filename (asynchronous).
     /// </summary>
-    public async Task DisposeBaseLogAsync()
+    public async Task DisposeBaseLogAsync(bool enableOutputLogs)
     {
-        if (DomainSettings.ENABLE_OUTPUT_LOGS)
+        if (enableOutputLogs)
         {
             await GenerateBaseLogOutputAsync();
         } else
@@ -275,7 +275,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
             .Append("ERROR:")
             .Append(error.FailureReason);
 
-        if (!error.StackTrace.IsNullOrEmpty())
+        if (!string.IsNullOrEmpty(error.StackTrace))
         {
             message
                 .Append("Stack Trace:")
@@ -299,7 +299,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
             .Append("ERROR:")
             .Append(error.FailureReason);
 
-        if (!error.StackTrace.IsNullOrEmpty())
+        if (!string.IsNullOrEmpty(error.StackTrace))
         {
             message
                 .Append("Stack Trace:")
@@ -324,7 +324,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
             .Append("ERROR:")
             .Append(error.FailureReason);
 
-        if (!error.StackTrace.IsNullOrEmpty())
+        if (!string.IsNullOrEmpty(error.StackTrace))
         {
             message
                 .Append("Stack Trace:")
@@ -383,6 +383,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
 
         LogEntries
             .Where(errorEntry => errorEntry.LogLevel == LogLevel.Error)
+            .ToList()
             .ForEach(errorEntry =>
             {
                 message
@@ -406,6 +407,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
 
         LogEntries
             .Where(failEntry => failEntry.LogLevel == LogLevel.Fail)
+            .ToList()
             .ForEach(failEntry =>
             {
                 message

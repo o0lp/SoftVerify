@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SoftVerify")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3abdae06bd0d877d46f3d17befde7e38db4644fb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bdb3df72f891b5002ca5c6c28c970ebf3ead96a8")]
 [assembly: System.Reflection.AssemblyProductAttribute("SoftVerify")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SoftVerify")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -37,7 +37,7 @@ public class AssertionsBool(bool actual, BaseLog logging) : IAssertionsBool
                     .AppendLine($"Actual Value: {ActualValue.ToString().ToLower()}");
 
                 Logging.Write(description.ToString());
-                ActualValue.Should().BeTrue();
+                Assert.IsTrue(ActualValue, $"Expected the value to be True but was {ActualValue}");
                 Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
             } catch (AssertFailedException)
             {
@@ -71,7 +71,7 @@ public class AssertionsBool(bool actual, BaseLog logging) : IAssertionsBool
                 .AppendLine($"Actual Value: {ActualValue.ToString().ToLower()}");
 
             Logging.Write(description.ToString());
-            ActualValue.Should().BeFalse();
+            Assert.IsFalse(ActualValue, $"Expected the value to be False but was {ActualValue}");
             Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
         } catch (AssertFailedException)
         {
