@@ -1,7 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Newtonsoft.Json;
-
-namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.Assertions;
 
 /// <summary>
 /// Class for handling assertion logic between two lists of strings.

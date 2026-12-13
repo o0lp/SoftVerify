@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.Assertions;
 
 /// <summary>
 /// Provides assertion methods for integer values and logs assertion results.

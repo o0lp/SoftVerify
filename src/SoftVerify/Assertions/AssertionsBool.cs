@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.Assertions;
 
 /// <summary>
 /// Provides assertion methods for boolean values and logs assertion results.

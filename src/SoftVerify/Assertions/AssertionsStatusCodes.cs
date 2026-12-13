@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.Assertions;
 
 /// <summary>
 /// Class for asserting HTTP status codes.

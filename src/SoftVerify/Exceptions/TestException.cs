@@ -1,6 +1,4 @@
 ﻿#nullable enable
-using SoftVerify.Exceptions;
-
 namespace SoftVerify.Exceptions;
 
 /// <summary>

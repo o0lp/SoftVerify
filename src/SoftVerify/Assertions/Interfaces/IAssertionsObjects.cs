@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-
-namespace SoftVerify.Assertions.Interfaces;
+﻿namespace SoftVerify.Assertions.Interfaces;
 
 /// <summary>
 /// Defines an interface for assertion objects used for comparing expected and actual values.

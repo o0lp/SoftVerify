@@ -1,8 +1,4 @@
-﻿using SoftVerify.Assertions.Interfaces;
-using SoftVerify.Logging;
-using System.Net;
-
-namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.Assertions;
 
 /// <summary>
 /// Provides static assertion methods for verifying different data types.
