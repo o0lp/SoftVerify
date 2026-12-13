@@ -7,9 +7,10 @@
     <UseVSTest>true</UseVSTest>
   </PropertyGroup>
 
-  <ItemGroup>    
-	  <ProjectReference Include="..\SoftVerify\SoftVerify.csproj" />
-	  <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
+  <ItemGroup>
+    <ProjectReference Include="..\SoftVerify\SoftVerify.csproj" />
+    <PackageReference Include="MSTest.TestFramework" />
+    <PackageReference Include="Newtonsoft.Json" />
   </ItemGroup>
 
 </Project>
