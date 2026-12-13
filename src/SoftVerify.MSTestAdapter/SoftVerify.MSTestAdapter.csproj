@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>1591</WarningsAsErrors>
+    <PackageId>SoftVerify.MSTest</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>o0lp</Authors>
+    <Description>MSTest integration for SoftVerify soft assertions.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/o0lp/SoftVerify</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/o0lp/SoftVerify</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>testing;assertions;mstest</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SoftVerify\SoftVerify.csproj" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Link="README.md" />
+  </ItemGroup>
+
+</Project>

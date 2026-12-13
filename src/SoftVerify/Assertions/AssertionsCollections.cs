@@ -32,73 +32,29 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging) :
     }
 
     /// <summary>
-    /// Checks if the actual collection is equal to the expected collection.
-    /// Logs assertion details and handles assertion, argument, and general exceptions.
+    /// Checks the nested string values and dimensions for exact equality.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    /// <exception cref="ArgumentException"></exception>
     private void AreEqual(string message)
     {
-        try
+        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
+        var description = new StringBuilder()
+            .AppendLine()
+            .AppendLine($"{count}. ASSERTION: Checking collections are equal for '{message}'")
+            .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
+            .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}")
+            .ToString();
+        Logging.Write(description);
+
+        var matches = Actual.Count == Expected.Count &&
+                      Actual.Zip(Expected).All(pair => pair.First.SequenceEqual(pair.Second, StringComparer.Ordinal));
+
+        if (matches)
         {
-            // Count the number of previous assertions for logging context.
-            var count = Logging.LogEntries.Count(x => x.IsAssertion) + 1;
-            var description = new StringBuilder()
-                .AppendLine()
-                .AppendLine($"{count}. ASSERTION: Checking Collections Are Equal for '{message}'")
-                .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
-                .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}")
-                .ToString();
-
-            // Log the description of the assertion process.
-            Logging.Write(description);
-
-            // Throw an exception if one of the collections is empty or has fewer items.
-            if (Actual.Count == 0 || Expected.Count == 0)
-            {
-                throw new ArgumentException("One of the collections is empty or has fewer items than the other!");
-            }
-
-            // Iterate through each cell in both collections to compare individual values.
-            foreach (var (item, i) in Actual.WithIndex())
-            {
-                foreach (var (_, j) in item.WithIndex())
-                {
-                    var actual = Actual[i][j].IsNullOrEmpty() ? "<Cell is empty>" : Actual[i][j];
-                    var expected = Expected[i][j].IsNullOrEmpty() ? "<Cell is empty>" : Expected[i][j];
-
-                    // Assert that the actual cell value matches the expected cell value.
-                    Assert.AreEqual(expected, actual, $"Expected and Actual values are not equal at cell [{i}][{j}]");
-                }
-            }
-
-            // Log successful assertion.
             Logging.Pass(message, $"Collections are equal for '{message}'", true);
-        } catch (AssertFailedException)
+        } else
         {
-            // Handle assertion failure due to mismatched values and log the failure.
-            var failMessage = new StringBuilder()
-                .AppendLine("Actual and Expected are not equal")
-                .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
-                .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
-            var errorMessage = new ErrorMessage(failMessage.ToString());
-
-            Logging.Fail(message, errorMessage, true);
-        } catch (ArgumentException)
-        {
-            // Handle exception when collections are empty or have fewer items and log the details.
-            var failMessage = new StringBuilder()
-                .AppendLine("One of the collections has less items or is empty")
-                .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
-                .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
-            var errorMessage = new ErrorMessage(failMessage.ToString());
-
-            Logging.Fail(message, errorMessage, true);
-        } catch (Exception e)
-        {
-            // Handle unexpected exceptions and log the error details.
-            var errorMessage = new ErrorMessage(e);
-            Logging.Error(message, errorMessage, true);
+            Logging.Fail(message, new ErrorMessage("String collections differ in dimensions or values."), true);
         }
     }
 }

@@ -12,7 +12,7 @@ public static class ObjectExtensions
         /// </summary>
         /// <param name="nullValueHandling">Specifies how null values are handled during serialization. Default is <see cref="NullValueHandling.Ignore"/>.</param>
         /// <param name="formatting">Specifies formatting options for the resulting JSON string. Default is <see cref="Formatting.Indented"/>.</param>
-        /// <returns>A JSON string representation of the object, or a message indicating failure if serialization is unsuccessful.</returns>
+        /// <returns>A JSON string representation of the object.</returns>
         public string GetJsonFromObject(
             NullValueHandling nullValueHandling = NullValueHandling.Ignore,
             Formatting formatting = Formatting.Indented)
@@ -30,17 +30,11 @@ public static class ObjectExtensions
             NullValueHandling nullValueHandling = NullValueHandling.Ignore,
             Formatting formatting = Formatting.Indented)
         {
-            try
-            {
-                return JsonConvert.SerializeObject(value, formatting,
-                    new JsonSerializerSettings
-                    {
-                        NullValueHandling = nullValueHandling
-                    });
-            } catch (Exception)
-            {
-                return "Unable to get json from object model";
-            }
+            return JsonConvert.SerializeObject(value, formatting,
+                new JsonSerializerSettings
+                {
+                    NullValueHandling = nullValueHandling
+                });
         }
     }
 }

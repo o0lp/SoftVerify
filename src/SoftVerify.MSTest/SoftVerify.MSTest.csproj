@@ -1,0 +1,15 @@
+﻿<Project Sdk="MSTest.Sdk/4.5.2">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseVSTest>true</UseVSTest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SoftVerify.MSTestAdapter\SoftVerify.MSTestAdapter.csproj" />
+    <ProjectReference Include="..\SoftVerify\SoftVerify.csproj" />
+  </ItemGroup>
+
+</Project>

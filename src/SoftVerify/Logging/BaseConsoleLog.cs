@@ -8,7 +8,7 @@ public class BaseConsoleLog
     /// <summary>
     /// Gets or sets the log message associated with this entry.
     /// </summary>
-    public string Message { get; set; } = string.Empty;
+    public string Message { get; } = string.Empty;
 
     /// <summary>
     /// Gets the error details associated with this log entry (if any).

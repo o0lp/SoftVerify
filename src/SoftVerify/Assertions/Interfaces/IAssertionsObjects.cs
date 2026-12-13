@@ -18,7 +18,7 @@ public interface IAssertionsObjects
     /// <summary>
     /// Gets the actual value being compared in the assertion.
     /// </summary>
-    object Actual { get; }
+    object? Actual { get; }
 
     /// <summary>
     /// Asserts that the expected and actual objects are equal.
@@ -27,8 +27,8 @@ public interface IAssertionsObjects
     /// </summary>
     /// <param name="expected">The expected object to compare against the actual value.</param>
     /// <param name="message">A descriptive message for the assertion.</param>
-    /// <param name="nullValueHandling">Specifies how null values are handled during JSON comparison. Default is <see cref="NullValueHandling.Ignore"/>.</param>
-    /// <param name="formatting">Specifies the formatting style for JSON output. Default is <see cref="Formatting.Indented"/>.</param>
+    /// <param name="nullValueHandling">Specifies how null values are handled during JSON comparison.</param>
+    /// <param name="formatting">Specifies the formatting style for JSON output.</param>
     void Equals(object? expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented);
 
     /// <summary>
@@ -36,7 +36,5 @@ public interface IAssertionsObjects
     /// Logs the result of the assertion, indicating whether the object is null as expected.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    /// <param name="nullValueHandling">Specifies how null values are handled during JSON comparison. Default is <see cref="NullValueHandling.Ignore"/>.</param>
-    /// <param name="formatting">Specifies the formatting style for JSON output. Default is <see cref="Formatting.Indented"/>.</param>
-    void IsNull(string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented);
+    void IsNull(string message);
 }

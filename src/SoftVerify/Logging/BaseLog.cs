@@ -3,15 +3,39 @@
 /// <summary>
 /// Provides base logging functionality for automation, including log entry management, output, and reporting.
 /// </summary>
-public class BaseLog(List<BaseConsoleLog> logEntries)
+public class BaseLog
 {
+    private readonly object _logEntriesLock = new();
+    private readonly List<BaseConsoleLog> _logEntries;
+    private readonly object _outputLock = new();
+    private readonly TextWriter _output;
     private readonly object _resultFilePathsLock = new();
     private readonly HashSet<string> _resultFilePaths = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// List to store the log entries.
+    /// Initializes a new log with optional initial entries and output writer.
     /// </summary>
-    public List<BaseConsoleLog> LogEntries = logEntries;
+    /// <param name="logEntries">Initial entries to copy into the log.</param>
+    /// <param name="output">The writer for console-style log output. Defaults to <see cref="Console.Out"/>.</param>
+    public BaseLog(IEnumerable<BaseConsoleLog>? logEntries = null, TextWriter? output = null)
+    {
+        _logEntries = logEntries is null ? [] : [.. logEntries];
+        _output = output ?? Console.Out;
+    }
+
+    /// <summary>
+    /// Gets a thread-safe snapshot of the log entries.
+    /// </summary>
+    public IReadOnlyList<BaseConsoleLog> LogEntries
+    {
+        get
+        {
+            lock (_logEntriesLock)
+            {
+                return [.. _logEntries];
+            }
+        }
+    }
 
     /// <summary>
     /// Retrieves the list of log entries.
@@ -19,7 +43,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     /// <returns>List of <see cref="BaseConsoleLog"/> objects.</returns>
     public List<BaseConsoleLog> GetLogEntries()
     {
-        return LogEntries;
+        return [.. LogEntries];
     }
 
     /// <summary>
@@ -151,9 +175,36 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     }
 
     /// <summary>
-    /// Gets the total count of log entries. Returns 0 if <see cref="LogEntries"/> is null.
+    /// Gets the total count of log entries.
     /// </summary>
-    public int Count => LogEntries?.Count ?? 0;
+    public int Count => LogEntries.Count;
+
+    /// <summary>
+    /// Gets the number of failed assertions in the log.
+    /// </summary>
+    public int FailCount => LogEntries.Count(entry => entry.LogLevel == LogLevel.Fail);
+
+    /// <summary>
+    /// Throws a <see cref="SoftAssertionException"/> containing every recorded failure.
+    /// Call this once at the end of a test to make accumulated soft failures fail the test.
+    /// </summary>
+    /// <exception cref="SoftAssertionException">The log contains one or more failed assertions.</exception>
+    public void ThrowIfFailed()
+    {
+        var failures = LogEntries.Where(entry => entry.LogLevel == LogLevel.Fail).ToArray();
+        if (failures.Length > 0)
+        {
+            throw new SoftAssertionException(failures);
+        }
+    }
+
+    private void AddEntry(BaseConsoleLog entry)
+    {
+        lock (_logEntriesLock)
+        {
+            _logEntries.Add(entry);
+        }
+    }
 
     /// <summary>
     /// Gets the count of log entries with the "Info" log level.
@@ -169,14 +220,6 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     public int ErrorCount
     {
         get { return LogEntries.Count(logRecord => logRecord.LogLevel == LogLevel.Error); }
-    }
-
-    /// <summary>
-    /// Gets the count of log entries with the "Fail" log level.
-    /// </summary>
-    public int FailCount
-    {
-        get { return LogEntries.Count(logRecord => logRecord.LogLevel == LogLevel.Fail); }
     }
 
     /// <summary>
@@ -196,9 +239,12 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     {
         if (addToLogEntries)
         {
-            LogEntries.Add(new BaseConsoleLog(message));
+            AddEntry(new BaseConsoleLog(message));
         }
-        Console.Write(message);
+        lock (_outputLock)
+        {
+            _output.Write(message);
+        }
     }
 
     /// <summary>
@@ -210,9 +256,12 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     {
         if (addToLogEntries)
         {
-            LogEntries.Add(new BaseConsoleLog(message));
+            AddEntry(new BaseConsoleLog(message));
         }
-        Console.WriteLine(message);
+        lock (_outputLock)
+        {
+            _output.WriteLine(message);
+        }
     }
 
     /// <summary>
@@ -222,7 +271,10 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     public void Info(string msg)
     {
         Write(msg);
-        Console.WriteLine();
+        lock (_outputLock)
+        {
+            _output.WriteLine();
+        }
     }
 
     /// <summary>
@@ -234,7 +286,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
         var message = new StringBuilder().Append($"WARNING: {msg}");
         WriteLine(message.ToString(), false);
         var line = new BaseConsoleLog(msg, LogLevel.Warning);
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>
@@ -250,7 +302,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
         message.Append(passReason);
         WriteLine(message.ToString(), false);
         var line = new BaseConsoleLog(msg, LogLevel.Pass, passReason, isAssertion);
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>
@@ -266,7 +318,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
         message.Append(error.FailureReason);
         WriteLine(message.ToString(), false);
         var line = new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion);
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>
@@ -292,7 +344,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
 
         var line = new BaseConsoleLog($"{msg} - {error.FailureReason}", LogLevel.Error, error, isAssertion);
 
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>
@@ -315,7 +367,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
         WriteLine(message.ToString(), false);
 
         var line = new BaseConsoleLog(error.FailureReason, LogLevel.Error, error, false);
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>
@@ -338,7 +390,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
         }
 
         WriteLine(message.ToString(), false);
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>
@@ -354,7 +406,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
             .ToString();
 
         WriteLine(message, false);
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>
@@ -370,7 +422,7 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
             .ToString();
 
         WriteLine(message, false);
-        LogEntries.Add(line);
+        AddEntry(line);
     }
 
     /// <summary>

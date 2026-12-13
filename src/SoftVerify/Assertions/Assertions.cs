@@ -19,7 +19,7 @@ public static class Assertions
     /// <param name="actual">The actual string value.</param>
     /// <param name="logging">The logging instance for assertion reporting.</param>
     /// <returns>An assertion object for string values.</returns>
-    public static IAssertionsStrings Verify(string actual, BaseLog logging) => new AssertionsStrings(actual, logging);
+    public static IAssertionsStrings Verify(string? actual, BaseLog logging) => new AssertionsStrings(actual, logging);
 
     /// <summary>
     /// Verifies if two integer values are equal using an assertion.
@@ -51,7 +51,7 @@ public static class Assertions
     /// <param name="actual">The actual dynamic object.</param>
     /// <param name="logging">The logging instance for assertion reporting.</param>
     /// <returns>An assertion object for dynamic objects.</returns>
-    public static IAssertionsObjects Verify(object actual, BaseLog logging) => new AssertionsObjects(actual, logging);
+    public static IAssertionsObjects Verify(object? actual, BaseLog logging) => new AssertionsObjects(actual, logging);
 
     /// <summary>
     /// Factory method for creating an instance of AssertionsStatusCodes.

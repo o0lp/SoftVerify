@@ -20,68 +20,27 @@ public class AssertionsBool(bool actual, BaseLog logging) : IAssertionsBool
     /// Logs the result and assertion context using the provided message.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    public void IsTrue(string message)
-    {
-        try
-        {
-            try
-            {
-                // Count the number of previous assertions for logging context
-                var count = Logging.LogEntries.Count(x => x.IsAssertion) + 1;
-                var description = new StringBuilder()
-                    .AppendLine()
-                    .AppendLine($"{count}. ASSERTION: Checking value is true for '{message}'")
-                    .AppendLine("Expected Value: true")
-                    .AppendLine($"Actual Value: {ActualValue.ToString().ToLower()}");
-
-                Logging.Write(description.ToString());
-                Assert.IsTrue(ActualValue, $"Expected the value to be True but was {ActualValue}");
-                Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
-            } catch (AssertFailedException)
-            {
-                // Log failure with error details if assertion fails
-                Logging
-                    .Fail(message, new ErrorMessage(new StringBuilder().AppendLine($"Expected the value to be True but was {ActualValue}").ToString()), true);
-            }
-        } catch (Exception e)
-        {
-            // Log unexpected errors during assertion
-            var errorMessage = new ErrorMessage(e);
-            Logging.Error(message, errorMessage, true);
-        }
-    }
+    public void IsTrue(string message) => RecordAssertion(true, message);
 
     /// <summary>
     /// Asserts that the actual boolean value is false.
     /// Logs the result and assertion context using the provided message.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    public void IsFalse(string message)
-    {
-        try
-        {
-            // Count the number of previous assertions for logging context
-            var count = Logging.LogEntries.Count(x => x.IsAssertion) + 1;
-            var description = new StringBuilder()
-                .AppendLine()
-                .AppendLine($"{count}. ASSERTION: Checking value is false for '{message}'")
-                .AppendLine("Expected Value: false")
-                .AppendLine($"Actual Value: {ActualValue.ToString().ToLower()}");
+    public void IsFalse(string message) => RecordAssertion(false, message);
 
-            Logging.Write(description.ToString());
-            Assert.IsFalse(ActualValue, $"Expected the value to be False but was {ActualValue}");
+    private void RecordAssertion(bool expected, string message)
+    {
+        var matches = ActualValue == expected;
+        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{expected}', actual '{ActualValue}' for '{message}'{Environment.NewLine}");
+
+        if (matches)
+        {
             Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
-        } catch (AssertFailedException)
+        } else
         {
-            // Log failure with error details if assertion fails
-            Logging.Fail(message,
-                new ErrorMessage(new StringBuilder().AppendLine($"Expected the value to be False but was {ActualValue}")
-                    .ToString()), true);
-        } catch (Exception e)
-        {
-            // Log unexpected errors during assertion
-            var errorMessage = new ErrorMessage(e);
-            Logging.Error(message, errorMessage, true);
+            Logging.Fail(message, new ErrorMessage($"Expected value to be {expected} but was {ActualValue}"), true);
         }
     }
 }
