@@ -25,16 +25,43 @@ public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool 
     /// <param name="message">A descriptive message for the assertion being performed.</param>
     public void Equals(HttpStatusCode expected, string message)
     {
-        var matches = Actual == expected;
-        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Checking status code for '{message}'{Environment.NewLine}Expected: {expected}{Environment.NewLine}Actual: {Actual}{Environment.NewLine}");
+        Record(Actual == expected, message, $"Expected status code {expected} but was {Actual}.");
+    }
 
-        if (matches)
+    /// <inheritdoc/>
+    public void IsSuccess(string message) => Record(IsStatusInRange(200, 299), message, $"Expected a 2xx success status but was {(int)Actual} ({Actual}).");
+
+    /// <inheritdoc/>
+    public void IsRedirection(string message) => Record(IsStatusInRange(300, 399), message, $"Expected a 3xx redirection status but was {(int)Actual} ({Actual}).");
+
+    /// <inheritdoc/>
+    public void IsClientError(string message) => Record(IsStatusInRange(400, 499), message, $"Expected a 4xx client-error status but was {(int)Actual} ({Actual}).");
+
+    /// <inheritdoc/>
+    public void IsServerError(string message) => Record(IsStatusInRange(500, 599), message, $"Expected a 5xx server-error status but was {(int)Actual} ({Actual}).");
+
+    /// <inheritdoc/>
+    public void IsInRange(HttpStatusCode minimum, HttpStatusCode maximum, string message)
+    {
+        if ((int)minimum > (int)maximum)
         {
-            Logging.Pass(message, $"Status code is {Actual} for '{message}'", true);
+            throw new ArgumentException("The minimum status code cannot be greater than the maximum status code.", nameof(minimum));
+        }
+
+        Record((int)Actual >= (int)minimum && (int)Actual <= (int)maximum, message,
+            $"Expected status code '{Actual}' to be in inclusive range [{minimum}, {maximum}].");
+    }
+
+    private bool IsStatusInRange(int minimum, int maximum) => (int)Actual >= minimum && (int)Actual <= maximum;
+
+    private void Record(bool passed, string message, string failureReason)
+    {
+        if (passed)
+        {
+            Logging.Pass(message, $"Status-code assertion passed for '{message}'.", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected status code {expected} but was {Actual}"), true, failHard);
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);
         }
     }
 }

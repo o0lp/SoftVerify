@@ -59,6 +59,48 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
         RecordResult(!string.IsNullOrEmpty(Actual), message, "not be null or empty");
     }
 
+    /// <summary>Asserts that the actual string starts with the expected value.</summary>
+    public void StartsWith(string expected, string message, bool ignoreCase = false)
+    {
+        ArgumentNullException.ThrowIfNull(expected);
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(Actual?.StartsWith(expected, comparison) == true, message, $"start with '{expected}'");
+    }
+
+    /// <summary>Asserts that the actual string ends with the expected value.</summary>
+    public void EndsWith(string expected, string message, bool ignoreCase = false)
+    {
+        ArgumentNullException.ThrowIfNull(expected);
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(Actual?.EndsWith(expected, comparison) == true, message, $"end with '{expected}'");
+    }
+
+    /// <summary>Asserts that the actual string does not contain the expected value.</summary>
+    public void DoesNotContain(string expected, string message, bool ignoreCase = false)
+    {
+        ArgumentNullException.ThrowIfNull(expected);
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(Actual?.Contains(expected, comparison) != true, message, $"not contain '{expected}'");
+    }
+
+    /// <summary>Asserts that the actual string matches the regular expression.</summary>
+    public void Matches(string pattern, string message, RegexOptions options = RegexOptions.None)
+    {
+        ArgumentNullException.ThrowIfNull(pattern);
+        Expected = pattern;
+        var matches = Actual is not null && Regex.IsMatch(Actual, pattern, options, TimeSpan.FromSeconds(1));
+        RecordResult(matches, message, $"match regular expression '{pattern}'");
+    }
+
+    /// <summary>Asserts that the actual string is null, empty, or consists only of whitespace.</summary>
+    public void IsNullOrWhiteSpace(string message) => RecordResult(string.IsNullOrWhiteSpace(Actual), message, "be null, empty, or whitespace");
+
+    /// <summary>Asserts that the actual string contains a non-whitespace character.</summary>
+    public void IsNotNullOrWhiteSpace(string message) => RecordResult(!string.IsNullOrWhiteSpace(Actual), message, "contain a non-whitespace character");
+
     private void RecordResult(bool passed, string message, string expectation)
     {
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;

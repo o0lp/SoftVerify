@@ -34,6 +34,40 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     /// <param name="message">The message to display if the values do not match.</param>
     public void DoesNotEqual(int expected, string message) => RecordResult(expected, message, shouldEqual: false);
 
+    /// <inheritdoc/>
+    public void IsGreaterThan(int expected, string message) => RecordComparison(Actual > expected, expected, message, "greater than");
+
+    /// <inheritdoc/>
+    public void IsGreaterThanOrEqualTo(int expected, string message) => RecordComparison(Actual >= expected, expected, message, "greater than or equal to");
+
+    /// <inheritdoc/>
+    public void IsLessThan(int expected, string message) => RecordComparison(Actual < expected, expected, message, "less than");
+
+    /// <inheritdoc/>
+    public void IsLessThanOrEqualTo(int expected, string message) => RecordComparison(Actual <= expected, expected, message, "less than or equal to");
+
+    /// <inheritdoc/>
+    public void IsInRange(int minimum, int maximum, string message)
+    {
+        if (minimum > maximum)
+        {
+            throw new ArgumentException("The minimum value cannot be greater than the maximum value.", nameof(minimum));
+        }
+
+        RecordComparison(Actual >= minimum && Actual <= maximum, minimum, message, $"in inclusive range [{minimum}, {maximum}]");
+    }
+
+    /// <inheritdoc/>
+    public void IsCloseTo(int expected, int tolerance, string message)
+    {
+        if (tolerance < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(tolerance));
+        }
+
+        RecordComparison(Math.Abs((long)Actual - expected) <= tolerance, expected, message, $"within tolerance {tolerance} of");
+    }
+
     /// <summary>
     /// Records whether the actual and expected values satisfy the selected comparison.
     /// </summary>
@@ -54,5 +88,20 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
         {
             Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard);
         }
+    }
+
+    private void RecordComparison(bool passed, int expected, string message, string comparison)
+    {
+        Expected = expected;
+        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{Actual}' to be {comparison} '{expected}' for '{message}'.{Environment.NewLine}");
+
+        if (passed)
+        {
+            Logging.Pass(message, $"Numeric assertion passed for '{message}'.", true);
+        } else
+        {
+            Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard);
+    }
     }
 }

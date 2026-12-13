@@ -6,3 +6,5 @@ global using System.Text;
 global using Newtonsoft.Json;
 global using SoftVerify.Enums;
 global using SoftVerify.Extensions;
+global using System.Numerics;
+global using System.Text.RegularExpressions;

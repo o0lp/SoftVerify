@@ -55,4 +55,22 @@ public interface IAssertionsStrings
     /// </summary>
     /// <param name="message">The string to check.</param>
     void IsNotNullOrEmpty(string message);
+
+    /// <summary>Asserts that the actual text starts with the expected text.</summary>
+    void StartsWith(string expected, string message, bool ignoreCase = false);
+
+    /// <summary>Asserts that the actual text ends with the expected text.</summary>
+    void EndsWith(string expected, string message, bool ignoreCase = false);
+
+    /// <summary>Asserts that the actual text does not contain the expected text.</summary>
+    void DoesNotContain(string expected, string message, bool ignoreCase = false);
+
+    /// <summary>Asserts that the actual text matches the regular expression pattern.</summary>
+    void Matches(string pattern, string message, RegexOptions options = RegexOptions.None);
+
+    /// <summary>Asserts that the actual text is null, empty, or whitespace.</summary>
+    void IsNullOrWhiteSpace(string message);
+
+    /// <summary>Asserts that the actual text contains a non-whitespace character.</summary>
+    void IsNotNullOrWhiteSpace(string message);
 }

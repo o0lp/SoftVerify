@@ -37,4 +37,19 @@ public interface IAssertionsObjects
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
     void IsNull(string message);
+
+    /// <summary>Asserts that the actual value is not null.</summary>
+    void IsNotNull(string message);
+
+    /// <summary>Asserts that the actual value is assignable to the requested type.</summary>
+    void IsInstanceOf<T>(string message);
+
+    /// <summary>Asserts that the actual value is not assignable to the requested type.</summary>
+    void IsNotInstanceOf<T>(string message);
+
+    /// <summary>Asserts that the actual and expected values are the same object reference.</summary>
+    void AreSame(object? expected, string message);
+
+    /// <summary>Asserts that the actual and expected values are not the same object reference.</summary>
+    void AreNotSame(object? expected, string message);
 }

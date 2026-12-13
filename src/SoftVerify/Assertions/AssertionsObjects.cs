@@ -63,4 +63,34 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             Logging.Fail(message, new ErrorMessage($"Expected value to be null but was '{Actual}'"), true, failHard);
         }
     }
+
+    /// <inheritdoc/>
+    public void IsNotNull(string message) => RecordTypeResult(Actual is not null, message, "Expected a non-null value.");
+
+    /// <inheritdoc/>
+    public void IsInstanceOf<T>(string message) => RecordTypeResult(Actual is T, message,
+        $"Expected a value assignable to '{typeof(T).Name}', but was '{Actual?.GetType().Name ?? "null"}'.");
+
+    /// <inheritdoc/>
+    public void IsNotInstanceOf<T>(string message) => RecordTypeResult(Actual is not T, message,
+        $"Expected a value not assignable to '{typeof(T).Name}'.");
+
+    /// <inheritdoc/>
+    public void AreSame(object? expected, string message) => RecordTypeResult(ReferenceEquals(Actual, expected), message,
+        "Expected actual and expected values to reference the same object.");
+
+    /// <inheritdoc/>
+    public void AreNotSame(object? expected, string message) => RecordTypeResult(!ReferenceEquals(Actual, expected), message,
+        "Expected actual and expected values to reference different objects.");
+
+    private void RecordTypeResult(bool passed, string message, string failureReason)
+    {
+        if (passed)
+        {
+            Logging.Pass(message, $"Object assertion passed for '{message}'.", true);
+        } else
+        {
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);
+        }
+    }
 }

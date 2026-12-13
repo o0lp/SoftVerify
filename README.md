@@ -39,6 +39,12 @@ public sealed class ExampleTests
 
 For other test frameworks, use `BaseLog.ThrowIfFailed()` in the test's cleanup/teardown phase. It throws `SoftAssertionException` with all failed assertions.
 
+## Assertion coverage
+
+The framework-independent API includes assertions for strings, objects, integer and generic numeric values, generic sequences, `DateTime`/`DateTimeOffset`, enums, expected exceptions (sync and async), and HTTP status codes. For example, generic sequences support count, emptiness, membership, ordered or unordered equality, and predicate checks; numeric assertions support comparisons, inclusive ranges, and tolerance; object assertions include null, type, and reference-identity checks. `AllSatisfy` follows standard universal-quantification semantics, so an empty sequence passes.
+
+Use `VerifyNumber<T>` for numeric types other than the existing integer-specific `Verify(int)` overload. Exception helpers return the caught exception on success and record a failure if the operation throws the wrong type or no exception.
+
 ## Log output
 
 When output logging is enabled, SoftVerify writes timestamped text logs to `TestResults/SoftVerify` under the current working directory. Set the `SOFTVERIFY_LOG_DIRECTORY` environment variable to use a different directory; SoftVerify creates the directory if needed.

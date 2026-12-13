@@ -24,4 +24,19 @@ public interface IAssertionsStatusCodes
     /// <param name="expected">The Expected Status Code</param>
     /// <param name="message">A descriptive message for the assertion being validated.</param>
     void Equals(HttpStatusCode expected, string message);
+
+    /// <summary>Asserts that the status is in the 2xx success range.</summary>
+    void IsSuccess(string message);
+
+    /// <summary>Asserts that the status is in the 3xx redirection range.</summary>
+    void IsRedirection(string message);
+
+    /// <summary>Asserts that the status is in the 4xx client-error range.</summary>
+    void IsClientError(string message);
+
+    /// <summary>Asserts that the status is in the 5xx server-error range.</summary>
+    void IsServerError(string message);
+
+    /// <summary>Asserts that the status is in the inclusive numeric range.</summary>
+    void IsInRange(HttpStatusCode minimum, HttpStatusCode maximum, string message);
 }

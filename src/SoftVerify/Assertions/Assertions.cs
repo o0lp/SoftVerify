@@ -70,4 +70,102 @@ public static class Assertions
     /// <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
     /// <returns>An instance of IAssertionsStatusCodes initialized with the provided parameters.</returns>
     public static IAssertionsStatusCodes Verify(HttpStatusCode actual, BaseLog logging, bool failHard = false) => new AssertionsStatusCodes(actual, logging, failHard);
+
+    /// <summary>Creates assertions for any enumerable collection.</summary>
+    /// <typeparam name="T">The collection element type.</typeparam>
+    /// <param name="actual">The sequence to verify.</param>
+    /// <param name="logging">The log used to record assertion results.</param>
+    /// <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+    /// <returns>Assertions for the sequence.</returns>
+    public static IAssertionsEnumerable<T> Verify<T>(IEnumerable<T>? actual, BaseLog logging, bool failHard = false) => new AssertionsEnumerable<T>(actual, logging, failHard);
+
+    /// <summary>Creates generic numeric assertions.</summary>
+    /// <typeparam name="T">The numeric type.</typeparam>
+    /// <param name="actual">The value to verify.</param>
+    /// <param name="logging">The log used to record assertion results.</param>
+    /// <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+    /// <returns>Numeric assertions.</returns>
+    public static IAssertionsNumbers<T> VerifyNumber<T>(T actual, BaseLog logging, bool failHard = false) where T : INumber<T> => new AssertionsNumbers<T>(actual, logging, failHard);
+
+    /// <summary>Creates assertions for <see cref="DateTime"/> values.</summary>
+    public static IAssertionsDateTimes<DateTime> Verify(DateTime actual, BaseLog logging, bool failHard = false) =>
+        new AssertionsDateTimes<DateTime>(actual, logging, (left, right) => left - right, failHard);
+
+    /// <summary>Creates assertions for <see cref="DateTimeOffset"/> values, comparing instants by UTC time.</summary>
+    public static IAssertionsDateTimes<DateTimeOffset> Verify(DateTimeOffset actual, BaseLog logging, bool failHard = false) =>
+        new AssertionsDateTimes<DateTimeOffset>(actual, logging, (left, right) => left - right, failHard);
+
+    /// <summary>Creates assertions for enum values.</summary>
+    /// <typeparam name="TEnum">An enum type.</typeparam>
+    /// <param name="actual">The value to verify.</param>
+    /// <param name="logging">The log used to record assertion results.</param>
+    /// <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+    /// <returns>Enum assertions.</returns>
+    public static IAssertionsEnums<TEnum> VerifyEnum<TEnum>(TEnum actual, BaseLog logging, bool failHard = false) where TEnum : struct, Enum => new AssertionsEnums<TEnum>(actual, logging, failHard);
+
+    /// <summary>Records whether an action throws the requested exception type.</summary>
+    /// <typeparam name="TException">The expected exception type.</typeparam>
+    /// <param name="action">The action to invoke.</param>
+    /// <param name="logging">The log used to record assertion results.</param>
+    /// <param name="message">A descriptive assertion message.</param>
+    /// <param name="failHard">Whether a failed assertion throws immediately.</param>
+    /// <param name="exactType">Whether derived exception types should be rejected.</param>
+    /// <returns>The expected exception when thrown; otherwise null.</returns>
+    public static TException? Throws<TException>(Action action, BaseLog logging, string message, bool failHard = false, bool exactType = false)
+        where TException : Exception
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        ArgumentNullException.ThrowIfNull(logging);
+
+        try
+        {
+            action();
+        } catch (Exception exception)
+        {
+            if (exception is TException expectedException && (!exactType || exception.GetType() == typeof(TException)))
+            {
+                logging.Pass(message, $"Expected exception '{typeof(TException).Name}' was thrown.", true);
+                return expectedException;
+            }
+
+            logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard);
+            return null;
+        }
+
+        logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard);
+        return null;
+    }
+
+    /// <summary>Records whether an asynchronous action throws the requested exception type.</summary>
+    /// <typeparam name="TException">The expected exception type.</typeparam>
+    /// <param name="action">The asynchronous action to invoke.</param>
+    /// <param name="logging">The log used to record assertion results.</param>
+    /// <param name="message">A descriptive assertion message.</param>
+    /// <param name="failHard">Whether a failed assertion throws immediately.</param>
+    /// <param name="exactType">Whether derived exception types should be rejected.</param>
+    /// <returns>The expected exception when thrown; otherwise null.</returns>
+    public static async Task<TException?> ThrowsAsync<TException>(Func<Task> action, BaseLog logging, string message, bool failHard = false, bool exactType = false)
+        where TException : Exception
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        ArgumentNullException.ThrowIfNull(logging);
+
+        try
+        {
+            await action().ConfigureAwait(false);
+        } catch (Exception exception)
+        {
+            if (exception is TException expectedException && (!exactType || exception.GetType() == typeof(TException)))
+            {
+                logging.Pass(message, $"Expected exception '{typeof(TException).Name}' was thrown.", true);
+                return expectedException;
+            }
+
+            logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard);
+            return null;
+        }
+
+        logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard);
+        return null;
+    }
 }
