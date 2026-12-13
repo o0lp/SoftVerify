@@ -4,6 +4,5 @@
     <File Path=".github/copilot-instructions.md" />
   </Folder>
   <Project Path="src/SoftVerify.MSTest/SoftVerify.MSTest.csproj" />
-  <Project Path="src/SoftVerify.MSTestAdapter/SoftVerify.MSTestAdapter.csproj" />
   <Project Path="src/SoftVerify/SoftVerify.csproj" />
 </Solution>

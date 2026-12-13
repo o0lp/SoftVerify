@@ -7,9 +7,9 @@
     <UseVSTest>true</UseVSTest>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\SoftVerify.MSTestAdapter\SoftVerify.MSTestAdapter.csproj" />
-    <ProjectReference Include="..\SoftVerify\SoftVerify.csproj" />
+  <ItemGroup>    
+	  <ProjectReference Include="..\SoftVerify\SoftVerify.csproj" />
+	  <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
   </ItemGroup>
 
 </Project>
