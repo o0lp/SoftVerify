@@ -1,0 +1,46 @@
+﻿namespace SoftVerify.Assertions;
+
+/// <summary>
+/// Provides assertion methods for boolean values and logs assertion results.
+/// </summary>
+public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false) : IAssertionsBool
+{
+    /// <summary>
+    /// Gets the logging mechanism used to record assertion results.
+    /// </summary>
+    public BaseLog Logging { get; } = logging;
+
+    /// <summary>
+    /// Gets the actual boolean value being asserted.
+    /// </summary>
+    public bool ActualValue { get; } = actual;
+
+    /// <summary>
+    /// Asserts that the actual boolean value is true.
+    /// Logs the result and assertion context using the provided message.
+    /// </summary>
+    /// <param name="message">A descriptive message for the assertion.</param>
+    public void IsTrue(string message) => RecordAssertion(true, message);
+
+    /// <summary>
+    /// Asserts that the actual boolean value is false.
+    /// Logs the result and assertion context using the provided message.
+    /// </summary>
+    /// <param name="message">A descriptive message for the assertion.</param>
+    public void IsFalse(string message) => RecordAssertion(false, message);
+
+    private void RecordAssertion(bool expected, string message)
+    {
+        var matches = ActualValue == expected;
+        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{expected}', actual '{ActualValue}' for '{message}'{Environment.NewLine}");
+
+        if (matches)
+        {
+            Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
+        } else
+        {
+            Logging.Fail(message, new ErrorMessage($"Expected value to be {expected} but was {ActualValue}"), true, failHard);
+        }
+    }
+}
