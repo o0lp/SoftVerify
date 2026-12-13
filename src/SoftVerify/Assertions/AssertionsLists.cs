@@ -64,8 +64,8 @@ public class AssertionsLists(List<string> actual, BaseLog logging) : IAssertions
             var description = new StringBuilder()
                 .AppendLine()
                 .AppendLine($"{count}. ASSERTION: Checking Lists are equal for '{message}'")
-                .AppendLine($"Expected: {expected.GetJsonFromModel(formatting: Formatting.None)}")
-                .AppendLine($"Actual: {actual.GetJsonFromModel(formatting: Formatting.None)}");
+                .AppendLine($"Expected: {expected.GetJsonFromObject(formatting: Formatting.None)}")
+                .AppendLine($"Actual: {actual.GetJsonFromObject(formatting: Formatting.None)}");
             // Get items that are in one list but not the other.
             var firstNotSecond = actual.Except(expected).ToList();
             var secondNotFirst = expected.Except(actual).ToList();
@@ -74,7 +74,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging) : IAssertions
             listFromExpectedErrors = string.Join(", ", [.. secondNotFirst]);
             Logging.Write(description.ToString());
             // Assert that both lists are equal
-            IsNotAny(firstNotSecond, secondNotFirst).Should().BeTrue();
+            Assert.AreSequenceEqual(expected, actual, $"Expected and Actual values are not equal for '{message}'");
             Logging.Pass(message, $"Lists are equal for '{message}'", true);
         } catch (AssertFailedException)
         {

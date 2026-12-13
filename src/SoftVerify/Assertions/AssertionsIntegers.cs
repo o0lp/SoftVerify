@@ -64,7 +64,7 @@ public class AssertionsIntegers(int actual, BaseLog logging) : IAssertionsIntege
             // Log the description of the assertion.
             Logging.Write(description.ToString());
             // Check if the actual value equals the expected value.
-            Actual.Should().Be(Expected);
+            Assert.AreEqual(Expected, Actual, $"Expected and Actual values are not equal for '{message}'");
             // Log the successful assertion.
             Logging.Pass(message, $"Actual Int and Expected Int are equal for '{message}'", true);
         } catch (AssertFailedException)
@@ -105,7 +105,7 @@ public class AssertionsIntegers(int actual, BaseLog logging) : IAssertionsIntege
             // Log the description of the assertion.
             Logging.Write(description.ToString());
             // Check if the actual value does not equal the expected value.
-            Actual.Should().NotBe(Expected);
+            Assert.AreNotEqual(Expected, Actual, $"Expected and Actual values are equal for '{message}'");
             // Log the successful assertion.
             Logging.Pass(message, $"Actual Int and Expected Int are NOT equal for '{message}'", true);
         } catch (AssertFailedException)

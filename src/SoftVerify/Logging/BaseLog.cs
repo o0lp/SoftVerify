@@ -63,7 +63,8 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     }
 
     /// <summary>
-    /// Writes log entries to a file in the "automation/Reporting" directory with a timestamped filename (synchronous).
+    /// Writes log entries to a timestamped file in the configured output directory (synchronous).
+    /// The SOFTVERIFY_LOG_DIRECTORY environment variable overrides the default TestResults/SoftVerify directory.
     /// </summary>
     public void DisposeBaseLog(bool enableOutputLogs)
     {
@@ -77,7 +78,8 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     }
 
     /// <summary>
-    /// Writes log entries to a file in the "automation/Reporting" directory with a timestamped filename (asynchronous).
+    /// Writes log entries to a timestamped file in the configured output directory (asynchronous).
+    /// The SOFTVERIFY_LOG_DIRECTORY environment variable overrides the default TestResults/SoftVerify directory.
     /// </summary>
     public async Task DisposeBaseLogAsync(bool enableOutputLogs)
     {
@@ -91,11 +93,15 @@ public class BaseLog(List<BaseConsoleLog> logEntries)
     }
 
     /// <summary>
-    /// Writes log entries to a file in the "automation/Reporting" directory with a timestamped filename.
+    /// Writes log entries to a timestamped file in the configured output directory.
     /// </summary>
     private async Task GenerateBaseLogOutputAsync()
     {
-        var path = Helper.GetApplicationPathByFolderNames("automation", "Reporting//Output");
+        var configuredPath = Environment.GetEnvironmentVariable("SOFTVERIFY_LOG_DIRECTORY");
+        var path = string.IsNullOrWhiteSpace(configuredPath)
+            ? Path.Combine(Environment.CurrentDirectory, "TestResults", "SoftVerify")
+            : configuredPath;
+        Directory.CreateDirectory(path);
 
         // Generate unique filename: Output{yyyyMMddHHmmssffffff}_{8-char-guid}.txt
         // Example: Output20260509185257766991_a1b2c3d4.txt

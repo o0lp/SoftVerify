@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-
-namespace SoftVerify.Extensions;
+﻿namespace SoftVerify.Extensions;
 
 /// <summary>
 /// Provides extension methods for object serialization to JSON strings with configurable formatting and null value handling.

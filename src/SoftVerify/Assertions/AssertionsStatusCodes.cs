@@ -50,7 +50,7 @@ public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging) : IAs
 
             Logging.Write(description.ToString());
             // Perform the assertion to check if the status codes match.
-            Actual.Should().Be(expected);
+            Assert.AreEqual(expected, Actual, $"Expected and Actual values are not equal for '{message}'");
             Logging.Pass(message, $"Value is {Actual.ToString()} for '{message}'", true); // Log the successful assertion.
         } catch (AssertFailedException)
         {

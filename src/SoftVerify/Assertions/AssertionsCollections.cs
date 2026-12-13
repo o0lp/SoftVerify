@@ -70,7 +70,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging) :
                     var expected = Expected[i][j].IsNullOrEmpty() ? "<Cell is empty>" : Expected[i][j];
 
                     // Assert that the actual cell value matches the expected cell value.
-                    actual.Should().Be(expected);
+                    Assert.AreEqual(expected, actual, $"Expected and Actual values are not equal at cell [{i}][{j}]");
                 }
             }
 

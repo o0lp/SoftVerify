@@ -61,7 +61,7 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
                 .AppendLine("Expected Value: null");
 
             Logging.Write(description.ToString());
-            Actual.Should().BeNull();
+            Assert.IsNull(Actual, $"Expected the value to be Null but was {Actual}");
             Logging.Pass(message, $"Value is Null for '{message}'", true);
         } catch (AssertFailedException)
         {
@@ -89,8 +89,8 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
         Formatting formatting = Formatting.Indented)
     {
         var expected = Expected;
-        var stringFromActual = Actual.GetJsonFromModel();
-        var stringFromExpected = expected.GetJsonFromModel();
+        var stringFromActual = Actual.GetJsonFromObject(formatting: formatting);
+        var stringFromExpected = expected.GetJsonFromObject(formatting: formatting);
 
         try
         {
@@ -99,14 +99,14 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
             var description = new StringBuilder()
                 .AppendLine()
                 .AppendLine($"{count}. ASSERTION: Checking Objects are equal for '{message}'")
-                .AppendLine($"Expected: {expected.GetJsonFromModel(nullValueHandling, formatting)}")
-                .AppendLine($"Actual: {Actual.GetJsonFromModel(nullValueHandling, formatting)}");
+                .AppendLine($"Expected: {expected.GetJsonFromObject(formatting: formatting)}")
+                .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: formatting)}");
 
             Logging.Write(description.ToString());
 
             // Trim whitespace and compare actual and expected strings
-            var expectedString = expected.GetJsonFromModel(nullValueHandling, formatting);
-            var actualString = Actual.GetJsonFromModel(nullValueHandling, formatting);
+            var expectedString = expected.GetJsonFromObject(formatting: formatting);
+            var actualString = Actual.GetJsonFromObject(formatting: formatting);
 
             expectedString = expectedString.Trim();
             actualString = actualString.Trim();
@@ -183,7 +183,7 @@ public class AssertionsObjects(dynamic actual, BaseLog logging) : IAssertionsObj
                 var currentObj = currentParam as JObject;
                 var modelObj = modelParam as JObject;
                 var addedKeys = currentObj!.Properties().Select(c => c.Name).Except(modelObj!.Properties().Select(c => c.Name)).ToList();
-                var removedKeys = modelObj.Properties().Select(c => c.Name).Except(currentObj.Properties().Select(c => c.Name));
+                var removedKeys = modelObj.Properties().Select(c => c.Name).Except(currentObj.Properties().Select(c => c.Name)).ToList();
                 var unchangedKeys = currentObj.Properties().Where(c => JToken.DeepEquals(c.Value, modelParam[c.Name])).Select(c => c.Name);
 
                 addedKeys.ForEach(k => diff[k] = new JObject { ["+"] = currentParam[k] });
