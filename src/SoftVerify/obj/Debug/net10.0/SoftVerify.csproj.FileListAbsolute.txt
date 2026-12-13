@@ -1,0 +1,12 @@
+C:\Git\SoftVerify\SoftVerify\obj\Debug\net10.0\SoftVerify.GeneratedMSBuildEditorConfig.editorconfig
+C:\Git\SoftVerify\SoftVerify\obj\Debug\net10.0\SoftVerify.AssemblyInfoInputs.cache
+C:\Git\SoftVerify\SoftVerify\obj\Debug\net10.0\SoftVerify.AssemblyInfo.cs
+C:\Git\SoftVerify\SoftVerify\obj\Debug\net10.0\SoftVerify.csproj.CoreCompileInputs.cache
+C:\Git\SoftVerify\SoftVerify\obj\Debug\net10.0\SoftVerify.sourcelink.json
+C:\Git\SoftVerify\SoftVerify\obj\Debug\net10.0\SoftVerify.csproj.AssemblyReference.cache
+C:\Git\SoftVerify\src\SoftVerify\obj\Debug\net10.0\SoftVerify.csproj.AssemblyReference.cache
+C:\Git\SoftVerify\src\SoftVerify\obj\Debug\net10.0\SoftVerify.GeneratedMSBuildEditorConfig.editorconfig
+C:\Git\SoftVerify\src\SoftVerify\obj\Debug\net10.0\SoftVerify.AssemblyInfoInputs.cache
+C:\Git\SoftVerify\src\SoftVerify\obj\Debug\net10.0\SoftVerify.AssemblyInfo.cs
+C:\Git\SoftVerify\src\SoftVerify\obj\Debug\net10.0\SoftVerify.csproj.CoreCompileInputs.cache
+C:\Git\SoftVerify\src\SoftVerify\obj\Debug\net10.0\SoftVerify.sourcelink.json

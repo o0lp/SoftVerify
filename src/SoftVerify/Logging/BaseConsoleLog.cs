@@ -1,4 +1,6 @@
-﻿namespace SoftVerify.Logging;
+﻿using SoftVerify.Enums;
+
+namespace SoftVerify.Logging;
 
 /// <summary>
 /// Represents a console log entry that captures messages, log levels, additional information, error details, assertion status, and timestamps.

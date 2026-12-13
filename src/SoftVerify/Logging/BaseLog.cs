@@ -1,6 +1,4 @@
-﻿using Upmc.Automation.Domain.Settings;
-
-namespace SoftVerify.Logging;
+﻿namespace SoftVerify.Logging;
 
 /// <summary>
 /// Provides base logging functionality for automation, including log entry management, output, and reporting.

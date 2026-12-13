@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "U/21WDZCGJ8=",
+  "success": true,
+  "projectFilePath": "C:\\Git\\SoftVerify\\src\\SoftVerify\\SoftVerify.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\gismo\\.nuget\\packages\\mstest.analyzers\\4.5.3\\mstest.analyzers.4.5.3.nupkg.sha512",
+    "C:\\Users\\gismo\\.nuget\\packages\\mstest.testframework\\4.5.3\\mstest.testframework.4.5.3.nupkg.sha512",
+    "C:\\Users\\gismo\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512"
+  ],
+  "logs": []
+}
