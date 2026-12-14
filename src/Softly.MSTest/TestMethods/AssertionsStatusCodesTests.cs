@@ -4,118 +4,97 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.HttpStatus)]
 public sealed class AssertionsStatusCodesTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void HttpStatusAssertionsCoverStatusClassesAndInclusiveRanges()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify(HttpStatusCode.Created, log).IsSuccess("created is success");
-        Assertions.Verify(HttpStatusCode.MovedPermanently, log).IsRedirection("moved is redirect");
-        Assertions.Verify(HttpStatusCode.BadRequest, log).IsClientError("bad request is client error");
-        Assertions.Verify(HttpStatusCode.InternalServerError, log).IsServerError("500 is server error");
-        Assertions.Verify(HttpStatusCode.Accepted, log).IsInRange(
-            HttpStatusCode.OK, HttpStatusCode.NoContent, "inclusive status range");
-
-        Assert.AreEqual(0, log.FailCount);
+        HttpStatusCode.Created.IsSuccessStatus("created is success");
+        HttpStatusCode.MovedPermanently.IsRedirectionStatus("moved is redirect");
+        HttpStatusCode.BadRequest.IsClientErrorStatus("bad request is client error");
+        HttpStatusCode.InternalServerError.IsServerErrorStatus("500 is server error");
+        HttpStatusCode.Accepted.IsStatusInRange(HttpStatusCode.OK, HttpStatusCode.NoContent, "inclusive status range");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void ExactStatusCodeEqualityPasses()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(HttpStatusCode.Accepted, log).Equals(HttpStatusCode.Accepted, "same status");
-
-        Assert.AreEqual(0, log.FailCount);
+        HttpStatusCode.Accepted.IsEqualTo(HttpStatusCode.Accepted, "same status");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void ExactStatusCodeEqualityFailsForDifferentStatuses()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(HttpStatusCode.OK, log).Equals(HttpStatusCode.Created, "different status");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        HttpStatusCode.OK.IsEqualTo(HttpStatusCode.Created, "different status");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different status fails equality", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void SuccessRangeIncludesBothBoundaryCodes()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(HttpStatusCode.OK, log).IsSuccess("lower success boundary");
-        Assertions.Verify(HttpStatusCode.IMUsed, log).IsSuccess("upper success boundary");
-
-        Assert.AreEqual(0, log.FailCount);
+        HttpStatusCode.OK.IsSuccessStatus("lower success boundary");
+        HttpStatusCode.IMUsed.IsSuccessStatus("upper success boundary");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SuccessRangeRejectsCodesOutsideItsClass()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((System.Net.HttpStatusCode)199, log).IsSuccess("below success class");
-        Assertions.Verify(HttpStatusCode.MultipleChoices, log).IsSuccess("above success class");
-
-        Assert.AreEqual(2, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        ((HttpStatusCode)199).IsSuccessStatus("below success class");
+        HttpStatusCode.MultipleChoices.IsSuccessStatus("above success class");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("codes outside the success class fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void RedirectAndClientErrorUpperBoundariesAreIncluded()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((System.Net.HttpStatusCode)399, log).IsRedirection("last redirect status");
-        Assertions.Verify((System.Net.HttpStatusCode)499, log).IsClientError("last client error status");
-
-        Assert.AreEqual(0, log.FailCount);
+        ((HttpStatusCode)399).IsRedirectionStatus("last redirect status");
+        ((HttpStatusCode)499).IsClientErrorStatus("last client error status");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void ServerErrorAssertionRejectsNonServerStatus()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(HttpStatusCode.BadRequest, log).IsServerError("client status is not server error");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        HttpStatusCode.BadRequest.IsServerErrorStatus("client status is not server error");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("client errors are not server errors", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void CustomStatusCodesAreComparedByNumericValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((System.Net.HttpStatusCode)218, log).IsInRange((System.Net.HttpStatusCode)210, (System.Net.HttpStatusCode)220, "custom range");
-
-        Assert.AreEqual(0, log.FailCount);
+        ((HttpStatusCode)218).IsStatusInRange((HttpStatusCode)210, (HttpStatusCode)220, "custom range");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void StatusRangeRejectsValueAboveMaximum()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(HttpStatusCode.NoContent, log).IsInRange(HttpStatusCode.OK, HttpStatusCode.Created, "above range");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        HttpStatusCode.NoContent.IsStatusInRange(HttpStatusCode.OK, HttpStatusCode.Created, "above range");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("code above the range fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void ReversedStatusRangeThrowsArgumentException()
     {
-        var assertion = Assertions.Verify(HttpStatusCode.OK, new BaseLog(output: TextWriter.Null));
-
-        Assert.ThrowsExactly<ArgumentException>(() => assertion.IsInRange(HttpStatusCode.Created, HttpStatusCode.OK, "reversed range"));
+        ((Action)(() => HttpStatusCode.OK.IsStatusInRange(HttpStatusCode.Created, HttpStatusCode.OK, "reversed range")))
+            .ThrowsExactly<ArgumentException>("reversed status range", new AssertionOptions { FailHard = true });
     }
 }

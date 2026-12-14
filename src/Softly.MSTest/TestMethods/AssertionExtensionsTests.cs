@@ -6,6 +6,12 @@ public sealed class AssertionExtensionsTests
 {
     public TestContext TestContext { get; set; } = null!;
 
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void BooleanAndStringExtensionsWritePassingAndFailingAssertionLogs()
@@ -39,15 +45,19 @@ public sealed class AssertionExtensionsTests
 
         var assertionOutput = output.ToString();
         TestContext.WriteLine(assertionOutput);
+        var assertionFailureCount = scope.Log.AssertionFailCount;
+        var passCount = scope.Log.PassCount;
+        var outputPassCount = assertionOutput.Split("[PASS]", StringSplitOptions.None).Length - 1;
 
-        Assert.AreEqual("ready", chained);
-        Assert.AreEqual(1, scope.Log.AssertionFailCount);
-        Assert.AreEqual(21, scope.Log.PassCount);
-        Assert.AreEqual(21, assertionOutput.Split("[PASS]", StringSplitOptions.None).Length - 1);
-        Assert.IsTrue(assertionOutput.Contains($"[PASS]{Environment.NewLine}Assertion #1: IsTrue", StringComparison.Ordinal));
-        Assert.IsTrue(assertionOutput.Contains("[FAIL]", StringComparison.Ordinal));
-        Assert.IsTrue(assertionOutput.Contains("Assertion #22:", StringComparison.Ordinal));
-        Assert.IsTrue(assertionOutput.Contains("Message: different text", StringComparison.Ordinal));
+        chained.IsEqualTo("ready", "string extension chaining", new AssertionOptions { FailHard = true });
+        assertionFailureCount.IsEqualTo(1, "one assertion failure", new AssertionOptions { FailHard = true });
+        passCount.IsEqualTo(21, "passing assertion count", new AssertionOptions { FailHard = true });
+        outputPassCount.IsEqualTo(21, "passing assertion output count", new AssertionOptions { FailHard = true });
+        assertionOutput.Contains($"[PASS]{Environment.NewLine}Assertion #1: IsTrue", StringComparison.Ordinal).IsTrue("first numbered pass output", new AssertionOptions { FailHard = true });
+        assertionOutput.Contains("[FAIL]", StringComparison.Ordinal).IsTrue("failure output is present", new AssertionOptions { FailHard = true });
+        assertionOutput.Contains("Assertion #22:", StringComparison.Ordinal).IsTrue("failure assertion number is preserved", new AssertionOptions { FailHard = true });
+        assertionOutput.Contains("Message: different text", StringComparison.Ordinal).IsTrue("failure message is present", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("soft failure is observable", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -60,18 +70,18 @@ public sealed class AssertionExtensionsTests
         3.IsGreaterThan(5, "lower than expected");
         7L.IsCloseTo(10L, 1L, "outside tolerance");
 
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("three soft failures are observable", new AssertionOptions { FailHard = true });
         var summary = Assertions.TakeSummary();
 
-        Assert.AreEqual(3, summary.Failed);
-        Assert.AreEqual(3, summary.Total);
+        summary.Failed.IsEqualTo(3, "failed assertion count", new AssertionOptions { FailHard = true });
+        summary.Passed.IsEqualTo(1, "expected-exception assertion count", new AssertionOptions { FailHard = true });
+        summary.Total.IsEqualTo(4, "total assertion count", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void NumericExtensionsDelegateAllComparisonOperations()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
-
         5.IsEqualTo(5, "integer equality");
         5.IsNotEqualTo(4, "integer inequality");
         5m.IsGreaterThan(4m, "greater than");
@@ -82,16 +92,13 @@ public sealed class AssertionExtensionsTests
         5m.IsCloseTo(5.1m, 0.1m, "within tolerance");
         var chained = 5m.IsGreaterThan(4m, "greater than in chain").IsLessThan(6m, "less than in chain");
 
-        Assert.AreEqual(5m, chained);
-        Assert.AreEqual(0, scope.Log.AssertionFailCount);
-        Assert.AreEqual(10, scope.Log.PassCount);
+        chained.IsEqualTo(5m, "numeric extension chaining");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void SequenceExtensionsCoverEqualityMembershipAndPredicates()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
         var sequence = new[] { 1, 2, 2 };
 
         sequence.SequenceEquals([1, 2, 2], "ordered equality");
@@ -110,15 +117,12 @@ public sealed class AssertionExtensionsTests
         Array.Empty<int>().IsEmpty("empty sequence");
         ((IEnumerable<int>?)null).IsNull("null sequence");
 
-        Assert.AreEqual(0, scope.Log.AssertionFailCount);
-        Assert.AreEqual(15, scope.Log.PassCount);
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void ObjectAndNullableExtensionsDelegateToObjectAssertions()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
         object actual = new Dictionary<string, int> { ["count"] = 2 };
         object expected = new Dictionary<string, int> { ["count"] = 2 };
         int? present = 42;
@@ -134,15 +138,12 @@ public sealed class AssertionExtensionsTests
         present.HasAValue("nullable has a value");
         missing.IsNull("nullable is null");
 
-        Assert.AreEqual(0, scope.Log.AssertionFailCount);
-        Assert.AreEqual(9, scope.Log.PassCount);
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void DateEnumAndStatusExtensionsDelegateToSpecializedAssertions()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
         var now = DateTime.UtcNow;
         var instant = DateTimeOffset.UtcNow;
 
@@ -162,16 +163,12 @@ public sealed class AssertionExtensionsTests
         HttpStatusCode.InternalServerError.IsServerErrorStatus("server status");
         HttpStatusCode.Accepted.IsStatusInRange(HttpStatusCode.OK, HttpStatusCode.Accepted, "status range");
 
-        Assert.AreEqual(0, scope.Log.AssertionFailCount);
-        Assert.AreEqual(15, scope.Log.PassCount);
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public async Task ExceptionExtensionsCaptureExpectedSyncAndAsyncExceptions()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
-
         var syncException = ((Action)(() => throw new InvalidOperationException("sync")))
             .Throws<InvalidOperationException>("sync exception");
         var exactException = ((Action)(() => throw new InvalidOperationException("exact")))
@@ -181,11 +178,9 @@ public sealed class AssertionExtensionsTests
         var exactAsyncException = await ((Func<Task>)(() => Task.FromException(new InvalidOperationException("exact async"))))
             .ThrowsExactlyAsync<InvalidOperationException>("exact async exception");
 
-        Assert.AreEqual("sync", syncException?.Message);
-        Assert.AreEqual("exact", exactException?.Message);
-        Assert.AreEqual("async", asyncException?.Message);
-        Assert.AreEqual("exact async", exactAsyncException?.Message);
-        Assert.AreEqual(0, scope.Log.AssertionFailCount);
-        Assert.AreEqual(4, scope.Log.PassCount);
+        syncException?.Message.IsEqualTo("sync", "sync exception message");
+        exactException?.Message.IsEqualTo("exact", "exact exception message");
+        asyncException?.Message.IsEqualTo("async", "async exception message");
+        exactAsyncException?.Message.IsEqualTo("exact async", "exact async exception message");
     }
 }

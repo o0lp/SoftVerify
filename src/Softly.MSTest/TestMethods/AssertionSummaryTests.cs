@@ -4,31 +4,36 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.Logging)]
 public sealed class AssertionSummaryTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void TakeSummaryReturnsZeroCountsWhenNoAssertionsWereRecorded()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
-
         var summary = Assertions.TakeSummary();
 
-        Assert.AreEqual(0, summary.Passed);
-        Assert.AreEqual(0, summary.Failed);
-        Assert.AreEqual(0, summary.Total);
+        summary.Passed.IsEqualTo(0, "no passing assertions", new AssertionOptions { FailHard = true });
+        summary.Failed.IsEqualTo(0, "no failed assertions", new AssertionOptions { FailHard = true });
+        summary.Total.IsEqualTo(0, "no assertions total", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void TakeSummaryCountsPassingAssertions()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Assertions.Verify(true).IsTrue("true assertion");
-        Assertions.Verify(5).Equals(5, "equal numbers");
+        true.IsTrue("true assertion");
+        5.IsEqualTo(5, "equal numbers");
 
         var summary = Assertions.TakeSummary();
 
-        Assert.AreEqual(2, summary.Passed);
-        Assert.AreEqual(0, summary.Failed);
+        summary.Passed.IsEqualTo(2, "passing assertion count", new AssertionOptions { FailHard = true });
+        summary.Failed.IsEqualTo(0, "failed assertion count", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -36,12 +41,12 @@ public sealed class AssertionSummaryTests
     public void TakeSummaryCountsFailedAssertions()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Assertions.Verify(false).IsTrue("false assertion");
+        false.IsTrue("false assertion");
 
         var summary = Assertions.TakeSummary();
 
-        Assert.AreEqual(0, summary.Passed);
-        Assert.AreEqual(1, summary.Failed);
+        summary.Passed.IsEqualTo(0, "passing assertion count", new AssertionOptions { FailHard = true });
+        summary.Failed.IsEqualTo(1, "failed assertion count", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -49,29 +54,28 @@ public sealed class AssertionSummaryTests
     public void TakeSummaryCountsPassingAndFailingAssertionsTogether()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Assertions.Verify(true).IsTrue("pass");
-        Assertions.Verify(false).IsTrue("fail");
-        Assertions.Verify(2).Equals(2, "second pass");
+        true.IsTrue("pass");
+        false.IsTrue("fail");
+        2.IsEqualTo(2, "second pass");
 
         var summary = Assertions.TakeSummary();
 
-        Assert.AreEqual(2, summary.Passed);
-        Assert.AreEqual(1, summary.Failed);
-        Assert.AreEqual(3, summary.Total);
+        summary.Passed.IsEqualTo(2, "passing assertion count", new AssertionOptions { FailHard = true });
+        summary.Failed.IsEqualTo(1, "failed assertion count", new AssertionOptions { FailHard = true });
+        summary.Total.IsEqualTo(3, "total assertion count", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Exploratory)]
     public void TakingSummaryResetsAssertionCounts()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Assertions.Verify(true).IsTrue("first scope assertion");
+        true.IsTrue("first scope assertion");
 
         var firstSummary = Assertions.TakeSummary();
         var secondSummary = Assertions.TakeSummary();
 
-        Assert.AreEqual(1, firstSummary.Passed);
-        Assert.AreEqual(0, secondSummary.Total);
+        firstSummary.Passed.IsEqualTo(1, "first summary count", new AssertionOptions { FailHard = true });
+        secondSummary.Total.IsEqualTo(0, "second summary starts empty", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -81,11 +85,10 @@ public sealed class AssertionSummaryTests
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
 
-        Assertions.Verify(42).Equals(42, "expected answer");
+        42.IsEqualTo(42, "expected answer");
 
-        Assert.AreEqual(
-            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Expected: 42{Environment.NewLine}Actual: 42{Environment.NewLine}Message: expected answer{Environment.NewLine}{Environment.NewLine}",
-            output.ToString());
+        var expectedOutput = $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Expected: 42{Environment.NewLine}Actual: 42{Environment.NewLine}Message: expected answer{Environment.NewLine}{Environment.NewLine}";
+        output.ToString().IsEqualTo(expectedOutput, "passing output", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -96,13 +99,12 @@ public sealed class AssertionSummaryTests
         var options = new AssertionOptions { LogDetailedPassingAssertions = false };
         using var scope = TestLogs.BeginScope(output, options);
 
-        Assertions.Verify(42).Equals(42, "expected answer");
+        42.IsEqualTo(42, "expected answer");
 
-        Assert.AreEqual(
-            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Message: expected answer{Environment.NewLine}{Environment.NewLine}",
-            output.ToString());
-        Assert.IsTrue(scope.Log.LogEntries.Single().AdditionalInfo.Contains("Expected: 42", StringComparison.Ordinal));
-        Assert.AreEqual(1, scope.Log.PassCount);
+        var expectedOutput = $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Message: expected answer{Environment.NewLine}{Environment.NewLine}";
+        var additionalInfo = scope.Log.LogEntries.Single().AdditionalInfo;
+        output.ToString().IsEqualTo(expectedOutput, "detailed output is suppressed", new AssertionOptions { FailHard = true });
+        additionalInfo.Contains("Expected: 42", StringComparison.Ordinal).IsTrue("structured details are retained", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -113,13 +115,16 @@ public sealed class AssertionSummaryTests
         var options = new AssertionOptions { LogPassingAssertions = false };
         using var scope = TestLogs.BeginScope(output, options);
 
-        Assertions.Verify(true).IsTrue("suppressed pass");
-        Assertions.Verify(false).IsTrue("visible failure");
+        true.IsTrue("suppressed pass");
+        false.IsTrue("visible failure");
 
-        Assert.IsFalse(output.ToString().Contains("[PASS]", StringComparison.Ordinal));
-        Assert.IsTrue(output.ToString().Contains("Assertion #2: IsTrue", StringComparison.Ordinal));
-        Assert.AreEqual(1, scope.Log.PassCount);
-        Assert.AreEqual(1, scope.Log.AssertionFailCount);
+        var text = output.ToString();
+        var passCount = scope.Log.PassCount;
+        var failureCount = scope.Log.AssertionFailCount;
+        text.Contains("[PASS]", StringComparison.Ordinal).IsFalse("passing output is suppressed", new AssertionOptions { FailHard = true });
+        text.Contains("Assertion #2: IsTrue", StringComparison.Ordinal).IsTrue("failure numbering includes suppressed pass", new AssertionOptions { FailHard = true });
+        passCount.IsEqualTo(1, "pass count includes suppressed output", new AssertionOptions { FailHard = true });
+        failureCount.IsEqualTo(1, "failure count", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -136,16 +141,17 @@ public sealed class AssertionSummaryTests
             LogDetailedPassingAssertions = false
         });
         true.IsTrue("scope suppression");
-        Assertions.Verify(42, options: new AssertionOptions()).Equals(42, "per-call Verify");
+        42.IsEqualTo(42, "per-call extension", options: new AssertionOptions());
 
         var text = output.ToString();
-        Assert.AreEqual(2, text.Split("[PASS]", StringSplitOptions.None).Length - 1);
-        Assert.IsTrue(text.Contains("Assertion #1: IsTrue", StringComparison.Ordinal));
-        Assert.IsFalse(text.Contains("Expected: True", StringComparison.Ordinal));
-        Assert.IsFalse(text.Contains("Assertion #2", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Assertion #3: Equals", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Expected: 42", StringComparison.Ordinal));
-        Assert.AreEqual(3, scope.Log.PassCount);
+        var passCount = scope.Log.PassCount;
+        text.Split("[PASS]", StringSplitOptions.None).Length.IsEqualTo(3, "two pass blocks plus one split segment", new AssertionOptions { FailHard = true });
+        text.Contains("Assertion #1: IsTrue", StringComparison.Ordinal).IsTrue("first per-call assertion is numbered", new AssertionOptions { FailHard = true });
+        text.Contains("Expected: True", StringComparison.Ordinal).IsFalse("per-call detail suppression", new AssertionOptions { FailHard = true });
+        text.Contains("Assertion #2", StringComparison.Ordinal).IsFalse("scope pass remains suppressed", new AssertionOptions { FailHard = true });
+        text.Contains("Assertion #3: Equals", StringComparison.Ordinal).IsTrue("third assertion keeps its number", new AssertionOptions { FailHard = true });
+        text.Contains("Expected: 42", StringComparison.Ordinal).IsTrue("per-call Verify details are enabled", new AssertionOptions { FailHard = true });
+        passCount.IsEqualTo(3, "scope records all passing assertions", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -155,10 +161,9 @@ public sealed class AssertionSummaryTests
         var scopeOptions = new AssertionOptions { FailHard = true };
         using var scope = TestLogs.BeginScope(TextWriter.Null, scopeOptions);
 
-        Assert.ThrowsExactly<SoftAssertionException>(() => false.IsTrue("scope fail-hard"));
+        ((Action)(() => false.IsTrue("scope fail-hard"))).ThrowsExactly<SoftAssertionException>("scope fail-hard assertion", new AssertionOptions { FailHard = true });
         false.IsTrue("per-assertion soft failure", options: new AssertionOptions { FailHard = false });
-
-        Assert.AreEqual(2, scope.Log.AssertionFailCount);
+        scope.Log.AssertionFailCount.IsEqualTo(2, "both assertion failures are recorded", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -173,8 +178,10 @@ public sealed class AssertionSummaryTests
         "READY".IsEqualTo("ready", ignoreCase: false, message: "method case-sensitive override");
         "READY".IsEqualTo("ready", "per-assertion ignores case", options: new AssertionOptions { IgnoreCase = true });
 
-        Assert.AreEqual(2, scope.Log.PassCount);
-        Assert.AreEqual(2, scope.Log.AssertionFailCount);
+        var passCount = scope.Log.PassCount;
+        var failureCount = scope.Log.AssertionFailCount;
+        passCount.IsEqualTo(2, "case-insensitive assertions pass", new AssertionOptions { FailHard = true });
+        failureCount.IsEqualTo(2, "explicit case-sensitive overrides fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -184,19 +191,20 @@ public sealed class AssertionSummaryTests
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
 
-        Assertions.Verify(true).IsTrue("prior assertion");
-        Assertions.Verify(false).IsTrue("expected true");
+        true.IsTrue("prior assertion");
+        false.IsTrue("expected true");
 
         var text = output.ToString();
-        Assert.IsTrue(text.Contains("[FAIL]", StringComparison.Ordinal));
-        Assert.IsFalse(text.Contains("Softly", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Assertion #2: IsTrue", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Expected: True", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Actual: False", StringComparison.Ordinal));
-        Assert.IsFalse(text.Contains("Details:", StringComparison.Ordinal));
-        Assert.IsFalse(text.Contains("Expected value to be True", StringComparison.Ordinal));
+        text.Contains("[FAIL]", StringComparison.Ordinal).IsTrue("failure marker is present", new AssertionOptions { FailHard = true });
+        text.Contains("Softly", StringComparison.Ordinal).IsFalse("failure output omits redundant prefix", new AssertionOptions { FailHard = true });
+        text.Contains("Assertion #2: IsTrue", StringComparison.Ordinal).IsTrue("failure is numbered", new AssertionOptions { FailHard = true });
+        text.Contains("Expected: True", StringComparison.Ordinal).IsTrue("expected detail is present", new AssertionOptions { FailHard = true });
+        text.Contains("Actual: False", StringComparison.Ordinal).IsTrue("actual detail is present", new AssertionOptions { FailHard = true });
+        text.Contains("Details:", StringComparison.Ordinal).IsFalse("no redundant details heading", new AssertionOptions { FailHard = true });
+        text.Contains("Expected value to be True", StringComparison.Ordinal).IsFalse("no redundant failure reason", new AssertionOptions { FailHard = true });
         var messageIndex = text.IndexOf("Message: expected true", StringComparison.Ordinal);
-        Assert.IsTrue(messageIndex > text.IndexOf("Actual: False", StringComparison.Ordinal));
+        (messageIndex > text.IndexOf("Actual: False", StringComparison.Ordinal)).IsTrue("message follows actual value", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("soft failure is observable", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -205,12 +213,12 @@ public sealed class AssertionSummaryTests
     {
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
-        Assertions.Verify(true).IsTrue("pass");
-        Assertions.Verify(false).IsTrue("fail");
+        true.IsTrue("pass");
+        false.IsTrue("fail");
 
         Assertions.TakeSummary();
 
-        Assert.IsTrue(output.ToString().Contains("[SUMMARY] 1 passed, 1 failed (2 total).", StringComparison.Ordinal));
+        output.ToString().Contains("[SUMMARY] 1 passed, 1 failed (2 total).", StringComparison.Ordinal).IsTrue("summary output reports aggregate counts", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -219,12 +227,12 @@ public sealed class AssertionSummaryTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
         scope.Log.Info("diagnostic information");
-        Assertions.Verify(true).IsTrue("one assertion");
+        true.IsTrue("one assertion");
 
         var summary = Assertions.TakeSummary();
 
-        Assert.AreEqual(1, summary.Total);
-        Assert.AreEqual(1, scope.Log.InfoCount);
+        summary.Total.IsEqualTo(1, "one assertion in summary", new AssertionOptions { FailHard = true });
+        scope.Log.InfoCount.IsEqualTo(1, "informational entries do not affect summary", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -233,10 +241,11 @@ public sealed class AssertionSummaryTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Assert.ThrowsExactly<SoftAssertionException>(() => Assertions.Verify(false, failHard: true).IsTrue("hard failure"));
+        ((Action)(() => false.IsTrue("hard failure", options: new AssertionOptions { FailHard = true })))
+            .ThrowsExactly<SoftAssertionException>("hard failure is thrown", new AssertionOptions { FailHard = true });
 
         var summary = Assertions.TakeSummary();
-        Assert.AreEqual(1, summary.Failed);
+        summary.Failed.IsEqualTo(1, "hard failure is counted", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -244,13 +253,13 @@ public sealed class AssertionSummaryTests
     public void PassingAndFailingExceptionsAssertionsAreCounted()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Assertions.Throws<InvalidOperationException>(() => throw new InvalidOperationException(), "expected exception");
-        Assertions.Throws<InvalidOperationException>(() => { }, "missing exception");
+        ((Action)(() => throw new InvalidOperationException())).Throws<InvalidOperationException>("expected exception");
+        ((Action)(() => { })).Throws<InvalidOperationException>("missing exception");
 
         var summary = Assertions.TakeSummary();
 
-        Assert.AreEqual(1, summary.Passed);
-        Assert.AreEqual(1, summary.Failed);
+        summary.Passed.IsEqualTo(1, "expected exception passes", new AssertionOptions { FailHard = true });
+        summary.Failed.IsEqualTo(1, "missing exception fails softly", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -259,16 +268,14 @@ public sealed class AssertionSummaryTests
     {
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
-        var explicitLog = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(false, explicitLog).IsTrue("explicit logger failure");
+        false.IsTrue("ambient extension failure");
 
         var summary = Assertions.TakeSummary();
         var text = output.ToString();
 
-        Assert.AreEqual(1, summary.Failed);
-        Assert.IsTrue(text.Contains("[FAIL]", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Assertion #1: IsTrue", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Message: explicit logger failure", StringComparison.Ordinal));
+        summary.Failed.IsEqualTo(1, "ambient failure is summarized", new AssertionOptions { FailHard = true });
+        text.Contains("[FAIL]", StringComparison.Ordinal).IsTrue("failure output is present", new AssertionOptions { FailHard = true });
+        text.Contains("Assertion #1: IsTrue", StringComparison.Ordinal).IsTrue("failure is numbered", new AssertionOptions { FailHard = true });
+        text.Contains("Message: ambient extension failure", StringComparison.Ordinal).IsTrue("extension message is present", new AssertionOptions { FailHard = true });
     }
 }

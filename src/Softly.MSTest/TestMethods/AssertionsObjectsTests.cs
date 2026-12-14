@@ -4,43 +4,41 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.Objects)]
 public sealed class AssertionsObjectsTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void ObjectEqualityIsStructuralAndCaseSensitiveForValues()
     {
-        var equivalentLog = new BaseLog(output: TextWriter.Null);
         var actual = new Dictionary<string, object?> { ["name"] = "Value", ["count"] = 2 };
         var expected = new Dictionary<string, object?> { ["count"] = 2, ["name"] = "Value" };
-        Assertions.Verify((object)actual, equivalentLog).Equals(expected, "same properties in different order");
-        equivalentLog.ThrowIfFailed();
+        actual.IsEquivalentTo(expected, "same properties in different order");
 
-        var differentLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify(actual, differentLog).Equals(
-            new Dictionary<string, object?> { ["name"] = "value", ["count"] = 2 },
-            "different string casing");
+        using (var scope = TestLogs.BeginScope(TextWriter.Null))
+        {
+            actual.IsEquivalentTo(new Dictionary<string, object?> { ["name"] = "value", ["count"] = 2 }, "different string casing");
+            ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("object string values are case-sensitive", new AssertionOptions { FailHard = true });
+        }
 
-        Assert.AreEqual(1, differentLog.FailCount);
-
-        var nullLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify((object?)null, nullLog).Equals(null, "null object values");
-        nullLog.ThrowIfFailed();
+        ((object?)null).IsEquivalentTo(null, "null object values");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void DtoObjectsAreComparedByTheirProperties()
     {
-        var log = new BaseLog(output: TextWriter.Null);
         var actual = new { Database = "Database1", Server = "Server1" };
 
-        Assertions.Verify((object)actual, log).Equals(
-            new { Database = "Database1", Server = "Server1" },
-            "matching DTO properties");
-        Assertions.Verify((object)actual, log).Equals(
-            new { Database = "Database2", Server = "Server2" },
-            "different DTO properties");
-
-        Assert.AreEqual(1, log.FailCount);
+        actual.IsEquivalentTo(new { Database = "Database1", Server = "Server1" }, "matching DTO properties");
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        actual.IsEquivalentTo(new { Database = "Database2", Server = "Server2" }, "different DTO properties");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different DTO properties fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -52,12 +50,13 @@ public sealed class AssertionsObjectsTests
         var actual = new Dictionary<string, object?> { ["name"] = "actual" };
         var expected = new Dictionary<string, object?> { ["name"] = "expected" };
 
-        Assertions.Verify((object)actual).Equals(expected, "The configured name should match.");
+        actual.IsEquivalentTo(expected, "The configured name should match.");
 
         var text = output.ToString();
-        Assert.IsTrue(text.Contains("$.name: expected", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("actual", StringComparison.Ordinal));
-        Assert.IsTrue(text.TrimEnd().EndsWith("Message: The configured name should match.", StringComparison.Ordinal));
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("structural mismatch is reported", new AssertionOptions { FailHard = true });
+        text.ContainsText("$.name: expected", "property detail is included", new AssertionOptions { FailHard = true });
+        text.ContainsText("actual", "actual value is included", new AssertionOptions { FailHard = true });
+        text.TrimEnd().EndsWith("Message: The configured name should match.", StringComparison.Ordinal).IsTrue("assertion message follows details", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -65,71 +64,55 @@ public sealed class AssertionsObjectsTests
     public void ObjectAssertionsCoverTypeNullAndReferenceIdentity()
     {
         var instance = new List<int> { 1 };
-        var log = new BaseLog(output: TextWriter.Null);
-        var assertions = Assertions.Verify((object)instance, log);
-        assertions.IsNotNull("not null");
-        assertions.IsInstanceOf<IReadOnlyList<int>>("implements read-only list");
-        assertions.AreSame(instance, "same reference");
-        assertions.AreNotSame(new List<int> { 1 }, "distinct reference");
+        instance.IsNotNull("not null");
+        instance.IsInstanceOf<IReadOnlyList<int>>("implements read-only list");
+        instance.IsSameAs(instance, "same reference");
+        instance.IsNotSameAs(new List<int> { 1 }, "distinct reference");
 
-        Assertions.Verify((object?)null, log).IsNotInstanceOf<string>("null is not an instance");
-
-        Assert.AreEqual(0, log.FailCount);
+        ((object?)null).IsNotInstanceOf<string>("null is not an instance");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void IsNullPassesForNullReference()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((object?)null, log).IsNull("null reference");
-
-        Assert.AreEqual(0, log.FailCount);
+        ((object?)null).IsNull("null reference");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void IsNullFailsForNonNullValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((object)42, log).IsNull("non-null value");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        ((object)42).IsNull("non-null value");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("non-null value is not null", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void IsNotNullFailsForNullReference()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((object?)null, log).IsNotNull("null is not non-null");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        ((object?)null).IsNotNull("null is not non-null");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("null fails IsNotNull", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void IsInstanceOfFailsForUnrelatedType()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((object)42, log).IsInstanceOf<string>("integer is not a string");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        ((object)42).IsInstanceOf<string>("integer is not a string");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("integer is not a string", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void IsNotInstanceOfFailsForAssignableType()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((object)new List<int>(), log).IsNotInstanceOf<IReadOnlyCollection<int>>("list is assignable to interface");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        new List<int>().IsNotInstanceOf<IReadOnlyCollection<int>>("list is assignable to interface");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("assignable value fails IsNotInstanceOf", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -138,11 +121,9 @@ public sealed class AssertionsObjectsTests
     {
         var actual = new List<int> { 1, 2 };
         var expected = new List<int> { 1, 2 };
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((object)actual, log).AreSame(expected, "different references");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        actual.IsSameAs(expected, "different references");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("distinct references fail IsSameAs", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -150,21 +131,17 @@ public sealed class AssertionsObjectsTests
     public void AreNotSameFailsForSameReference()
     {
         var instance = new object();
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(instance, log).AreNotSame(instance, "same reference");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        instance.IsNotSameAs(instance, "same reference");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("same reference fails IsNotSameAs", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void StructuralObjectEqualityDistinguishesNullAndEmptyObjects()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((object?)null, log).Equals(new Dictionary<string, object?>(), "null differs from empty object");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        ((object?)null).IsEquivalentTo(new Dictionary<string, object?>(), "null differs from empty object");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("null differs from an empty object", new AssertionOptions { FailHard = true });
     }
 }

@@ -4,17 +4,21 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.DateTimes)]
 public sealed class AssertionsDateTimesTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void DateTimeAssertionsUseInclusiveToleranceAndUtcInstantSemantics()
     {
-        var log = new BaseLog(output: TextWriter.Null);
         var instant = new DateTimeOffset(2026, 12, 13, 12, 0, 0, TimeSpan.Zero);
-        Assertions.Verify(instant, log).IsWithin(instant.ToOffset(TimeSpan.FromHours(-5)), TimeSpan.Zero, "same instant different offset");
-        Assertions.Verify(new DateTime(2026, 12, 13, 12, 0, 0), log)
-            .IsBefore(new DateTime(2026, 12, 13, 12, 0, 1), "ordered times");
-
-        Assert.AreEqual(0, log.FailCount);
+        instant.IsWithin(instant.ToOffset(TimeSpan.FromHours(-5)), TimeSpan.Zero, "same instant different offset");
+        new DateTime(2026, 12, 13, 12, 0, 0).IsBefore(new DateTime(2026, 12, 13, 12, 0, 1), "ordered times");
     }
 
     [TestMethod]
@@ -22,11 +26,7 @@ public sealed class AssertionsDateTimesTests
     public void DateTimeEqualityPassesForSameValue()
     {
         var value = new DateTime(2026, 12, 13, 12, 0, 0, DateTimeKind.Utc);
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(value, log).Equals(value, "same timestamp");
-
-        Assert.AreEqual(0, log.FailCount);
+        value.IsEqualTo(value, "same timestamp");
     }
 
     [TestMethod]
@@ -34,22 +34,16 @@ public sealed class AssertionsDateTimesTests
     public void DateTimeEqualityFailsForDifferentTicks()
     {
         var actual = new DateTime(2026, 12, 13, 12, 0, 0);
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(actual, log).Equals(actual.AddTicks(1), "one tick difference");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        actual.IsEqualTo(actual.AddTicks(1), "one tick difference");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different ticks fail equality", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void IsBeforePassesForEarlierValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(new DateTime(2026, 1, 1), log).IsBefore(new DateTime(2026, 1, 2), "earlier date");
-
-        Assert.AreEqual(0, log.FailCount);
+        new DateTime(2026, 1, 1).IsBefore(new DateTime(2026, 1, 2), "earlier date");
     }
 
     [TestMethod]
@@ -57,22 +51,16 @@ public sealed class AssertionsDateTimesTests
     public void IsBeforeFailsForEqualValues()
     {
         var value = new DateTime(2026, 1, 1);
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(value, log).IsBefore(value, "equal is not before");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        value.IsBefore(value, "equal is not before");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("equal is not before", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void IsAfterPassesForLaterValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(new DateTime(2026, 1, 2), log).IsAfter(new DateTime(2026, 1, 1), "later date");
-
-        Assert.AreEqual(0, log.FailCount);
+        new DateTime(2026, 1, 2).IsAfter(new DateTime(2026, 1, 1), "later date");
     }
 
     [TestMethod]
@@ -80,11 +68,9 @@ public sealed class AssertionsDateTimesTests
     public void IsAfterFailsForEqualValues()
     {
         var value = new DateTime(2026, 1, 1);
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(value, log).IsAfter(value, "equal is not after");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        value.IsAfter(value, "equal is not after");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("equal is not after", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -92,11 +78,7 @@ public sealed class AssertionsDateTimesTests
     public void IsWithinAcceptsExactToleranceBoundary()
     {
         var expected = new DateTime(2026, 1, 1);
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(expected.AddSeconds(5), log).IsWithin(expected, TimeSpan.FromSeconds(5), "inclusive tolerance boundary");
-
-        Assert.AreEqual(0, log.FailCount);
+        expected.AddSeconds(5).IsWithin(expected, TimeSpan.FromSeconds(5), "inclusive tolerance boundary");
     }
 
     [TestMethod]
@@ -104,11 +86,9 @@ public sealed class AssertionsDateTimesTests
     public void IsWithinFailsBeyondTolerance()
     {
         var expected = new DateTime(2026, 1, 1);
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(expected.AddTicks(2), log).IsWithin(expected, TimeSpan.FromTicks(1), "outside tolerance");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        expected.AddTicks(2).IsWithin(expected, TimeSpan.FromTicks(1), "outside tolerance");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("outside tolerance fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -116,9 +96,8 @@ public sealed class AssertionsDateTimesTests
     public void IsWithinRejectsNegativeTolerance()
     {
         var value = new DateTime(2026, 1, 1);
-        var assertion = Assertions.Verify(value, new BaseLog(output: TextWriter.Null));
-
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => assertion.IsWithin(value, TimeSpan.FromTicks(-1), "negative tolerance"));
+        ((Action)(() => value.IsWithin(value, TimeSpan.FromTicks(-1), "negative tolerance")))
+            .ThrowsExactly<ArgumentOutOfRangeException>("negative tolerance", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -127,10 +106,8 @@ public sealed class AssertionsDateTimesTests
     {
         var actual = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
         var expected = new DateTimeOffset(2026, 1, 1, 12, 1, 0, TimeSpan.Zero);
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(actual, log).IsWithin(expected, TimeSpan.Zero, "different instants");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        actual.IsWithin(expected, TimeSpan.Zero, "different instants");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different instants are outside tolerance", new AssertionOptions { FailHard = true });
     }
 }

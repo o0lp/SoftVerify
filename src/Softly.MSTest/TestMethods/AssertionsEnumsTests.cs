@@ -4,115 +4,92 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.Enums)]
 public sealed class AssertionsEnumsTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EnumAssertionsDetectUndefinedUnderlyingValues()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-        Assertions.VerifyEnums(DayOfWeek.Monday, log).IsDefined("defined enum value");
-        Assertions.VerifyEnums((DayOfWeek)99, log).IsNotDefined("undefined enum value");
-        Assertions.VerifyEnums((DayOfWeek)99, log).IsDefined("undefined enum fails");
-
-        Assert.AreEqual(1, log.FailCount);
+        DayOfWeek.Monday.IsDefinedValue("defined enum value");
+        ((DayOfWeek)99).IsNotDefinedValue("undefined enum value");
+        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        ((DayOfWeek)99).IsDefinedValue("undefined enum fails");
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("undefined enum is rejected", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void EnumEqualityPassesForSameValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(DayOfWeek.Friday, log).Equals(DayOfWeek.Friday, "same enum value");
-
-        Assert.AreEqual(0, log.FailCount);
+        DayOfWeek.Friday.IsEnumValue(DayOfWeek.Friday, "same enum value");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EnumEqualityFailsForDifferentValues()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(DayOfWeek.Monday, log).Equals(DayOfWeek.Tuesday, "different enum values");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        DayOfWeek.Monday.IsEnumValue(DayOfWeek.Tuesday, "different enum values");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different enum values fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void EnumNotDefinedPassesForUndefinedValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.VerifyEnums((DayOfWeek)99, log).IsNotDefined("unnamed enum value");
-
-        Assert.AreEqual(0, log.FailCount);
+        ((DayOfWeek)99).IsNotDefinedValue("unnamed enum value");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EnumNotDefinedFailsForNamedValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.VerifyEnums(DayOfWeek.Sunday, log).IsNotDefined("named enum value");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        DayOfWeek.Sunday.IsNotDefinedValue("named enum value");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("named value is defined", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EnumDefinedFailsForUnnamedValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.VerifyEnums((DayOfWeek)(-1), log).IsDefined("negative unnamed value");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        ((DayOfWeek)(-1)).IsDefinedValue("negative unnamed value");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("unnamed value is not defined", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void EnumDefinedAcceptsZeroWhenZeroIsNamed()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.VerifyEnums(Access.None, log).IsDefined("named zero value");
-
-        Assert.AreEqual(0, log.FailCount);
+        Access.None.IsDefinedValue("named zero value");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void FlagsCombinationIsNotDefinedUnlessCombinationIsNamed()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.VerifyEnums(Access.Read | Access.Write, log).IsNotDefined("unnamed flag combination");
-
-        Assert.AreEqual(0, log.FailCount);
+        (Access.Read | Access.Write).IsNotDefinedValue("unnamed flag combination");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void SignedUnderlyingEnumAcceptsMinimumNamedValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.VerifyEnums(SignedCode.Minimum, log).IsDefined("minimum signed value");
-
-        Assert.AreEqual(0, log.FailCount);
+        SignedCode.Minimum.IsDefinedValue("minimum signed value");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SignedUnderlyingEnumRejectsUnlistedIntermediateValue()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.VerifyEnums((SignedCode)0, log).IsNotDefined("unlisted intermediate value");
-
-        Assert.AreEqual(0, log.FailCount);
+        ((SignedCode)0).IsNotDefinedValue("unlisted intermediate value");
     }
 
     [Flags]
