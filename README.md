@@ -8,7 +8,7 @@ The packages target .NET 10.
 
 ## Usage
 
-Use the framework-independent `SoftVerify` package with any test framework. Import `SoftVerify.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current console output. Failed assertions are recorded and execution continues by default. In the framework's teardown, call `Assertions.TakeSummary()` and fail the test if its `Failed` count is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
+Use the framework-independent `SoftVerify` package with any test framework. Import `SoftVerify.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Value assertions return the original value, so multiple expectations can be chained against the same actual value. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current console output. Failed assertions are recorded and execution continues by default. In the framework's teardown, call `Assertions.TakeSummary()` and fail the test if its `Failed` count is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -21,7 +21,9 @@ public sealed class ExampleTests
 	[TestMethod]
 	public void ValuesAreChecked()
 	{
-		"actual".IsEqualTo("expected", "sample value");
+		"ready"
+			.StartsWithText("re", "starts with text")
+			.EndsWithText("dy", "ends with text");
 		42.IsGreaterThan(0, "sample number is positive");
 		new[] { "a", "b" }.ContainsValue("a", "expected item is present");
 	}

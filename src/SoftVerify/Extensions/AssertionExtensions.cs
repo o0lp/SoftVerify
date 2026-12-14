@@ -2,222 +2,223 @@ namespace SoftVerify.Extensions;
 
 /// <summary>
 /// Provides natural-language assertion extensions that delegate to the Verify assertion factories.
+/// Value assertions return the original value so multiple expectations can be chained.
 /// </summary>
 public static class AssertionExtensions
 {
     /// <summary>Asserts that a boolean value is true.</summary>
-    public static void IsTrue(this bool actual, string message) => Assertions.Verify(actual).IsTrue(message);
+    public static bool IsTrue(this bool actual, string message) => Record(actual, () => Assertions.Verify(actual).IsTrue(message));
 
     /// <summary>Asserts that a boolean value is false.</summary>
-    public static void IsFalse(this bool actual, string message) => Assertions.Verify(actual).IsFalse(message);
+    public static bool IsFalse(this bool actual, string message) => Record(actual, () => Assertions.Verify(actual).IsFalse(message));
 
     /// <summary>Asserts that a string equals the expected value using ordinal comparison.</summary>
-    public static void IsEqualTo(this string? actual, string? expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static string? IsEqualTo(this string? actual, string? expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that a string equals the expected value with the selected case sensitivity.</summary>
-    public static void IsEqualTo(this string? actual, string? expected, bool ignoreCase, string message) => Assertions.Verify(actual).Equals(expected, message, ignoreCase);
+    public static string? IsEqualTo(this string? actual, string? expected, bool ignoreCase, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message, ignoreCase));
 
     /// <summary>Asserts that a string does not equal the expected value.</summary>
-    public static void IsNotEqualTo(this string? actual, string? expected, string message) => Assertions.Verify(actual).DoesNotEqual(expected, message);
+    public static string? IsNotEqualTo(this string? actual, string? expected, string message) => Record(actual, () => Assertions.Verify(actual).DoesNotEqual(expected, message));
 
     /// <summary>Asserts that a string does not equal the expected value with the selected case sensitivity.</summary>
-    public static void IsNotEqualTo(this string? actual, string? expected, bool ignoreCase, string message) => Assertions.Verify(actual).DoesNotEqual(expected, message, ignoreCase);
+    public static string? IsNotEqualTo(this string? actual, string? expected, bool ignoreCase, string message) => Record(actual, () => Assertions.Verify(actual).DoesNotEqual(expected, message, ignoreCase));
 
     /// <summary>Asserts that a string contains the expected text.</summary>
-    public static void ContainsText(this string? actual, string expected, string message) => Assertions.Verify(actual).Contains(expected, message);
+    public static string? ContainsText(this string? actual, string expected, string message) => Record(actual, () => Assertions.Verify(actual).Contains(expected, message));
 
     /// <summary>Asserts that a string contains the expected text with the selected case sensitivity.</summary>
-    public static void ContainsText(this string? actual, string expected, bool ignoreCase, string message) => Assertions.Verify(actual).Contains(expected, message, ignoreCase);
+    public static string? ContainsText(this string? actual, string expected, bool ignoreCase, string message) => Record(actual, () => Assertions.Verify(actual).Contains(expected, message, ignoreCase));
 
     /// <summary>Asserts that a string does not contain the expected text.</summary>
-    public static void DoesNotContainText(this string? actual, string expected, string message) => Assertions.Verify(actual).DoesNotContain(expected, message);
+    public static string? DoesNotContainText(this string? actual, string expected, string message) => Record(actual, () => Assertions.Verify(actual).DoesNotContain(expected, message));
 
     /// <summary>Asserts that a string does not contain the expected text with the selected case sensitivity.</summary>
-    public static void DoesNotContainText(this string? actual, string expected, bool ignoreCase, string message) => Assertions.Verify(actual).DoesNotContain(expected, message, ignoreCase);
+    public static string? DoesNotContainText(this string? actual, string expected, bool ignoreCase, string message) => Record(actual, () => Assertions.Verify(actual).DoesNotContain(expected, message, ignoreCase));
 
     /// <summary>Asserts that a string starts with the expected text.</summary>
-    public static void StartsWithText(this string? actual, string expected, string message) => Assertions.Verify(actual).StartsWith(expected, message);
+    public static string? StartsWithText(this string? actual, string expected, string message) => Record(actual, () => Assertions.Verify(actual).StartsWith(expected, message));
 
     /// <summary>Asserts that a string starts with the expected text with the selected case sensitivity.</summary>
-    public static void StartsWithText(this string? actual, string expected, bool ignoreCase, string message) => Assertions.Verify(actual).StartsWith(expected, message, ignoreCase);
+    public static string? StartsWithText(this string? actual, string expected, bool ignoreCase, string message) => Record(actual, () => Assertions.Verify(actual).StartsWith(expected, message, ignoreCase));
 
     /// <summary>Asserts that a string ends with the expected text.</summary>
-    public static void EndsWithText(this string? actual, string expected, string message) => Assertions.Verify(actual).EndsWith(expected, message);
+    public static string? EndsWithText(this string? actual, string expected, string message) => Record(actual, () => Assertions.Verify(actual).EndsWith(expected, message));
 
     /// <summary>Asserts that a string ends with the expected text with the selected case sensitivity.</summary>
-    public static void EndsWithText(this string? actual, string expected, bool ignoreCase, string message) => Assertions.Verify(actual).EndsWith(expected, message, ignoreCase);
+    public static string? EndsWithText(this string? actual, string expected, bool ignoreCase, string message) => Record(actual, () => Assertions.Verify(actual).EndsWith(expected, message, ignoreCase));
 
     /// <summary>Asserts that a string is null or empty.</summary>
-    public static void IsNullOrEmpty(this string? actual, string message) => Assertions.Verify(actual).IsNullOrEmpty(message);
+    public static string? IsNullOrEmpty(this string? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNullOrEmpty(message));
 
     /// <summary>Asserts that a string is not null or empty.</summary>
-    public static void IsNotNullOrEmpty(this string? actual, string message) => Assertions.Verify(actual).IsNotNullOrEmpty(message);
+    public static string? IsNotNullOrEmpty(this string? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNotNullOrEmpty(message));
 
     /// <summary>Asserts that a string is null, empty, or whitespace.</summary>
-    public static void IsNullOrWhiteSpace(this string? actual, string message) => Assertions.Verify(actual).IsNullOrWhiteSpace(message);
+    public static string? IsNullOrWhiteSpace(this string? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNullOrWhiteSpace(message));
 
     /// <summary>Asserts that a string contains at least one non-whitespace character.</summary>
-    public static void IsNotNullOrWhiteSpace(this string? actual, string message) => Assertions.Verify(actual).IsNotNullOrWhiteSpace(message);
+    public static string? IsNotNullOrWhiteSpace(this string? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNotNullOrWhiteSpace(message));
 
     /// <summary>Asserts that a string matches a regular expression.</summary>
-    public static void Matches(this string? actual, string pattern, string message) => Assertions.Verify(actual).Matches(pattern, message);
+    public static string? Matches(this string? actual, string pattern, string message) => Record(actual, () => Assertions.Verify(actual).Matches(pattern, message));
 
     /// <summary>Asserts that a string matches a regular expression using the specified options.</summary>
-    public static void Matches(this string? actual, string pattern, RegexOptions options, string message) => Assertions.Verify(actual).Matches(pattern, message, options);
+    public static string? Matches(this string? actual, string pattern, RegexOptions options, string message) => Record(actual, () => Assertions.Verify(actual).Matches(pattern, message, options));
 
     /// <summary>Asserts that an integer equals the expected value.</summary>
-    public static void IsEqualTo(this int actual, int expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static int IsEqualTo(this int actual, int expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that an integer does not equal the expected value.</summary>
-    public static void IsNotEqualTo(this int actual, int expected, string message) => Assertions.Verify(actual).DoesNotEqual(expected, message);
+    public static int IsNotEqualTo(this int actual, int expected, string message) => Record(actual, () => Assertions.Verify(actual).DoesNotEqual(expected, message));
 
     /// <summary>Asserts that a numeric value equals the expected value.</summary>
-    public static void IsEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Assertions.Verify(actual).Equals(expected, message);
+    public static T IsEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that a numeric value does not equal the expected value.</summary>
-    public static void IsNotEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Assertions.Verify(actual).DoesNotEqual(expected, message);
+    public static T IsNotEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).DoesNotEqual(expected, message));
 
     /// <summary>Asserts that a numeric value is greater than expected.</summary>
-    public static void IsGreaterThan<T>(this T actual, T expected, string message) where T : INumber<T> => Assertions.Verify(actual).IsGreaterThan(expected, message);
+    public static T IsGreaterThan<T>(this T actual, T expected, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).IsGreaterThan(expected, message));
 
     /// <summary>Asserts that a numeric value is greater than or equal to expected.</summary>
-    public static void IsGreaterThanOrEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Assertions.Verify(actual).IsGreaterThanOrEqualTo(expected, message);
+    public static T IsGreaterThanOrEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).IsGreaterThanOrEqualTo(expected, message));
 
     /// <summary>Asserts that a numeric value is less than expected.</summary>
-    public static void IsLessThan<T>(this T actual, T expected, string message) where T : INumber<T> => Assertions.Verify(actual).IsLessThan(expected, message);
+    public static T IsLessThan<T>(this T actual, T expected, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).IsLessThan(expected, message));
 
     /// <summary>Asserts that a numeric value is less than or equal to expected.</summary>
-    public static void IsLessThanOrEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Assertions.Verify(actual).IsLessThanOrEqualTo(expected, message);
+    public static T IsLessThanOrEqualTo<T>(this T actual, T expected, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).IsLessThanOrEqualTo(expected, message));
 
     /// <summary>Asserts that a numeric value is within the inclusive range.</summary>
-    public static void IsInRange<T>(this T actual, T minimum, T maximum, string message) where T : INumber<T> => Assertions.Verify(actual).IsInRange(minimum, maximum, message);
+    public static T IsInRange<T>(this T actual, T minimum, T maximum, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).IsInRange(minimum, maximum, message));
 
     /// <summary>Asserts that a numeric value is within tolerance of expected.</summary>
-    public static void IsCloseTo<T>(this T actual, T expected, T tolerance, string message) where T : INumber<T> => Assertions.Verify(actual).IsCloseTo(expected, tolerance, message);
+    public static T IsCloseTo<T>(this T actual, T expected, T tolerance, string message) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual).IsCloseTo(expected, tolerance, message));
 
     /// <summary>Asserts that a value is structurally equivalent to the expected object.</summary>
-    public static void IsEquivalentTo(this object? actual, object? expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static object? IsEquivalentTo(this object? actual, object? expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that a value is structurally equivalent using the selected null handling and JSON formatting.</summary>
-    public static void IsEquivalentTo(this object? actual, object? expected, NullValueHandling nullValueHandling, Formatting formatting, string message) =>
-        Assertions.Verify(actual).Equals(expected, message, nullValueHandling, formatting);
+    public static object? IsEquivalentTo(this object? actual, object? expected, NullValueHandling nullValueHandling, Formatting formatting, string message) =>
+        Record(actual, () => Assertions.Verify(actual).Equals(expected, message, nullValueHandling, formatting));
 
     /// <summary>Asserts that a value is null.</summary>
-    public static void IsNull(this object? actual, string message) => Assertions.Verify(actual).IsNull(message);
+    public static object? IsNull(this object? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNull(message));
 
     /// <summary>Asserts that a value is not null.</summary>
-    public static void IsNotNull(this object? actual, string message) => Assertions.Verify(actual).IsNotNull(message);
+    public static object? IsNotNull(this object? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNotNull(message));
 
     /// <summary>Asserts that a value is assignable to the requested type.</summary>
-    public static void IsInstanceOf<T>(this object? actual, string message) => Assertions.Verify(actual).IsInstanceOf<T>(message);
+    public static object? IsInstanceOf<T>(this object? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsInstanceOf<T>(message));
 
     /// <summary>Asserts that a value is not assignable to the requested type.</summary>
-    public static void IsNotInstanceOf<T>(this object? actual, string message) => Assertions.Verify(actual).IsNotInstanceOf<T>(message);
+    public static object? IsNotInstanceOf<T>(this object? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNotInstanceOf<T>(message));
 
     /// <summary>Asserts that a value is the same object reference as expected.</summary>
-    public static void IsSameAs(this object? actual, object? expected, string message) => Assertions.Verify(actual).AreSame(expected, message);
+    public static object? IsSameAs(this object? actual, object? expected, string message) => Record(actual, () => Assertions.Verify(actual).AreSame(expected, message));
 
     /// <summary>Asserts that a value is not the same object reference as expected.</summary>
-    public static void IsNotSameAs(this object? actual, object? expected, string message) => Assertions.Verify(actual).AreNotSame(expected, message);
+    public static object? IsNotSameAs(this object? actual, object? expected, string message) => Record(actual, () => Assertions.Verify(actual).AreNotSame(expected, message));
 
     /// <summary>Asserts that two sequences contain equal values in the same order.</summary>
-    public static void SequenceEquals<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static IEnumerable<T>? SequenceEquals<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that two sequences contain equal values in the same order using a comparer.</summary>
-    public static void SequenceEquals<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, IEqualityComparer<T> comparer, string message) => Assertions.Verify(actual).Equals(expected, message, comparer: comparer);
+    public static IEnumerable<T>? SequenceEquals<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, IEqualityComparer<T> comparer, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message, comparer: comparer));
 
     /// <summary>Asserts that two sequences contain the same values regardless of order.</summary>
-    public static void HasSameItemsAs<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, string message) => Assertions.Verify(actual).Equals(expected, message, ignoreOrder: true);
+    public static IEnumerable<T>? HasSameItemsAs<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message, ignoreOrder: true));
 
     /// <summary>Asserts that two sequences contain the same values regardless of order using a comparer.</summary>
-    public static void HasSameItemsAs<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, IEqualityComparer<T> comparer, string message) => Assertions.Verify(actual).Equals(expected, message, ignoreOrder: true, comparer: comparer);
+    public static IEnumerable<T>? HasSameItemsAs<T>(this IEnumerable<T>? actual, IEnumerable<T> expected, IEqualityComparer<T> comparer, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message, ignoreOrder: true, comparer: comparer));
 
     /// <summary>Asserts that a sequence contains the expected value.</summary>
-    public static void ContainsValue<T>(this IEnumerable<T>? actual, T expected, string message) => Assertions.Verify(actual).Contains(expected, message);
+    public static IEnumerable<T>? ContainsValue<T>(this IEnumerable<T>? actual, T expected, string message) => Record(actual, () => Assertions.Verify(actual).Contains(expected, message));
 
     /// <summary>Asserts that a sequence contains the expected value using a comparer.</summary>
-    public static void ContainsValue<T>(this IEnumerable<T>? actual, T expected, IEqualityComparer<T> comparer, string message) => Assertions.Verify(actual).Contains(expected, message, comparer);
+    public static IEnumerable<T>? ContainsValue<T>(this IEnumerable<T>? actual, T expected, IEqualityComparer<T> comparer, string message) => Record(actual, () => Assertions.Verify(actual).Contains(expected, message, comparer));
 
     /// <summary>Asserts that a sequence does not contain the expected value.</summary>
-    public static void DoesNotContainValue<T>(this IEnumerable<T>? actual, T expected, string message) => Assertions.Verify(actual).DoesNotContain(expected, message);
+    public static IEnumerable<T>? DoesNotContainValue<T>(this IEnumerable<T>? actual, T expected, string message) => Record(actual, () => Assertions.Verify(actual).DoesNotContain(expected, message));
 
     /// <summary>Asserts that a sequence does not contain the expected value using a comparer.</summary>
-    public static void DoesNotContainValue<T>(this IEnumerable<T>? actual, T expected, IEqualityComparer<T> comparer, string message) => Assertions.Verify(actual).DoesNotContain(expected, message, comparer);
+    public static IEnumerable<T>? DoesNotContainValue<T>(this IEnumerable<T>? actual, T expected, IEqualityComparer<T> comparer, string message) => Record(actual, () => Assertions.Verify(actual).DoesNotContain(expected, message, comparer));
 
     /// <summary>Asserts that two nested string collections are equal.</summary>
-    public static void AreNestedCollectionsEqual(this List<List<string>> actual, List<List<string>> expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static List<List<string>> AreNestedCollectionsEqual(this List<List<string>> actual, List<List<string>> expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that a sequence has the expected number of elements.</summary>
-    public static void HasCount<T>(this IEnumerable<T>? actual, int expectedCount, string message) => Assertions.Verify(actual).HasCount(expectedCount, message);
+    public static IEnumerable<T>? HasCount<T>(this IEnumerable<T>? actual, int expectedCount, string message) => Record(actual, () => Assertions.Verify(actual).HasCount(expectedCount, message));
 
     /// <summary>Asserts that a sequence is empty.</summary>
-    public static void IsEmpty<T>(this IEnumerable<T>? actual, string message) => Assertions.Verify(actual).IsEmpty(message);
+    public static IEnumerable<T>? IsEmpty<T>(this IEnumerable<T>? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsEmpty(message));
 
     /// <summary>Asserts that a sequence is not empty.</summary>
-    public static void IsNotEmpty<T>(this IEnumerable<T>? actual, string message) => Assertions.Verify(actual).IsNotEmpty(message);
+    public static IEnumerable<T>? IsNotEmpty<T>(this IEnumerable<T>? actual, string message) => Record(actual, () => Assertions.Verify(actual).IsNotEmpty(message));
 
     /// <summary>Asserts that every sequence element satisfies the predicate.</summary>
-    public static void AllSatisfy<T>(this IEnumerable<T>? actual, Func<T, bool> predicate, string message) => Assertions.Verify(actual).AllSatisfy(predicate, message);
+    public static IEnumerable<T>? AllSatisfy<T>(this IEnumerable<T>? actual, Func<T, bool> predicate, string message) => Record(actual, () => Assertions.Verify(actual).AllSatisfy(predicate, message));
 
     /// <summary>Asserts that at least one sequence element satisfies the predicate.</summary>
-    public static void AnySatisfy<T>(this IEnumerable<T>? actual, Func<T, bool> predicate, string message) => Assertions.Verify(actual).AnySatisfy(predicate, message);
+    public static IEnumerable<T>? AnySatisfy<T>(this IEnumerable<T>? actual, Func<T, bool> predicate, string message) => Record(actual, () => Assertions.Verify(actual).AnySatisfy(predicate, message));
 
     /// <summary>Asserts that a date/time value equals the expected value.</summary>
-    public static void IsEqualTo(this DateTime actual, DateTime expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static DateTime IsEqualTo(this DateTime actual, DateTime expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that a date/time offset equals the expected instant.</summary>
-    public static void IsEqualTo(this DateTimeOffset actual, DateTimeOffset expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static DateTimeOffset IsEqualTo(this DateTimeOffset actual, DateTimeOffset expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that a date/time value precedes expected.</summary>
-    public static void IsBefore(this DateTime actual, DateTime expected, string message) => Assertions.Verify(actual).IsBefore(expected, message);
+    public static DateTime IsBefore(this DateTime actual, DateTime expected, string message) => Record(actual, () => Assertions.Verify(actual).IsBefore(expected, message));
 
     /// <summary>Asserts that a date/time offset precedes expected.</summary>
-    public static void IsBefore(this DateTimeOffset actual, DateTimeOffset expected, string message) => Assertions.Verify(actual).IsBefore(expected, message);
+    public static DateTimeOffset IsBefore(this DateTimeOffset actual, DateTimeOffset expected, string message) => Record(actual, () => Assertions.Verify(actual).IsBefore(expected, message));
 
     /// <summary>Asserts that a date/time value follows expected.</summary>
-    public static void IsAfter(this DateTime actual, DateTime expected, string message) => Assertions.Verify(actual).IsAfter(expected, message);
+    public static DateTime IsAfter(this DateTime actual, DateTime expected, string message) => Record(actual, () => Assertions.Verify(actual).IsAfter(expected, message));
 
     /// <summary>Asserts that a date/time offset follows expected.</summary>
-    public static void IsAfter(this DateTimeOffset actual, DateTimeOffset expected, string message) => Assertions.Verify(actual).IsAfter(expected, message);
+    public static DateTimeOffset IsAfter(this DateTimeOffset actual, DateTimeOffset expected, string message) => Record(actual, () => Assertions.Verify(actual).IsAfter(expected, message));
 
     /// <summary>Asserts that a date/time value is within tolerance of expected.</summary>
-    public static void IsWithin(this DateTime actual, DateTime expected, TimeSpan tolerance, string message) => Assertions.Verify(actual).IsWithin(expected, tolerance, message);
+    public static DateTime IsWithin(this DateTime actual, DateTime expected, TimeSpan tolerance, string message) => Record(actual, () => Assertions.Verify(actual).IsWithin(expected, tolerance, message));
 
     /// <summary>Asserts that a date/time offset is within tolerance of expected.</summary>
-    public static void IsWithin(this DateTimeOffset actual, DateTimeOffset expected, TimeSpan tolerance, string message) => Assertions.Verify(actual).IsWithin(expected, tolerance, message);
+    public static DateTimeOffset IsWithin(this DateTimeOffset actual, DateTimeOffset expected, TimeSpan tolerance, string message) => Record(actual, () => Assertions.Verify(actual).IsWithin(expected, tolerance, message));
 
     /// <summary>Asserts that an enum value equals the expected value.</summary>
-    public static void IsEnumValue<TEnum>(this TEnum actual, TEnum expected, string message) where TEnum : struct, Enum => Assertions.VerifyEnums(actual).Equals(expected, message);
+    public static TEnum IsEnumValue<TEnum>(this TEnum actual, TEnum expected, string message) where TEnum : struct, Enum => Record(actual, () => Assertions.VerifyEnums(actual).Equals(expected, message));
 
     /// <summary>Asserts that an enum value is defined by its enum type.</summary>
-    public static void IsDefinedValue<TEnum>(this TEnum actual, string message) where TEnum : struct, Enum => Assertions.VerifyEnums(actual).IsDefined(message);
+    public static TEnum IsDefinedValue<TEnum>(this TEnum actual, string message) where TEnum : struct, Enum => Record(actual, () => Assertions.VerifyEnums(actual).IsDefined(message));
 
     /// <summary>Asserts that an enum value is not defined by its enum type.</summary>
-    public static void IsNotDefinedValue<TEnum>(this TEnum actual, string message) where TEnum : struct, Enum => Assertions.VerifyEnums(actual).IsNotDefined(message);
+    public static TEnum IsNotDefinedValue<TEnum>(this TEnum actual, string message) where TEnum : struct, Enum => Record(actual, () => Assertions.VerifyEnums(actual).IsNotDefined(message));
 
     /// <summary>Asserts that an HTTP status code equals the expected code.</summary>
-    public static void IsEqualTo(this HttpStatusCode actual, HttpStatusCode expected, string message) => Assertions.Verify(actual).Equals(expected, message);
+    public static HttpStatusCode IsEqualTo(this HttpStatusCode actual, HttpStatusCode expected, string message) => Record(actual, () => Assertions.Verify(actual).Equals(expected, message));
 
     /// <summary>Asserts that an HTTP status code is successful.</summary>
-    public static void IsSuccessStatus(this HttpStatusCode actual, string message) => Assertions.Verify(actual).IsSuccess(message);
+    public static HttpStatusCode IsSuccessStatus(this HttpStatusCode actual, string message) => Record(actual, () => Assertions.Verify(actual).IsSuccess(message));
 
     /// <summary>Asserts that an HTTP status code is a redirection.</summary>
-    public static void IsRedirectionStatus(this HttpStatusCode actual, string message) => Assertions.Verify(actual).IsRedirection(message);
+    public static HttpStatusCode IsRedirectionStatus(this HttpStatusCode actual, string message) => Record(actual, () => Assertions.Verify(actual).IsRedirection(message));
 
     /// <summary>Asserts that an HTTP status code is a client error.</summary>
-    public static void IsClientErrorStatus(this HttpStatusCode actual, string message) => Assertions.Verify(actual).IsClientError(message);
+    public static HttpStatusCode IsClientErrorStatus(this HttpStatusCode actual, string message) => Record(actual, () => Assertions.Verify(actual).IsClientError(message));
 
     /// <summary>Asserts that an HTTP status code is a server error.</summary>
-    public static void IsServerErrorStatus(this HttpStatusCode actual, string message) => Assertions.Verify(actual).IsServerError(message);
+    public static HttpStatusCode IsServerErrorStatus(this HttpStatusCode actual, string message) => Record(actual, () => Assertions.Verify(actual).IsServerError(message));
 
     /// <summary>Asserts that an HTTP status code is within the inclusive range.</summary>
-    public static void IsStatusInRange(this HttpStatusCode actual, HttpStatusCode minimum, HttpStatusCode maximum, string message) => Assertions.Verify(actual).IsInRange(minimum, maximum, message);
+    public static HttpStatusCode IsStatusInRange(this HttpStatusCode actual, HttpStatusCode minimum, HttpStatusCode maximum, string message) => Record(actual, () => Assertions.Verify(actual).IsInRange(minimum, maximum, message));
 
     /// <summary>Asserts that a nullable value has a value.</summary>
-    public static void HasAValue<T>(this T? actual, string message) where T : struct => Assertions.Verify((object?)actual).IsNotNull(message);
+    public static T? HasAValue<T>(this T? actual, string message) where T : struct => Record(actual, () => Assertions.Verify((object?)actual).IsNotNull(message));
 
     /// <summary>Asserts that a nullable value is null.</summary>
-    public static void IsNull<T>(this T? actual, string message) where T : struct => Assertions.Verify((object?)actual).IsNull(message);
+    public static T? IsNull<T>(this T? actual, string message) where T : struct => Record(actual, () => Assertions.Verify((object?)actual).IsNull(message));
 
     /// <summary>Asserts that an action throws the expected exception type.</summary>
     public static TException? Throws<TException>(this Action action, string message) where TException : Exception => Assertions.Throws<TException>(action, message);
@@ -230,4 +231,10 @@ public static class AssertionExtensions
 
     /// <summary>Asserts that an asynchronous action throws exactly the expected exception type.</summary>
     public static Task<TException?> ThrowsExactlyAsync<TException>(this Func<Task> action, string message) where TException : Exception => Assertions.ThrowsAsync<TException>(action, message, exactType: true);
+
+    private static T Record<T>(T actual, Action assertion)
+    {
+        assertion();
+        return actual;
+    }
 }

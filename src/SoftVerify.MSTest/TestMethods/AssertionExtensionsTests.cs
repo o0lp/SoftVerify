@@ -29,9 +29,13 @@ public sealed class AssertionExtensionsTests
         "text".IsNotNullOrEmpty("text is not empty");
         " \t".IsNullOrWhiteSpace("whitespace text");
         "text".IsNotNullOrWhiteSpace("non-whitespace text");
+        var chained = "ready"
+            .StartsWithText("re", "starts with text")
+            .EndsWithText("dy", "ends with text");
 
+        Assert.AreEqual("ready", chained);
         Assert.AreEqual(0, scope.Log.AssertionFailCount);
-        Assert.AreEqual(19, scope.Log.PassCount);
+        Assert.AreEqual(21, scope.Log.PassCount);
     }
 
     [TestMethod]
@@ -64,9 +68,11 @@ public sealed class AssertionExtensionsTests
         5m.IsLessThanOrEqualTo(5m, "less than or equal");
         5m.IsInRange(4m, 6m, "in range");
         5m.IsCloseTo(5.1m, 0.1m, "within tolerance");
+        var chained = 5m.IsGreaterThan(4m, "greater than in chain").IsLessThan(6m, "less than in chain");
 
+        Assert.AreEqual(5m, chained);
         Assert.AreEqual(0, scope.Log.AssertionFailCount);
-        Assert.AreEqual(8, scope.Log.PassCount);
+        Assert.AreEqual(10, scope.Log.PassCount);
     }
 
     [TestMethod]
