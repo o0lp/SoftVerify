@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".github/copilot-instructions.md" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="src/Softly.MSTest/Softly.MSTest.csproj" />
+  <Project Path="src/Softly/Softly.csproj" />
+</Solution>
