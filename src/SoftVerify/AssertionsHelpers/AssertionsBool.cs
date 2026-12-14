@@ -33,7 +33,7 @@ public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false)
     {
         var matches = ActualValue == expected;
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{expected}', actual '{ActualValue}' for '{message}'{Environment.NewLine}");
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{expected}', actual '{ActualValue}' for '{message}'{Environment.NewLine}", false);
 
         if (matches)
         {

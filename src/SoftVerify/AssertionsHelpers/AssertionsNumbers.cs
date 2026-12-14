@@ -102,7 +102,7 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
     {
         if (passed)
         {
-            Logging.Pass(message, $"Numeric assertion passed for '{message}'.", true);
+            Logging.Pass(message, failureReason, true);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);

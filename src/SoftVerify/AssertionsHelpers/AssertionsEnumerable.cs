@@ -97,7 +97,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     {
         if (passed)
         {
-            Logging.Pass(message, $"Assertion passed for '{message}'.", true);
+            Logging.Pass(message, failureReason, true);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);

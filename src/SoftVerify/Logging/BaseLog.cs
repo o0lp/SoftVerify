@@ -185,6 +185,35 @@ public class BaseLog
     public int FailCount => LogEntries.Count(entry => entry.LogLevel == LogLevel.Fail);
 
     /// <summary>
+    /// Gets the number of passing assertions in the log.
+    /// </summary>
+    public int PassCount => LogEntries.Count(entry => entry.IsAssertion && entry.LogLevel == LogLevel.Pass);
+
+    /// <summary>
+    /// Gets the number of failed assertions in the log.
+    /// </summary>
+    public int AssertionFailCount => LogEntries.Count(entry => entry.IsAssertion && entry.LogLevel == LogLevel.Fail);
+
+    /// <summary>
+    /// Returns and writes the assertion summary, then removes assertion entries so the next summary starts fresh.
+    /// </summary>
+    /// <returns>The counts of passing and failing assertions.</returns>
+    public AssertionSummary TakeAssertionSummary()
+    {
+        AssertionSummary summary;
+        lock (_logEntriesLock)
+        {
+            var passed = _logEntries.Count(entry => entry.IsAssertion && entry.LogLevel == LogLevel.Pass);
+            var failed = _logEntries.Count(entry => entry.IsAssertion && entry.LogLevel == LogLevel.Fail);
+            summary = new AssertionSummary(passed, failed);
+            _logEntries.RemoveAll(entry => entry.IsAssertion);
+        }
+
+        WriteLine($"[SoftVerify SUMMARY] {summary.Passed} passed, {summary.Failed} failed ({summary.Total} total).", false);
+        return summary;
+    }
+
+    /// <summary>
     /// Throws a <see cref="SoftAssertionException"/> containing every recorded failure.
     /// Call this once at the end of a test to make accumulated soft failures fail the test.
     /// </summary>
@@ -297,12 +326,14 @@ public class BaseLog
     /// <param name="isAssertion">If log is from assertion.</param>
     public void Pass(string msg, string passReason, bool isAssertion)
     {
-        var message = new StringBuilder();
-        message.Append("Passed:");
-        message.Append(passReason);
-        WriteLine(message.ToString(), false);
+        var assertionLog = isAssertion ? TestLogs.Log : this;
+        assertionLog.WriteLine($"[SoftVerify PASS] {msg}: {passReason}", false);
         var line = new BaseConsoleLog(msg, LogLevel.Pass, passReason, isAssertion);
         AddEntry(line);
+        if (isAssertion && !ReferenceEquals(assertionLog, this))
+        {
+            assertionLog.AddEntry(line);
+        }
     }
 
     /// <summary>
@@ -314,12 +345,14 @@ public class BaseLog
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
-        var message = new StringBuilder();
-        message.Append("FAILED:");
-        message.Append(error.FailureReason);
-        WriteLine(message.ToString(), false);
+        var assertionLog = isAssertion ? TestLogs.Log : this;
+        assertionLog.WriteLine($"[SoftVerify FAIL] {msg}: {error.FailureReason}", false);
         var line = new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion);
         AddEntry(line);
+        if (isAssertion && !ReferenceEquals(assertionLog, this))
+        {
+            assertionLog.AddEntry(line);
+        }
 
         if (failHard)
         {

@@ -1,4 +1,4 @@
-namespace SoftVerify.MSTest;
+namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Enumerable)]
@@ -87,7 +87,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(new[] { 1, 2 }, log).HasCount(3, "count mismatch");
+        Verify([1, 2], log).HasCount(3, "count mismatch");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -96,7 +96,7 @@ public sealed class AssertionsEnumerableTests
     [TestCategory(TestTrait.Negative)]
     public void NegativeExpectedCountThrowsArgumentOutOfRangeException()
     {
-        var assertion = Verify(new[] { 1 }, new BaseLog(output: TextWriter.Null));
+        var assertion = Verify([1], new BaseLog(output: TextWriter.Null));
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => assertion.HasCount(-1, "invalid count"));
     }
@@ -107,7 +107,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(new[] { 1, 2, 3 }, log).Equals(new[] { 1, 2, 3 }, "same order");
+        Verify([1, 2, 3], log).Equals([1, 2, 3], "same order");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -118,7 +118,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(new[] { 1, 2, 3 }, log).Equals(new[] { 3, 2, 1 }, "different order");
+        Verify([1, 2, 3], log).Equals([3, 2, 1], "different order");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -140,7 +140,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(new[] { 1, 2, -1 }, log).AllSatisfy(value => value > 0, "one non-positive element");
+        Verify([1, 2, -1], log).AllSatisfy(value => value > 0, "one non-positive element");
 
         Assert.AreEqual(1, log.FailCount);
     }

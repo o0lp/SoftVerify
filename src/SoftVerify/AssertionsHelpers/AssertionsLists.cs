@@ -56,7 +56,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
             .AppendLine($"{count}. ASSERTION: Checking lists are equal for '{message}'")
             .AppendLine($"Expected: {expected.GetJsonFromObject(formatting: Formatting.None)}")
             .AppendLine($"Actual: {actual.GetJsonFromObject(formatting: Formatting.None)}");
-        Logging.Write(description.ToString());
+        Logging.Write(description.ToString(), false);
 
         if (matches)
         {

@@ -4,22 +4,21 @@ SoftVerify collects assertion failures so a test can report multiple problems in
 ## Packages
 
 - `SoftVerify` contains framework-independent assertions and logging.
-- `SoftVerify.MSTest` provides MSTest integration through `SoftVerifyTestMethodAttribute`.
-
-Both packages currently target .NET 10.
+The packages target .NET 10.
 
 ## Usage
 
-For MSTest, install both `SoftVerify` and `SoftVerify.MSTest`, then use `[SoftVerifyTestMethod]` on each test to get an isolated log and automatic aggregated failure handling. This does not require inheriting from a SoftVerify base class, so existing test-class base classes remain usable. Import the assertion factories with `using static` once per file; no alias or per-test `BaseLog` setup is needed. By default, failed assertions are recorded and execution continues. Pass `failHard: true` to a `Verify` overload to throw `SoftAssertionException` immediately when that assertion fails.
+Use the framework-independent `SoftVerify` package with any test framework. Import the assertion factories with `using static` once per file; no per-test logger setup is needed. Assertions write their result and details to the current console output. Failed assertions are recorded and execution continues by default. In the framework's teardown, call `Assertions.TakeSummary()` and fail the test if its `Failed` count is nonzero. Taking a summary writes the aggregate counts and resets them for the next test. Pass `failHard: true` to a `Verify` overload to throw `SoftAssertionException` immediately when that assertion fails.
 
 ```csharp
-using SoftVerify.MSTest;
-using static SoftVerify.Assertions.Assertions;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using SoftVerify;
+using static SoftVerify.Assertions;
 
 [TestClass]
 public sealed class ExampleTests
 {
-	[SoftVerifyTestMethod]
+	[TestMethod]
 	public void ValuesAreChecked()
 	{
 		Verify("actual").Equals("expected", "sample value");
@@ -28,18 +27,14 @@ public sealed class ExampleTests
 }
 ```
 
-For other test frameworks, or MSTest tests that need to keep `[TestMethod]`, start an isolated log scope and check it in the framework's cleanup/teardown phase:
+In teardown, use the test framework's own assertion to fail when `Failed` is nonzero:
 
 ```csharp
-using SoftVerify.Logging;
-using static SoftVerify.Assertions.Assertions;
-
-using var scope = TestLogs.BeginScope();
-Verify("actual").Equals("expected", "sample value");
-scope.Log.ThrowIfFailed();
+var summary = Assertions.TakeSummary();
+Assert.AreEqual(0, summary.Failed, $"{summary.Failed} soft assertion(s) failed.");
 ```
 
-Omitting the `BaseLog` parameter uses the current asynchronous test log. Explicit logs remain supported when a test needs separate assertion groups.
+Taking the summary resets the counts; take it once after each test. The console output uses the active `Console.Out`, so test-runner capture and redirection continue to work normally.
 
 ## Test coverage
 

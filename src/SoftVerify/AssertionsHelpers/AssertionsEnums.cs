@@ -27,7 +27,7 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
     {
         if (passed)
         {
-            Logging.Pass(message, $"Enum assertion passed for '{message}'.", true);
+            Logging.Pass(message, failureReason, true);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);

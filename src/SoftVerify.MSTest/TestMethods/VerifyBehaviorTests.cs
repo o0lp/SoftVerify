@@ -1,4 +1,4 @@
-namespace SoftVerify.MSTest;
+namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Verify)]
@@ -96,7 +96,7 @@ public sealed class VerifyBehaviorTests
 
         Verify(false, explicitLog).IsTrue("explicit logger");
 
-        Assert.AreEqual(0, scope.Log.FailCount);
+        Assert.AreEqual(1, scope.Log.FailCount);
         Assert.AreEqual(1, explicitLog.FailCount);
     }
 

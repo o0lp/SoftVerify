@@ -1,4 +1,4 @@
-namespace SoftVerify.MSTest;
+namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Objects)]

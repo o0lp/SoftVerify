@@ -8,6 +8,13 @@ namespace SoftVerify;
 public static class Assertions
 {
     /// <summary>
+    /// Writes a summary of the current asynchronous execution context's assertions and resets its assertion counts.
+    /// Consumers can inspect <see cref="AssertionSummary.Failed"/> in their test teardown.
+    /// </summary>
+    /// <returns>The passing and failing assertion counts since the previous summary was taken.</returns>
+    public static AssertionSummary TakeSummary() => TestLogs.Log.TakeAssertionSummary();
+
+    /// <summary>
     /// Verifies a boolean value using an assertion.
     /// </summary>
     /// <param name="value">The boolean value to verify.</param>

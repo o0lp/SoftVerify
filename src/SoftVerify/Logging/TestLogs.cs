@@ -12,7 +12,7 @@ public class TestLogs
     /// </summary>
     public static BaseLog Log
     {
-        get => CurrentLog.Value ??= new BaseLog(output: TextWriter.Null);
+        get => CurrentLog.Value ??= new BaseLog();
         set => CurrentLog.Value = value ?? throw new ArgumentNullException(nameof(value));
     }
 

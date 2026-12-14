@@ -79,7 +79,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
         Expected = expected;
         var matches = shouldEqual ? Actual == Expected : Actual != Expected;
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected {(shouldEqual ? "equality" : "inequality")} for '{message}'{Environment.NewLine}Expected: {Expected}{Environment.NewLine}Actual: {Actual}{Environment.NewLine}");
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected {(shouldEqual ? "equality" : "inequality")} for '{message}'{Environment.NewLine}Expected: {Expected}{Environment.NewLine}Actual: {Actual}{Environment.NewLine}", false);
 
         if (matches)
         {
@@ -94,7 +94,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     {
         Expected = expected;
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{Actual}' to be {comparison} '{expected}' for '{message}'.{Environment.NewLine}");
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{Actual}' to be {comparison} '{expected}' for '{message}'.{Environment.NewLine}", false);
 
         if (passed)
         {

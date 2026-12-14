@@ -58,7 +58,7 @@ public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool 
     {
         if (passed)
         {
-            Logging.Pass(message, $"Status-code assertion passed for '{message}'.", true);
+            Logging.Pass(message, failureReason, true);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);

@@ -36,7 +36,7 @@ public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T,
     {
         if (passed)
         {
-            Logging.Pass(message, $"Date/time assertion passed for '{message}'.", true);
+            Logging.Pass(message, failureReason, true);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);

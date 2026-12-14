@@ -32,7 +32,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         var actualJson = JsonConvert.SerializeObject(Actual, formatting, settings);
         var matches = JToken.DeepEquals(JToken.Parse(expectedJson), JToken.Parse(actualJson));
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Checking objects are structurally equal for '{message}'{Environment.NewLine}Expected: {expectedJson}{Environment.NewLine}Actual: {actualJson}{Environment.NewLine}");
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Checking objects are structurally equal for '{message}'{Environment.NewLine}Expected: {expectedJson}{Environment.NewLine}Actual: {actualJson}{Environment.NewLine}", false);
 
         if (matches)
         {
@@ -53,7 +53,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     public void IsNull(string message)
     {
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Checking object is null for '{message}'{Environment.NewLine}Actual: {Actual ?? "<null>"}{Environment.NewLine}");
+        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Checking object is null for '{message}'{Environment.NewLine}Actual: {Actual ?? "<null>"}{Environment.NewLine}", false);
 
         if (Actual is null)
         {

@@ -1,9 +1,18 @@
-namespace SoftVerify.MSTest;
+namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Verify)]
 public sealed class AssertionsConvenienceTests
 {
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public void VerifyConvenienceMethodUsesAmbientLog()
+    {
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        Verify(true).IsTrue("ambient convenience");
+        Assert.AreEqual(0, scope.Log.FailCount);
+    }
+
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void VerifyUsesTheCurrentTestLogWithoutAnExplicitLogger()
@@ -108,7 +117,7 @@ public sealed class AssertionsConvenienceTests
 
         Verify(false, explicitLog).IsTrue("explicit logger failure");
 
-        Assert.AreEqual(0, scope.Log.FailCount);
+        Assert.AreEqual(1, scope.Log.FailCount);
         Assert.AreEqual(1, explicitLog.FailCount);
     }
 
