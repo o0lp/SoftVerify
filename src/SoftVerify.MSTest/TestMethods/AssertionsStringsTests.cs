@@ -72,6 +72,28 @@ public sealed class AssertionsStringsTests
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
+    public void StringEqualityPassesForIdenticalNonNullValues()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify("1", log).Equals("1", "identical strings");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void StringEqualityFailsForDifferentValues()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify("2", log).Equals("1", "different strings");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
     public void DoesNotEqualPassesForDifferentStrings()
     {
         var log = new BaseLog(output: TextWriter.Null);

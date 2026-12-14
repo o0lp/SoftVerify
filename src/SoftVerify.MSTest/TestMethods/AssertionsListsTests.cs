@@ -29,6 +29,27 @@ public sealed class AssertionsListsTests
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
+    public void NestedCollectionValueMismatchFailsWhenDimensionsMatch()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+        var actual = new List<List<string>>
+        {
+            new() { "a", "b" },
+            new() { "c", "d" }
+        };
+        var expected = new List<List<string>>
+        {
+            new() { "a", "b" },
+            new() { "x", "y" }
+        };
+
+        Verify(actual, log).Equals(expected, "different nested values");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
     public void ListEqualityPreservesWhitespaceAndDuplicateCounts()
     {
         var log = new BaseLog(output: TextWriter.Null);

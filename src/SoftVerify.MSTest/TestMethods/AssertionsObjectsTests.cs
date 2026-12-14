@@ -27,6 +27,23 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void DtoObjectsAreComparedByTheirProperties()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+        var actual = new { Database = "Database1", Server = "Server1" };
+
+        Verify((object)actual, log).Equals(
+            new { Database = "Database1", Server = "Server1" },
+            "matching DTO properties");
+        Verify((object)actual, log).Equals(
+            new { Database = "Database2", Server = "Server2" },
+            "different DTO properties");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void ObjectAssertionsCoverTypeNullAndReferenceIdentity()
     {
