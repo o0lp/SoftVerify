@@ -1,7 +1,3 @@
-using SoftVerify.Exceptions;
-using SoftVerify.Logging;
-using SoftAssertions = SoftVerify.Assertions;
-
 namespace SoftVerify.MSTest;
 
 [TestClass]
@@ -12,8 +8,8 @@ public sealed class BaseLogTests
     public void ThrowIfFailedAggregatesEverySoftAssertionFailure()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        SoftAssertions.Verify(1, log).Equals(2, "integer mismatch");
-        SoftAssertions.Verify("actual", log).Equals("expected", "string mismatch");
+        Verify(1, log).Equals(2, "integer mismatch");
+        Verify("actual", log).Equals("expected", "string mismatch");
 
         var exception = Assert.ThrowsExactly<SoftAssertionException>(log.ThrowIfFailed);
 
