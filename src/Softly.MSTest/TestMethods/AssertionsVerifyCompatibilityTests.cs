@@ -19,7 +19,7 @@ public sealed class AssertionsVerifyCompatibilityTests
         Assertions.Verify(true).IsTrue("direct Verify success");
         Assert.AreEqual(1, TestLogs.Log.PassCount);
 
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         Assertions.Verify(false).IsTrue("direct Verify failure");
 
         var exception = Assert.ThrowsExactly<AssertFailedException>(failures.Log.AssertAll);
@@ -31,7 +31,7 @@ public sealed class AssertionsVerifyCompatibilityTests
     public void DirectVerifyCanTargetAnExplicitAmbientLog()
     {
         var ambientLog = TestLogs.Log;
-        using var explicitScope = TestLogs.BeginScope(TextWriter.Null);
+        using var explicitScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
 
         Assertions.Verify(false, explicitScope.Log).IsTrue("explicit logger failure");
 

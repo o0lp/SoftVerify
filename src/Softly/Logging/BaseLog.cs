@@ -222,16 +222,16 @@ public class BaseLog
     }
 
     /// <summary>
-    /// Throws a <see cref="SoftAssertionException"/> containing every recorded failure.
+    /// Throws a <see cref="SoftlyException"/> containing every recorded failure.
     /// Call this once at the end of a test to make accumulated soft failures fail the test.
     /// </summary>
-    /// <exception cref="SoftAssertionException">The log contains one or more failed assertions.</exception>
+    /// <exception cref="SoftlyException">The log contains one or more failed assertions.</exception>
     public void ThrowIfFailed()
     {
         var failures = LogEntries.Where(entry => entry.LogLevel == LogLevel.Fail).ToArray();
         if (failures.Length > 0)
         {
-            throw new SoftAssertionException(failures);
+            throw new SoftlyException(failures);
         }
     }
 
@@ -391,7 +391,7 @@ public class BaseLog
 
         if (failHard || (isAssertion && options.FailHard))
         {
-            throw new SoftAssertionException([line]);
+            throw new SoftlyException([line]);
         }
     }
 

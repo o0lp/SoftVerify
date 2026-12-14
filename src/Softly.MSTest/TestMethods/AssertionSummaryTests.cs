@@ -40,7 +40,7 @@ public sealed class AssertionSummaryTests
     [TestCategory(TestTrait.Negative)]
     public void TakeSummaryCountsFailedAssertions()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         false.IsTrue("false assertion");
 
         var summary = Assertions.TakeSummary();
@@ -53,7 +53,7 @@ public sealed class AssertionSummaryTests
     [TestCategory(TestTrait.Exploratory)]
     public void TakeSummaryCountsPassingAndFailingAssertionsTogether()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         true.IsTrue("pass");
         false.IsTrue("fail");
         2.IsEqualTo(2, "second pass");
@@ -83,7 +83,7 @@ public sealed class AssertionSummaryTests
     public void PassingAssertionWritesAssertionNumberAndExpectedActualDetails()
     {
         var output = new StringWriter(new StringBuilder());
-        using var scope = TestLogs.BeginScope(output);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output));
 
         42.IsEqualTo(42, "expected answer");
 
@@ -97,7 +97,7 @@ public sealed class AssertionSummaryTests
     {
         var output = new StringWriter(new StringBuilder());
         var options = new AssertionOptions { LogDetailedPassingAssertions = false };
-        using var scope = TestLogs.BeginScope(output, options);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output), options);
 
         42.IsEqualTo(42, "expected answer");
 
@@ -113,7 +113,7 @@ public sealed class AssertionSummaryTests
     {
         var output = new StringWriter(new StringBuilder());
         var options = new AssertionOptions { LogPassingAssertions = false };
-        using var scope = TestLogs.BeginScope(output, options);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output), options);
 
         true.IsTrue("suppressed pass");
         false.IsTrue("visible failure");
@@ -133,7 +133,7 @@ public sealed class AssertionSummaryTests
     {
         var output = new StringWriter(new StringBuilder());
         var scopeOptions = new AssertionOptions { LogPassingAssertions = false };
-        using var scope = TestLogs.BeginScope(output, scopeOptions);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output), scopeOptions);
 
         true.IsTrue("per-call extension", options: new AssertionOptions
         {
@@ -159,9 +159,9 @@ public sealed class AssertionSummaryTests
     public void FailHardOptionAppliesByDefaultAndCanBeOverriddenPerAssertion()
     {
         var scopeOptions = new AssertionOptions { FailHard = true };
-        using var scope = TestLogs.BeginScope(TextWriter.Null, scopeOptions);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext), scopeOptions);
 
-        ((Action)(() => false.IsTrue("scope fail-hard"))).ThrowsExactly<SoftAssertionException>("scope fail-hard assertion", new AssertionOptions { FailHard = true });
+        ((Action)(() => false.IsTrue("scope fail-hard"))).ThrowsExactly<SoftlyException>("scope fail-hard assertion", new AssertionOptions { FailHard = true });
         false.IsTrue("per-assertion soft failure", options: new AssertionOptions { FailHard = false });
         scope.Log.AssertionFailCount.IsEqualTo(2, "both assertion failures are recorded", new AssertionOptions { FailHard = true });
     }
@@ -171,7 +171,7 @@ public sealed class AssertionSummaryTests
     public void IgnoreCaseOptionProvidesStringDefaultsAndExplicitOverrides()
     {
         var scopeOptions = new AssertionOptions { IgnoreCase = true };
-        using var scope = TestLogs.BeginScope(TextWriter.Null, scopeOptions);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext), scopeOptions);
 
         "READY".IsEqualTo("ready", "scope ignores case");
         "READY".IsEqualTo("ready", "per-assertion case-sensitive", options: new AssertionOptions { IgnoreCase = false });
@@ -189,7 +189,7 @@ public sealed class AssertionSummaryTests
     public void FailureOutputIncludesAssertionMessageAndReason()
     {
         var output = new StringWriter(new StringBuilder());
-        using var scope = TestLogs.BeginScope(output);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output));
 
         true.IsTrue("prior assertion");
         false.IsTrue("expected true");
@@ -204,7 +204,7 @@ public sealed class AssertionSummaryTests
         text.Contains("Expected value to be True", StringComparison.Ordinal).IsFalse("no redundant failure reason", new AssertionOptions { FailHard = true });
         var messageIndex = text.IndexOf("Message: expected true", StringComparison.Ordinal);
         (messageIndex > text.IndexOf("Actual: False", StringComparison.Ordinal)).IsTrue("message follows actual value", new AssertionOptions { FailHard = true });
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("soft failure is observable", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("soft failure is observable", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -212,7 +212,7 @@ public sealed class AssertionSummaryTests
     public void TakingSummaryWritesAggregateCountsToConsole()
     {
         var output = new StringWriter(new StringBuilder());
-        using var scope = TestLogs.BeginScope(output);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output));
         true.IsTrue("pass");
         false.IsTrue("fail");
 
@@ -225,7 +225,7 @@ public sealed class AssertionSummaryTests
     [TestCategory(TestTrait.Exploratory)]
     public void NonAssertionLogEntriesDoNotAffectAssertionSummary()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         scope.Log.Info("diagnostic information");
         true.IsTrue("one assertion");
 
@@ -239,10 +239,10 @@ public sealed class AssertionSummaryTests
     [TestCategory(TestTrait.Negative)]
     public void HardFailureIsCountedBeforeTheExceptionIsThrown()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
 
         ((Action)(() => false.IsTrue("hard failure", options: new AssertionOptions { FailHard = true })))
-            .ThrowsExactly<SoftAssertionException>("hard failure is thrown", new AssertionOptions { FailHard = true });
+            .ThrowsExactly<SoftlyException>("hard failure is thrown", new AssertionOptions { FailHard = true });
 
         var summary = Assertions.TakeSummary();
         summary.Failed.IsEqualTo(1, "hard failure is counted", new AssertionOptions { FailHard = true });
@@ -252,7 +252,7 @@ public sealed class AssertionSummaryTests
     [TestCategory(TestTrait.Exploratory)]
     public void PassingAndFailingExceptionsAssertionsAreCounted()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((Action)(() => throw new InvalidOperationException())).Throws<InvalidOperationException>("expected exception");
         ((Action)(() => { })).Throws<InvalidOperationException>("missing exception");
 
@@ -267,7 +267,7 @@ public sealed class AssertionSummaryTests
     public void ExplicitLoggerAssertionsAreIncludedInAmbientSummaryAndConsoleOutput()
     {
         var output = new StringWriter(new StringBuilder());
-        using var scope = TestLogs.BeginScope(output);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output));
         false.IsTrue("ambient extension failure");
 
         var summary = Assertions.TakeSummary();

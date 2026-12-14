@@ -18,9 +18,9 @@ public sealed class AssertionsEnumsTests
     {
         DayOfWeek.Monday.IsDefinedValue("defined enum value");
         ((DayOfWeek)99).IsNotDefinedValue("undefined enum value");
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((DayOfWeek)99).IsDefinedValue("undefined enum fails");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("undefined enum is rejected", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("undefined enum is rejected", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -34,9 +34,9 @@ public sealed class AssertionsEnumsTests
     [TestCategory(TestTrait.Negative)]
     public void EnumEqualityFailsForDifferentValues()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         DayOfWeek.Monday.IsEnumValue(DayOfWeek.Tuesday, "different enum values");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different enum values fail", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("different enum values fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -50,18 +50,18 @@ public sealed class AssertionsEnumsTests
     [TestCategory(TestTrait.Negative)]
     public void EnumNotDefinedFailsForNamedValue()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         DayOfWeek.Sunday.IsNotDefinedValue("named enum value");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("named value is defined", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("named value is defined", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EnumDefinedFailsForUnnamedValue()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((DayOfWeek)(-1)).IsDefinedValue("negative unnamed value");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("unnamed value is not defined", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("unnamed value is not defined", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]

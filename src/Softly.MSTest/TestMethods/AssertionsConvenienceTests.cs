@@ -78,18 +78,18 @@ public sealed class AssertionsConvenienceTests
     [TestCategory(TestTrait.Negative)]
     public void AmbientVerifyRecordsFailureInCurrentScope()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         false.IsTrue("ambient failure");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("ambient failure is recorded", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("ambient failure is recorded", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void NestedScopesRestoreThePreviousLogger()
     {
-        using var outerScope = TestLogs.BeginScope(TextWriter.Null);
+        using var outerScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         var outerLog = TestLogs.Log;
-        using (TestLogs.BeginScope(TextWriter.Null))
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
         {
             TestLogs.Log.IsNotSameAs(outerLog, "nested scope uses a different log");
         }

@@ -21,11 +21,11 @@ public sealed class AssertionsNumbersTests
         12.5m.IsCloseTo(12.4m, 0.1m, "decimal tolerance");
         3L.IsLessThan(4L, "long comparison");
 
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         1.0.IsCloseTo(1.1, 0.01, "outside floating tolerance");
         int.MinValue.IsCloseTo(int.MaxValue, 1, "integer difference does not overflow");
         double.PositiveInfinity.IsCloseTo(double.NegativeInfinity, double.PositiveInfinity, "opposite infinities are not close");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("three failures are aggregated", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("three failures are aggregated", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -69,37 +69,37 @@ public sealed class AssertionsNumbersTests
         ((Action)(() => 1m.IsCloseTo(1m, -1m, "negative decimal tolerance")))
             .ThrowsExactly<ArgumentOutOfRangeException>("negative decimal tolerance", new AssertionOptions { FailHard = true });
 
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         decimal.MaxValue.IsCloseTo(decimal.MinValue, 0m, "decimal subtraction overflow");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("overflow difference fails tolerance", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("overflow difference fails tolerance", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void IntegerEqualityFailsForDifferentValues()
     {
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         7.IsEqualTo(8, "unequal integers");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("unequal integers fail", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("unequal integers fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void IntegerInequalityFailsForEqualValues()
     {
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         7.IsNotEqualTo(7, "equal integers");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("equal integers fail inequality", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("equal integers fail inequality", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void IntegerComparisonFailsAtStrictBoundary()
     {
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         5.IsGreaterThan(5, "not strictly greater");
         5.IsLessThan(5, "not strictly less");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("strict boundary failures are aggregated", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("strict boundary failures are aggregated", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -130,8 +130,8 @@ public sealed class AssertionsNumbersTests
     [TestCategory(TestTrait.Exploratory)]
     public void IntegerToleranceHandlesExtremeDifferenceWithoutOverflow()
     {
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         int.MinValue.IsCloseTo(int.MaxValue, int.MaxValue, "difference exceeds signed int range");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("large difference is not within tolerance", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("large difference is not within tolerance", new AssertionOptions { FailHard = true });
     }
 }

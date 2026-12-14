@@ -24,12 +24,12 @@ public sealed class AssertionsExceptionsTests
         syncException.IsInstanceOf<ArgumentNullException>("derived exception accepted");
         asyncException?.Message.IsEqualTo("async", "async exception message");
 
-        using var failures = TestLogs.BeginScope(TextWriter.Null);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((Action)(() => throw new ArgumentNullException("name")))
             .ThrowsExactly<ArgumentException>("exact type requested");
         ((Action)(() => { }))
             .Throws<InvalidOperationException>("missing exception");
-        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("wrong and missing exceptions fail", new AssertionOptions { FailHard = true });
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong and missing exceptions fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -45,38 +45,38 @@ public sealed class AssertionsExceptionsTests
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsRejectsDerivedTypeWhenExactTypeRequested()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((Action)(() => throw new ArgumentNullException("name")))
             .ThrowsExactly<ArgumentException>("reject derived");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("derived exception is not exact", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("derived exception is not exact", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsRejectsUnexpectedExceptionType()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((Action)(() => throw new InvalidOperationException()))
             .Throws<ArgumentException>("wrong exception");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("wrong exception type fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong exception type fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsFailsWhenActionDoesNotThrow()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((Action)(() => { })).Throws<InvalidOperationException>("no exception");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("missing exception fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("missing exception fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsHonorsFailHard()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((Action)(() => ((Action)(() => { })).Throws<InvalidOperationException>("hard missing exception", new AssertionOptions { FailHard = true })))
-            .ThrowsExactly<SoftAssertionException>("fail-hard exception assertion", new AssertionOptions { FailHard = true });
+            .ThrowsExactly<SoftlyException>("fail-hard exception assertion", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -92,19 +92,19 @@ public sealed class AssertionsExceptionsTests
     [TestCategory(TestTrait.Negative)]
     public async Task AsyncThrowsRejectsUnexpectedExceptionType()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         await ((Func<Task>)(() => Task.FromException(new InvalidOperationException())))
             .ThrowsAsync<ArgumentException>("async wrong type");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("async wrong type fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("async wrong type fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public async Task AsyncThrowsFailsWhenActionCompletesNormally()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         await ((Func<Task>)(() => Task.CompletedTask)).ThrowsAsync<InvalidOperationException>("async no exception");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("missing async exception fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("missing async exception fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]

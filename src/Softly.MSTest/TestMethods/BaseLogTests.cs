@@ -12,7 +12,7 @@ public sealed class BaseLogTests
         Assertions.Verify(1, log).Equals(2, "integer mismatch");
         Assertions.Verify("actual", log).Equals("expected", "string mismatch");
 
-        var exception = Assert.ThrowsExactly<SoftAssertionException>(log.ThrowIfFailed);
+        var exception = Assert.ThrowsExactly<SoftlyException>(log.ThrowIfFailed);
 
         Assert.AreEqual(2, exception.Failures.Count);
         Assert.IsTrue(exception.Message.Contains("integer mismatch", StringComparison.Ordinal));
@@ -252,7 +252,7 @@ public sealed class BaseLogTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assert.ThrowsExactly<SoftAssertionException>(() =>
+        Assert.ThrowsExactly<SoftlyException>(() =>
             log.Fail("hard failure", new ErrorMessage("bad value"), true, failHard: true));
 
         Assert.AreEqual(1, log.FailCount);

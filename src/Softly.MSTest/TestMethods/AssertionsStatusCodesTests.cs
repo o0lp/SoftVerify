@@ -34,9 +34,9 @@ public sealed class AssertionsStatusCodesTests
     [TestCategory(TestTrait.Negative)]
     public void ExactStatusCodeEqualityFailsForDifferentStatuses()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         HttpStatusCode.OK.IsEqualTo(HttpStatusCode.Created, "different status");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different status fails equality", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("different status fails equality", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -51,10 +51,10 @@ public sealed class AssertionsStatusCodesTests
     [TestCategory(TestTrait.Negative)]
     public void SuccessRangeRejectsCodesOutsideItsClass()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((HttpStatusCode)199).IsSuccessStatus("below success class");
         HttpStatusCode.MultipleChoices.IsSuccessStatus("above success class");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("codes outside the success class fail", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("codes outside the success class fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -69,9 +69,9 @@ public sealed class AssertionsStatusCodesTests
     [TestCategory(TestTrait.Negative)]
     public void ServerErrorAssertionRejectsNonServerStatus()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         HttpStatusCode.BadRequest.IsServerErrorStatus("client status is not server error");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("client errors are not server errors", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("client errors are not server errors", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -85,9 +85,9 @@ public sealed class AssertionsStatusCodesTests
     [TestCategory(TestTrait.Negative)]
     public void StatusRangeRejectsValueAboveMaximum()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         HttpStatusCode.NoContent.IsStatusInRange(HttpStatusCode.OK, HttpStatusCode.Created, "above range");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("code above the range fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("code above the range fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]

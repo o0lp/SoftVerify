@@ -16,7 +16,7 @@ public static class BaseLogMSTestExtensions
         try
         {
             log.ThrowIfFailed();
-        } catch (SoftAssertionException exception)
+        } catch (SoftlyException exception)
         {
             Assert.Fail(exception.Message);
         }

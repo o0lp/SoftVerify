@@ -17,7 +17,7 @@ public sealed class AssertionExtensionsTests
     public void BooleanAndStringExtensionsWritePassingAndFailingAssertionLogs()
     {
         var output = new StringWriter(new StringBuilder());
-        using var scope = TestLogs.BeginScope(output);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext, output));
 
         true.IsTrue("enabled");
         false.IsFalse("disabled");
@@ -44,7 +44,6 @@ public sealed class AssertionExtensionsTests
         "ready".IsEqualTo("pending", "different text");
 
         var assertionOutput = output.ToString();
-        TestContext.WriteLine(assertionOutput);
         var assertionFailureCount = scope.Log.AssertionFailCount;
         var passCount = scope.Log.PassCount;
         var outputPassCount = assertionOutput.Split("[PASS]", StringSplitOptions.None).Length - 1;
@@ -57,20 +56,20 @@ public sealed class AssertionExtensionsTests
         assertionOutput.Contains("[FAIL]", StringComparison.Ordinal).IsTrue("failure output is present", new AssertionOptions { FailHard = true });
         assertionOutput.Contains("Assertion #22:", StringComparison.Ordinal).IsTrue("failure assertion number is preserved", new AssertionOptions { FailHard = true });
         assertionOutput.Contains("Message: different text", StringComparison.Ordinal).IsTrue("failure message is present", new AssertionOptions { FailHard = true });
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("soft failure is observable", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("soft failure is observable", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void StringAndNumericExtensionsRecordFailuresInAmbientSummary()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
 
         "actual".IsEqualTo("expected", "different text");
         3.IsGreaterThan(5, "lower than expected");
         7L.IsCloseTo(10L, 1L, "outside tolerance");
 
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("three soft failures are observable", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("three soft failures are observable", new AssertionOptions { FailHard = true });
         var summary = Assertions.TakeSummary();
 
         summary.Failed.IsEqualTo(3, "failed assertion count", new AssertionOptions { FailHard = true });

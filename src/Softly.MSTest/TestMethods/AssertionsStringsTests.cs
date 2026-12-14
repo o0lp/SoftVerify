@@ -16,35 +16,35 @@ public sealed class AssertionsStringsTests
     [TestCategory(TestTrait.Negative)]
     public void ContainsChecksOnlyWhetherActualContainsExpected()
     {
-        using (TestLogs.BeginScope(TextWriter.Null))
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
         {
             "prefix actual suffix".ContainsText("actual", "substring");
             TestLogs.Log.ThrowIfFailed();
         }
 
-        using var failingScope = TestLogs.BeginScope(TextWriter.Null);
+        using var failingScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         "actual".ContainsText("prefix actual suffix", "reverse substring");
 
-        ((Action)failingScope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("reverse substring fails", new AssertionOptions { FailHard = true });
+        ((Action)failingScope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("reverse substring fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void StringEqualityIsOrdinalAndDoesNotTrimWhitespace()
     {
-        using (TestLogs.BeginScope(TextWriter.Null))
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
         {
             "Value".IsEqualTo("value", ignoreCase: true, message: "ignore case");
             TestLogs.Log.ThrowIfFailed();
         }
 
-        using (var whitespaceScope = TestLogs.BeginScope(TextWriter.Null))
+        using (var whitespaceScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
         {
             " Value ".IsEqualTo("Value", "preserve whitespace");
-            ((Action)whitespaceScope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("whitespace is preserved", new AssertionOptions { FailHard = true });
+            ((Action)whitespaceScope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("whitespace is preserved", new AssertionOptions { FailHard = true });
         }
 
-        using (TestLogs.BeginScope(TextWriter.Null))
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
         {
             ((string?)null).IsNullOrEmpty("null is empty");
             string.Empty.IsNullOrEmpty("empty is empty");
@@ -52,9 +52,9 @@ public sealed class AssertionsStringsTests
             TestLogs.Log.ThrowIfFailed();
         }
 
-        using var nullFailureScope = TestLogs.BeginScope(TextWriter.Null);
+        using var nullFailureScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((string?)null).IsNotNullOrEmpty("null is not non-empty");
-        ((Action)nullFailureScope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("null is not non-empty", new AssertionOptions { FailHard = true });
+        ((Action)nullFailureScope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("null is not non-empty", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -88,9 +88,9 @@ public sealed class AssertionsStringsTests
     [TestCategory(TestTrait.Negative)]
     public void StringEqualityFailsForDifferentValues()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         "2".IsEqualTo("1", "different strings");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("different strings fail", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("different strings fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -104,9 +104,9 @@ public sealed class AssertionsStringsTests
     [TestCategory(TestTrait.Negative)]
     public void DoesNotEqualFailsForOrdinalCaseInsensitiveMatch()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         "Hello".IsNotEqualTo("hello", ignoreCase: true, message: "same ignoring case");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("same ignoring case fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("same ignoring case fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -120,18 +120,18 @@ public sealed class AssertionsStringsTests
     [TestCategory(TestTrait.Negative)]
     public void StartsWithFailsWhenPrefixIsNotAtBeginning()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         "prefix-value".StartsWithText("value", "wrong prefix");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("wrong prefix fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong prefix fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EndsWithFailsWhenSuffixDiffers()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         "file.json".EndsWithText(".xml", "wrong extension");
-        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftAssertionException>("wrong extension fails", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong extension fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]

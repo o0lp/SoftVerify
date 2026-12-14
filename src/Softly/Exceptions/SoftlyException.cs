@@ -3,13 +3,13 @@ namespace Softly.Exceptions;
 /// <summary>
 /// Represents one or more soft assertion failures collected during a test.
 /// </summary>
-public sealed class SoftAssertionException : Exception
+public sealed class SoftlyException : Exception
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="SoftAssertionException"/> class.
+    /// Initializes a new instance of the <see cref="SoftlyException"/> class.
     /// </summary>
     /// <param name="failures">The failed assertion log entries.</param>
-    public SoftAssertionException(IReadOnlyCollection<BaseConsoleLog> failures)
+    public SoftlyException(IReadOnlyCollection<BaseConsoleLog> failures)
         : base(CreateMessage(failures))
     {
         ArgumentNullException.ThrowIfNull(failures);
