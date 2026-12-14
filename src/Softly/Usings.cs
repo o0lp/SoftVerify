@@ -1,0 +1,10 @@
+﻿global using Softly.AssertionsHelpers.Interfaces;
+global using Softly.Exceptions;
+global using Softly.Logging;
+global using System.Net;
+global using System.Text;
+global using Newtonsoft.Json;
+global using Softly.Enums;
+global using Softly.Extensions;
+global using System.Numerics;
+global using System.Text.RegularExpressions;

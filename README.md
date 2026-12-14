@@ -1,19 +1,19 @@
-# SoftVerify
-SoftVerify collects assertion failures so a test can report multiple problems in one run, then fail once with the complete failure list.
+# Softly
+Softly collects assertion failures so a test can report multiple problems in one run, then fail once with the complete failure list.
 
 ## Packages
 
-- `SoftVerify` contains assertions, logging, and the current MSTest integration, including the optional `BaseTest` lifecycle helper.
+- `Softly` contains assertions, logging, and the current MSTest integration, including the optional `BaseTest` lifecycle helper.
 The packages target .NET 10.
 
 ## Usage
 
-Use the `SoftVerify` package with MSTest. Import `SoftVerify.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Value assertions return the original value, so multiple expectations can be chained against the same actual value. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current test output when using `BaseTest`; otherwise configure a writer through `TestLogs.BeginScope`. Failed assertions are recorded and execution continues by default. Tests that do not inherit `BaseTest` should fail in their own teardown when `Assertions.TakeSummary().Failed` is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
+Use the `Softly` package with MSTest. Import `Softly.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Value assertions return the original value, so multiple expectations can be chained against the same actual value. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current test output when using `BaseTest`; otherwise configure a writer through `TestLogs.BeginScope`. Failed assertions are recorded and execution continues by default. Tests that do not inherit `BaseTest` should fail in their own teardown when `Assertions.TakeSummary().Failed` is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using SoftVerify;
-using SoftVerify.Extensions;
+using Softly;
+using Softly.Extensions;
 
 [TestClass]
 public sealed class ExampleTests
@@ -45,9 +45,9 @@ MSTest consumers can inherit from `BaseTest` to create an isolated ambient log d
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using SoftVerify;
-using SoftVerify.Extensions;
-using SoftVerify.MSTest;
+using Softly;
+using Softly.Extensions;
+using Softly.MSTest;
 
 [TestClass]
 public sealed class ExampleTests : BaseTest
@@ -63,7 +63,7 @@ public sealed class ExampleTests : BaseTest
 
 ## Test coverage
 
-The MSTest project collects line coverage for the production library and fails test runs below a 91% total line-coverage threshold (strictly above 90%). Coverage is emitted in Cobertura format at Coverlet's default output location. Run the `SoftVerify.MSTest` test project to collect coverage; add or update focused tests when production changes reduce coverage.
+The MSTest project (`src/Softly.MSTest/Softly.MSTest.csproj`) collects line coverage for the production library and fails test runs below a 91% total line-coverage threshold (strictly above 90%). Coverage is emitted in Cobertura format at Coverlet's default output location. Run the `Softly.MSTest` test project to collect coverage; add or update focused tests when production changes reduce coverage.
 
 ## Assertion coverage
 
@@ -73,4 +73,4 @@ The extension API covers strings, numeric values, objects, sequences, dates, enu
 
 ## Log output
 
-When output logging is enabled, SoftVerify writes timestamped text logs to `TestResults/SoftVerify` under the current working directory. Set the `SOFTVERIFY_LOG_DIRECTORY` environment variable to use a different directory; SoftVerify creates the directory if needed.
+When output logging is enabled, Softly writes timestamped text logs to `TestResults/Softly` under the current working directory. Set the `SOFTLY_LOG_DIRECTORY` environment variable to use a different directory; Softly creates the directory if needed.
