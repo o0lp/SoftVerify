@@ -79,7 +79,12 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
         Expected = expected;
         var matches = shouldEqual ? Actual == Expected : Actual != Expected;
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected {(shouldEqual ? "equality" : "inequality")} for '{message}'{Environment.NewLine}Expected: {Expected}{Environment.NewLine}Actual: {Actual}{Environment.NewLine}", false);
+        var description = new StringBuilder()
+            .AppendLine()
+            .AppendLine($"{count}. ASSERTION: Expected {(shouldEqual ? "equality" : "inequality")} for '{message}'")
+            .AppendLine($"Expected: {Expected}")
+            .AppendLine($"Actual: {Actual}");
+        Logging.Write(description.ToString(), false);
 
         if (matches)
         {
@@ -94,7 +99,10 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     {
         Expected = expected;
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected '{Actual}' to be {comparison} '{expected}' for '{message}'.{Environment.NewLine}", false);
+        var description = new StringBuilder()
+            .AppendLine()
+            .AppendLine($"{count}. ASSERTION: Expected '{Actual}' to be {comparison} '{expected}' for '{message}'.");
+        Logging.Write(description.ToString(), false);
 
         if (passed)
         {

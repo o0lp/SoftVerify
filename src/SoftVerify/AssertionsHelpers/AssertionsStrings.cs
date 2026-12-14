@@ -104,7 +104,10 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     private void RecordResult(bool passed, string message, string expectation)
     {
         var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
-        Logging.Write($"{Environment.NewLine}{count}. ASSERTION: Expected string to {expectation} for '{message}'. Actual: '{Actual ?? "<null>"}'{Environment.NewLine}", false);
+        var description = new StringBuilder()
+            .AppendLine()
+            .AppendLine($"{count}. ASSERTION: Expected string to {expectation} for '{message}'. Actual: '{Actual ?? "<null>"}'");
+        Logging.Write(description.ToString(), false);
 
         if (passed)
         {

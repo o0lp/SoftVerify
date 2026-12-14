@@ -25,8 +25,16 @@ public sealed class SoftAssertionException : Exception
     {
         ArgumentNullException.ThrowIfNull(failures);
 
-        return $"{failures.Count} soft assertion(s) failed:{Environment.NewLine}" +
-               string.Join(Environment.NewLine, failures.Select((failure, index) =>
-                   $"{index + 1}. {failure.Message}: {failure.Error?.FailureReason ?? failure.AdditionalInfo}"));
+        var message = new StringBuilder()
+            .Append($"{failures.Count} soft assertion(s) failed:");
+
+        var index = 0;
+        foreach (var failure in failures)
+        {
+            message.AppendLine()
+                .Append($"{++index}. {failure.Message}: {failure.Error?.FailureReason ?? failure.AdditionalInfo}");
+        }
+
+        return message.ToString();
     }
 }
