@@ -22,27 +22,27 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     public string? Actual { get; } = actual;
 
     /// <inheritdoc/>
-    public void Equals(string? expected, string message, bool ignoreCase = false)
+    public void Equals(string? expected, string message, bool? ignoreCase = null)
     {
         Expected = expected;
-        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var comparison = GetComparison(ignoreCase);
         RecordResult(string.Equals(Actual, expected, comparison), message, $"equal to '{expected}'");
     }
 
     /// <inheritdoc/>
-    public void DoesNotEqual(string? expected, string message, bool ignoreCase = false)
+    public void DoesNotEqual(string? expected, string message, bool? ignoreCase = null)
     {
         Expected = expected;
-        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var comparison = GetComparison(ignoreCase);
         RecordResult(!string.Equals(Actual, expected, comparison), message, $"not equal to '{expected}'");
     }
 
     /// <inheritdoc/>
-    public void Contains(string expected, string message, bool ignoreCase = false)
+    public void Contains(string expected, string message, bool? ignoreCase = null)
     {
         ArgumentNullException.ThrowIfNull(expected);
         Expected = expected;
-        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.Contains(expected, comparison) == true, message, $"contain '{expected}'");
     }
 
@@ -61,29 +61,29 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     }
 
     /// <summary>Asserts that the actual string starts with the expected value.</summary>
-    public void StartsWith(string expected, string message, bool ignoreCase = false)
+    public void StartsWith(string expected, string message, bool? ignoreCase = null)
     {
         ArgumentNullException.ThrowIfNull(expected);
         Expected = expected;
-        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.StartsWith(expected, comparison) == true, message, $"start with '{expected}'");
     }
 
     /// <summary>Asserts that the actual string ends with the expected value.</summary>
-    public void EndsWith(string expected, string message, bool ignoreCase = false)
+    public void EndsWith(string expected, string message, bool? ignoreCase = null)
     {
         ArgumentNullException.ThrowIfNull(expected);
         Expected = expected;
-        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.EndsWith(expected, comparison) == true, message, $"end with '{expected}'");
     }
 
     /// <summary>Asserts that the actual string does not contain the expected value.</summary>
-    public void DoesNotContain(string expected, string message, bool ignoreCase = false)
+    public void DoesNotContain(string expected, string message, bool? ignoreCase = null)
     {
         ArgumentNullException.ThrowIfNull(expected);
         Expected = expected;
-        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.Contains(expected, comparison) != true, message, $"not contain '{expected}'");
     }
 
@@ -92,6 +92,11 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     {
         ArgumentNullException.ThrowIfNull(pattern);
         Expected = pattern;
+        if (GetIgnoreCase(null))
+        {
+            options |= RegexOptions.IgnoreCase;
+        }
+
         var matches = Actual is not null && Regex.IsMatch(Actual, pattern, options, TimeSpan.FromSeconds(1));
         RecordResult(matches, message, $"match regular expression '{pattern}'");
     }
@@ -101,6 +106,12 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
 
     /// <summary>Asserts that the actual string contains a non-whitespace character.</summary>
     public void IsNotNullOrWhiteSpace(string message) => RecordResult(!string.IsNullOrWhiteSpace(Actual), message, "contain a non-whitespace character");
+
+    private bool GetIgnoreCase(bool? ignoreCase) => ignoreCase ?? _assertionOptions?.IgnoreCase ?? Logging.AssertionOptions.IgnoreCase;
+
+    private StringComparison GetComparison(bool? ignoreCase) => GetIgnoreCase(ignoreCase)
+        ? StringComparison.OrdinalIgnoreCase
+        : StringComparison.Ordinal;
 
     private void RecordResult(bool passed, string message, string expectation)
     {
@@ -115,7 +126,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
             Logging.Pass(message, $"Actual string satisfies the assertion for '{message}'", true, description, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected string to {expectation}, but actual value was '{Actual ?? "<null>"}'"), true, failHard, description);
+            Logging.Fail(message, new ErrorMessage($"Expected string to {expectation}, but actual value was '{Actual ?? "<null>"}'"), true, failHard, description, _assertionOptions);
         }
     }
 }

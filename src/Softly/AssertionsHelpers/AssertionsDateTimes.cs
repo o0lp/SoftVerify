@@ -46,7 +46,7 @@ public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T,
             Logging.Pass(message, failureReason, true, details, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details, _assertionOptions);
         }
     }
 }

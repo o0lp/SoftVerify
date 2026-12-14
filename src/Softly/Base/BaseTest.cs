@@ -7,7 +7,7 @@ namespace Softly.MSTest;
 [TestClass]
 public abstract class BaseTest
 {
-    private TestLogScope? _logScope;
+    private bool _initialized;
 
     /// <summary>Gets or sets the MSTest context for the current test.</summary>
     public TestContext TestContext { get; set; } = null!;
@@ -15,7 +15,7 @@ public abstract class BaseTest
     /// <summary>Gets the log shared by ambient extensions and explicit Verify calls.</summary>
     protected BaseLog Logging { get; private set; } = null!;
 
-    /// <summary>Gets the assertion output options for each test. Override to customize pass logging.</summary>
+    /// <summary>Gets the assertion options for each test. Override to customize output, fail-hard behavior, or case sensitivity.</summary>
     protected virtual AssertionOptions AssertionLogOptions => AssertionOptions.Default;
 
     /// <summary>Starts an isolated assertion log for the current test.</summary>
@@ -24,40 +24,31 @@ public abstract class BaseTest
     {
         ArgumentNullException.ThrowIfNull(TestContext);
 
-        if (_logScope is not null)
+        if (_initialized)
         {
             throw new InvalidOperationException("The Softly test log has already been initialized.");
         }
 
-        _logScope = TestLogs.BeginScope(new TestContextTextWriter(TestContext), AssertionLogOptions);
-        Logging = _logScope.Log;
+        Logging = Softly.Initialize(TestContext, AssertionLogOptions);
+        _initialized = true;
     }
 
     /// <summary>Fails the current test if assertions failed, then restores the previous log.</summary>
     [TestCleanup]
     public void CleanupSoftly()
     {
-        var logScope = _logScope;
-        if (logScope is null)
+        if (!_initialized)
         {
             return;
         }
 
         try
         {
-            Logging.AssertAll();
+            Softly.Cleanup();
         }
         finally
         {
-            logScope.Dispose();
-            _logScope = null;
+            _initialized = false;
         }
-    }
-
-    private sealed class TestContextTextWriter(TestContext testContext) : TextWriter
-    {
-        public override Encoding Encoding => Encoding.UTF8;
-
-        public override void WriteLine(string? value) => testContext.WriteLine(value ?? string.Empty);
     }
 }

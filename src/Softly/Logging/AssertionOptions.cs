@@ -11,4 +11,10 @@ public sealed record AssertionOptions
 
     /// <summary>Gets whether expected and actual details are included with passing assertions. Defaults to <see langword="true"/>.</summary>
     public bool LogDetailedPassingAssertions { get; init; } = true;
+
+    /// <summary>Gets whether assertion failures should throw immediately. Defaults to <see langword="false"/>.</summary>
+    public bool FailHard { get; init; }
+
+    /// <summary>Gets whether string comparisons should ignore case when no per-comparison setting is supplied. Defaults to <see langword="false"/>.</summary>
+    public bool IgnoreCase { get; init; }
 }

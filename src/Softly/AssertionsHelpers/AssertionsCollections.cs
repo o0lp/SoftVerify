@@ -79,7 +79,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
                 }
             }
 
-            Logging.Fail(message, new ErrorMessage("String collections differ in dimensions or values."), true, failHard, description.ToString());
+            Logging.Fail(message, new ErrorMessage("String collections differ in dimensions or values."), true, failHard, description.ToString(), _assertionOptions);
         }
     }
 }

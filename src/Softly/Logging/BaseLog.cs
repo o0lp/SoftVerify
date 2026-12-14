@@ -19,7 +19,7 @@ public class BaseLog
     /// </summary>
     /// <param name="logEntries">Initial entries to copy into the log.</param>
     /// <param name="output">The writer for console-style log output. Defaults to <see cref="Console.Out"/>.</param>
-    /// <param name="assertionOptions">Options for rendering passing assertions.</param>
+    /// <param name="assertionOptions">Default options for assertions recorded by this log.</param>
     public BaseLog(IEnumerable<BaseConsoleLog>? logEntries = null, TextWriter? output = null, AssertionOptions? assertionOptions = null)
     {
         _logEntries = logEntries is null ? [] : [.. logEntries];
@@ -28,7 +28,7 @@ public class BaseLog
         AssertionOptions = assertionOptions ?? AssertionOptions.Default;
     }
 
-    /// <summary>Gets the options used to render passing assertions for this log.</summary>
+    /// <summary>Gets the default assertion options for this log.</summary>
     public AssertionOptions AssertionOptions { get; }
 
     /// <summary>
@@ -360,7 +360,7 @@ public class BaseLog
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
-        Fail(msg, error, isAssertion, failHard, assertionDetails: null);
+        Fail(msg, error, isAssertion, failHard, assertionDetails: null, assertionOptions: null);
     }
 
     /// <summary>
@@ -371,9 +371,11 @@ public class BaseLog
     /// <param name="isAssertion">If log is from assertion.</param>
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
-    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails)
+    /// <param name="assertionOptions">Optional options overriding the active log defaults.</param>
+    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
     {
         var assertionLog = isAssertion ? TestLogs.Log : this;
+        var options = assertionOptions ?? assertionLog.AssertionOptions;
         BaseConsoleLog CreateEntry(int? assertionNumber) => assertionDetails is null
             ? new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion) { AssertionNumber = assertionNumber }
             : new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion, assertionDetails) { AssertionNumber = assertionNumber };
@@ -387,7 +389,7 @@ public class BaseLog
             AddEntry(line);
         }
 
-        if (failHard)
+        if (failHard || (isAssertion && options.FailHard))
         {
             throw new SoftAssertionException([line]);
         }

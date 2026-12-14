@@ -90,7 +90,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
             Logging.Pass(message, $"Actual and expected values satisfy the assertion for '{message}'", true, description, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard, description);
+            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard, description, _assertionOptions);
         }
     }
 
@@ -109,7 +109,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
             Logging.Pass(message, $"Numeric assertion passed for '{message}'.", true, description, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard, description);
+            Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard, description, _assertionOptions);
         }
     }
 }

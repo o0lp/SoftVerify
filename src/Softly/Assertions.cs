@@ -158,12 +158,12 @@ public static class Assertions
             }
 
             logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard,
-                FormatExceptionDetails(typeof(TException), exception, exactType));
+                FormatExceptionDetails(typeof(TException), exception, exactType), options);
             return null;
         }
 
         logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard,
-            FormatExceptionDetails(typeof(TException), null, exactType));
+            FormatExceptionDetails(typeof(TException), null, exactType), options);
         return null;
     }
 
@@ -205,12 +205,12 @@ public static class Assertions
             }
 
             logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard,
-                FormatExceptionDetails(typeof(TException), exception, exactType));
+                FormatExceptionDetails(typeof(TException), exception, exactType), options);
             return null;
         }
 
         logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard,
-            FormatExceptionDetails(typeof(TException), null, exactType));
+            FormatExceptionDetails(typeof(TException), null, exactType), options);
         return null;
     }
 

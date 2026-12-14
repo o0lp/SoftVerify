@@ -72,7 +72,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
                 }
             }
 
-            Logging.Fail(message, new ErrorMessage("String lists are not equal."), true, failHard, description.ToString());
+            Logging.Fail(message, new ErrorMessage("String lists are not equal."), true, failHard, description.ToString(), _assertionOptions);
         }
     }
 }

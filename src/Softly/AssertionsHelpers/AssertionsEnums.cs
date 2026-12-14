@@ -39,7 +39,7 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
             Logging.Pass(message, failureReason, true, details, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details, _assertionOptions);
         }
     }
 

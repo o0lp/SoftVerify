@@ -25,24 +25,24 @@ public interface IAssertionsStrings
     /// </summary>
     /// <param name="expected">The expected text to compare against.</param>
     /// <param name="message">A message describing the assertion failure, if any.</param>
-    /// <param name="ignoreCase">Determines whether the comparison should ignore case sensitivity.</param>
-    void Equals(string? expected, string message, bool ignoreCase = false);
+    /// <param name="ignoreCase">Overrides the configured case sensitivity when supplied.</param>
+    void Equals(string? expected, string message, bool? ignoreCase = null);
 
     /// <summary>
     /// Verifies that the actual text does not match the expected text.
     /// </summary>
     /// <param name="expected">The expected text to compare against.</param>
     /// <param name="message">A message describing the assertion failure, if any.</param>
-    /// <param name="ignoreCase">Determines whether the comparison should ignore case sensitivity.</param>
-    void DoesNotEqual(string? expected, string message, bool ignoreCase = false);
+    /// <param name="ignoreCase">Overrides the configured case sensitivity when supplied.</param>
+    void DoesNotEqual(string? expected, string message, bool? ignoreCase = null);
 
     /// <summary>
     /// Verifies that the actual text contains the expected text.
     /// </summary>
     /// <param name="expected">The expected text to compare against.</param>
     /// <param name="message">A message describing the assertion failure, if any.</param>
-    /// <param name="ignoreCase">Determines whether the comparison should ignore case sensitivity.</param>
-    void Contains(string expected, string message, bool ignoreCase = false);
+    /// <param name="ignoreCase">Overrides the configured case sensitivity when supplied.</param>
+    void Contains(string expected, string message, bool? ignoreCase = null);
 
     /// <summary>
     /// Checks whether the specified string is null or empty.
@@ -57,13 +57,13 @@ public interface IAssertionsStrings
     void IsNotNullOrEmpty(string message);
 
     /// <summary>Asserts that the actual text starts with the expected text.</summary>
-    void StartsWith(string expected, string message, bool ignoreCase = false);
+    void StartsWith(string expected, string message, bool? ignoreCase = null);
 
     /// <summary>Asserts that the actual text ends with the expected text.</summary>
-    void EndsWith(string expected, string message, bool ignoreCase = false);
+    void EndsWith(string expected, string message, bool? ignoreCase = null);
 
     /// <summary>Asserts that the actual text does not contain the expected text.</summary>
-    void DoesNotContain(string expected, string message, bool ignoreCase = false);
+    void DoesNotContain(string expected, string message, bool? ignoreCase = null);
 
     /// <summary>Asserts that the actual text matches the regular expression pattern.</summary>
     void Matches(string pattern, string message, RegexOptions options = RegexOptions.None);

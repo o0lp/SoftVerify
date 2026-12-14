@@ -3,8 +3,8 @@ Softly collects assertion failures so a test can report multiple problems in one
 
 ## Packages
 
-- `Softly` contains assertions, logging, and the current MSTest integration, including the optional `BaseTest` lifecycle helper.
-The packages target .NET 10.
+- `Softly` contains assertions, logging, and the optional MSTest lifecycle APIs (`BaseTest` and `SoftlyTestLifecycle`).
+The projects target .NET 10.
 
 ## Usage
 
@@ -27,6 +27,25 @@ public sealed class ExampleTests
 		42.IsGreaterThan(0, "sample number is positive");
 		new[] { "a", "b" }.ContainsValue("a", "expected item is present");
 	}
+}
+```
+
+Consumers who do not want to inherit from `BaseTest` can use `SoftlyTestLifecycle` from their own MSTest hooks:
+
+```csharp
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Softly.MSTest;
+
+[TestClass]
+public sealed class ExampleTests
+{
+	public TestContext TestContext { get; set; } = null!;
+
+	[TestInitialize]
+	public void InitializeSoftly() => SoftlyTestLifecycle.Initialize(TestContext);
+
+	[TestCleanup]
+	public void CleanupSoftly() => SoftlyTestLifecycle.Cleanup();
 }
 ```
 
@@ -87,6 +106,8 @@ using var scope = TestLogs.BeginScope(output,
 ```
 
 Set `LogPassingAssertions = false` to suppress passing assertion output entirely; pass entries and assertion numbering are still retained. With the optional MSTest `BaseTest`, override `AssertionLogOptions` to apply the same options for each test.
+
+`AssertionOptions` also supports `FailHard` to throw immediately on an assertion failure and `IgnoreCase` as the default for string comparisons. An explicit `ignoreCase` argument on a string assertion takes precedence over that default.
 
 An individual assertion can override the active scope options. Extension methods accept an optional `options` argument; direct assertions accept it on `Verify`:
 

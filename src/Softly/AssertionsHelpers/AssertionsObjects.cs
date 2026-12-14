@@ -54,7 +54,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
                 description.AppendLine(difference);
             }
 
-            Logging.Fail(message, new ErrorMessage("Objects are not structurally equal."), true, failHard, description.ToString());
+            Logging.Fail(message, new ErrorMessage("Objects are not structurally equal."), true, failHard, description.ToString(), _assertionOptions);
         }
     }
 
@@ -72,7 +72,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             Logging.Pass(message, $"Value is null for '{message}'", true, description, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected value to be null but was '{Actual}'"), true, failHard, description);
+            Logging.Fail(message, new ErrorMessage($"Expected value to be null but was '{Actual}'"), true, failHard, description, _assertionOptions);
         }
     }
 
@@ -110,7 +110,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             Logging.Pass(message, $"Object assertion passed for '{message}'.", true, details, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details, _assertionOptions);
         }
     }
 

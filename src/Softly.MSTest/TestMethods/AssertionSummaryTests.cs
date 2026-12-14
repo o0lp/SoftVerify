@@ -150,6 +150,35 @@ public sealed class AssertionSummaryTests
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
+    public void FailHardOptionAppliesByDefaultAndCanBeOverriddenPerAssertion()
+    {
+        var scopeOptions = new AssertionOptions { FailHard = true };
+        using var scope = TestLogs.BeginScope(TextWriter.Null, scopeOptions);
+
+        Assert.ThrowsExactly<SoftAssertionException>(() => false.IsTrue("scope fail-hard"));
+        false.IsTrue("per-assertion soft failure", options: new AssertionOptions { FailHard = false });
+
+        Assert.AreEqual(2, scope.Log.AssertionFailCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void IgnoreCaseOptionProvidesStringDefaultsAndExplicitOverrides()
+    {
+        var scopeOptions = new AssertionOptions { IgnoreCase = true };
+        using var scope = TestLogs.BeginScope(TextWriter.Null, scopeOptions);
+
+        "READY".IsEqualTo("ready", "scope ignores case");
+        "READY".IsEqualTo("ready", "per-assertion case-sensitive", options: new AssertionOptions { IgnoreCase = false });
+        "READY".IsEqualTo("ready", ignoreCase: false, message: "method case-sensitive override");
+        "READY".IsEqualTo("ready", "per-assertion ignores case", options: new AssertionOptions { IgnoreCase = true });
+
+        Assert.AreEqual(2, scope.Log.PassCount);
+        Assert.AreEqual(2, scope.Log.AssertionFailCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
     public void FailureOutputIncludesAssertionMessageAndReason()
     {
         var output = new StringWriter(new StringBuilder());

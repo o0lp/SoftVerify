@@ -73,6 +73,28 @@ public sealed class SoftlyTestBaseTests
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Logging)]
+public sealed class ConsumerManagedSoftlyLifecycleIntegrationTests
+{
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public void LifecycleHooksInitializeAndCleanUpWithoutBaseTest()
+    {
+        true.IsTrue("consumer-managed assertion");
+
+        Assert.AreEqual(1, TestLogs.Log.PassCount);
+    }
+}
+
+[TestClass]
+[TestCategory(TestTrait.Unit, TestTrait.Logging)]
 public sealed class SoftlyTestBaseLifecycleIntegrationTests : BaseTest
 {
     [TestMethod]
