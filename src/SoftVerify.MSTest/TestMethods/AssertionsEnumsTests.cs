@@ -9,9 +9,9 @@ public sealed class AssertionsEnumsTests
     public void EnumAssertionsDetectUndefinedUnderlyingValues()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        VerifyEnum(DayOfWeek.Monday, log).IsDefined("defined enum value");
-        VerifyEnum((DayOfWeek)99, log).IsNotDefined("undefined enum value");
-        VerifyEnum((DayOfWeek)99, log).IsDefined("undefined enum fails");
+        Assertions.VerifyEnums(DayOfWeek.Monday, log).IsDefined("defined enum value");
+        Assertions.VerifyEnums((DayOfWeek)99, log).IsNotDefined("undefined enum value");
+        Assertions.VerifyEnums((DayOfWeek)99, log).IsDefined("undefined enum fails");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -22,7 +22,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum(DayOfWeek.Friday, log).Equals(DayOfWeek.Friday, "same enum value");
+        Assertions.Verify(DayOfWeek.Friday, log).Equals(DayOfWeek.Friday, "same enum value");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -33,7 +33,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum(DayOfWeek.Monday, log).Equals(DayOfWeek.Tuesday, "different enum values");
+        Assertions.Verify(DayOfWeek.Monday, log).Equals(DayOfWeek.Tuesday, "different enum values");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -44,7 +44,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum((DayOfWeek)99, log).IsNotDefined("unnamed enum value");
+        Assertions.VerifyEnums((DayOfWeek)99, log).IsNotDefined("unnamed enum value");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -55,7 +55,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum(DayOfWeek.Sunday, log).IsNotDefined("named enum value");
+        Assertions.VerifyEnums(DayOfWeek.Sunday, log).IsNotDefined("named enum value");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -66,7 +66,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum((DayOfWeek)(-1), log).IsDefined("negative unnamed value");
+        Assertions.VerifyEnums((DayOfWeek)(-1), log).IsDefined("negative unnamed value");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -77,7 +77,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum(Access.None, log).IsDefined("named zero value");
+        Assertions.VerifyEnums(Access.None, log).IsDefined("named zero value");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -88,7 +88,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum(Access.Read | Access.Write, log).IsNotDefined("unnamed flag combination");
+        Assertions.VerifyEnums(Access.Read | Access.Write, log).IsNotDefined("unnamed flag combination");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -99,7 +99,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum(SignedCode.Minimum, log).IsDefined("minimum signed value");
+        Assertions.VerifyEnums(SignedCode.Minimum, log).IsDefined("minimum signed value");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -110,7 +110,7 @@ public sealed class AssertionsEnumsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        VerifyEnum((SignedCode)0, log).IsNotDefined("unlisted intermediate value");
+        Assertions.VerifyEnums((SignedCode)0, log).IsNotDefined("unlisted intermediate value");
 
         Assert.AreEqual(0, log.FailCount);
     }

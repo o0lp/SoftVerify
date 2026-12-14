@@ -9,8 +9,8 @@ public sealed class BaseLogTests
     public void ThrowIfFailedAggregatesEverySoftAssertionFailure()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        Verify(1, log).Equals(2, "integer mismatch");
-        Verify("actual", log).Equals("expected", "string mismatch");
+        Assertions.Verify(1, log).Equals(2, "integer mismatch");
+        Assertions.Verify("actual", log).Equals("expected", "string mismatch");
 
         var exception = Assert.ThrowsExactly<SoftAssertionException>(log.ThrowIfFailed);
 

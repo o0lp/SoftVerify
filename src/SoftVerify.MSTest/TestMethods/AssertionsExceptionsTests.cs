@@ -9,9 +9,9 @@ public sealed class AssertionsExceptionsTests
     public async Task ExceptionAssertionsSupportSyncAsyncAndExactTypes()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        var syncException = Throws<ArgumentException>(
+        var syncException = Assertions.Throws<ArgumentException>(
             () => throw new ArgumentNullException("name"), log, "derived exception accepted");
-        var asyncException = await ThrowsAsync<InvalidOperationException>(
+        var asyncException = await Assertions.ThrowsAsync<InvalidOperationException>(
             () => Task.FromException(new InvalidOperationException("async")), log, "expected async exception");
 
         Assert.IsInstanceOfType<ArgumentNullException>(syncException);
@@ -19,13 +19,13 @@ public sealed class AssertionsExceptionsTests
         Assert.AreEqual(0, log.FailCount);
 
         var mismatchLog = new BaseLog(output: TextWriter.Null);
-        var mismatch = Throws<ArgumentException>(
+        var mismatch = Assertions.Throws<ArgumentException>(
             () => throw new ArgumentNullException("name"), mismatchLog, "exact type", exactType: true);
         Assert.IsNull(mismatch);
         Assert.AreEqual(1, mismatchLog.FailCount);
 
         var missingLog = new BaseLog(output: TextWriter.Null);
-        Throws<InvalidOperationException>(() => { }, missingLog, "missing exception");
+        Assertions.Throws<InvalidOperationException>(() => { }, missingLog, "missing exception");
         Assert.AreEqual(1, missingLog.FailCount);
     }
 
@@ -35,7 +35,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        var exception = Throws<InvalidOperationException>(
+        var exception = Assertions.Throws<InvalidOperationException>(
             () => throw new InvalidOperationException("expected"), log, "exact type");
 
         Assert.AreEqual("expected", exception?.Message);
@@ -48,7 +48,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        var exception = Throws<ArgumentException>(
+        var exception = Assertions.Throws<ArgumentException>(
             () => throw new ArgumentNullException("name"), log, "reject derived", exactType: true);
 
         Assert.IsNull(exception);
@@ -61,7 +61,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        var exception = Throws<ArgumentException>(
+        var exception = Assertions.Throws<ArgumentException>(
             () => throw new InvalidOperationException(), log, "wrong exception");
 
         Assert.IsNull(exception);
@@ -74,7 +74,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        var exception = Throws<InvalidOperationException>(() => { }, log, "no exception");
+        var exception = Assertions.Throws<InvalidOperationException>(() => { }, log, "no exception");
 
         Assert.IsNull(exception);
         Assert.AreEqual(1, log.FailCount);
@@ -87,7 +87,7 @@ public sealed class AssertionsExceptionsTests
         var log = new BaseLog(output: TextWriter.Null);
 
         Assert.ThrowsExactly<SoftAssertionException>(() =>
-            Throws<InvalidOperationException>(() => { }, log, "hard missing exception", failHard: true));
+            Assertions.Throws<InvalidOperationException>(() => { }, log, "hard missing exception", failHard: true));
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -98,7 +98,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        var exception = await ThrowsAsync<InvalidOperationException>(
+        var exception = await Assertions.ThrowsAsync<InvalidOperationException>(
             () => Task.FromException(new InvalidOperationException("async expected")), log, "async exact type");
 
         Assert.AreEqual("async expected", exception?.Message);
@@ -111,7 +111,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        var exception = await ThrowsAsync<ArgumentException>(
+        var exception = await Assertions.ThrowsAsync<ArgumentException>(
             () => Task.FromException(new InvalidOperationException()), log, "async wrong type");
 
         Assert.IsNull(exception);
@@ -124,7 +124,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        var exception = await ThrowsAsync<InvalidOperationException>(() => Task.CompletedTask, log, "async no exception");
+        var exception = await Assertions.ThrowsAsync<InvalidOperationException>(() => Task.CompletedTask, log, "async no exception");
 
         Assert.IsNull(exception);
         Assert.AreEqual(1, log.FailCount);
@@ -136,7 +136,7 @@ public sealed class AssertionsExceptionsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assert.ThrowsExactly<ArgumentNullException>(() => Throws<InvalidOperationException>(null!, log, "null action"));
+        Assert.ThrowsExactly<ArgumentNullException>(() => Assertions.Throws<InvalidOperationException>(null!, log, "null action"));
         Assert.AreEqual(0, log.Count);
     }
 

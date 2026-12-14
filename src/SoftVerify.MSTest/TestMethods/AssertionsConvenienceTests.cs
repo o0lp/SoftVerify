@@ -9,7 +9,7 @@ public sealed class AssertionsConvenienceTests
     public void VerifyConvenienceMethodUsesAmbientLog()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Verify(true).IsTrue("ambient convenience");
+        Assertions.Verify(true).IsTrue("ambient convenience");
         Assert.AreEqual(0, scope.Log.FailCount);
     }
 
@@ -19,9 +19,9 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Verify("actual").Equals("actual", "string assertion");
-        Verify(42).Equals(42, "integer assertion");
-        Verify([1, 2, 3]).HasCount(3, "sequence assertion");
+        Assertions.Verify("actual").Equals("actual", "string assertion");
+        Assertions.Verify(42).Equals(42, "integer assertion");
+        Assertions.Verify([1, 2, 3]).HasCount(3, "sequence assertion");
 
         Assert.AreEqual(0, scope.Log.FailCount);
     }
@@ -32,7 +32,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        var exception = await ThrowsAsync<InvalidOperationException>(
+        var exception = await Assertions.ThrowsAsync<InvalidOperationException>(
             () => Task.FromException(new InvalidOperationException("expected")),
             "expected async exception");
 
@@ -46,7 +46,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Verify(true).IsTrue("ambient boolean");
+        Assertions.Verify(true).IsTrue("ambient boolean");
 
         Assert.AreEqual(0, scope.Log.FailCount);
     }
@@ -57,7 +57,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        VerifyNumber(2.5m).IsCloseTo(2.4m, 0.1m, "ambient decimal");
+        Assertions.Verify(2.5m).IsCloseTo(2.4m, 0.1m, "ambient decimal");
 
         Assert.AreEqual(0, scope.Log.FailCount);
     }
@@ -68,7 +68,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        VerifyEnum(DayOfWeek.Monday).IsDefined("ambient enum");
+        Assertions.VerifyEnums(DayOfWeek.Monday).IsDefined("ambient enum");
 
         Assert.AreEqual(0, scope.Log.FailCount);
     }
@@ -79,7 +79,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Verify(System.Net.HttpStatusCode.Accepted).IsSuccess("ambient status code");
+        Assertions.Verify(System.Net.HttpStatusCode.Accepted).IsSuccess("ambient status code");
 
         Assert.AreEqual(0, scope.Log.FailCount);
     }
@@ -90,7 +90,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        var exception = Throws<InvalidOperationException>(
+        var exception = Assertions.Throws<InvalidOperationException>(
             () => throw new InvalidOperationException("expected"), "ambient sync exception");
 
         Assert.AreEqual("expected", exception?.Message);
@@ -103,7 +103,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Verify(false).IsTrue("ambient failure");
+        Assertions.Verify(false).IsTrue("ambient failure");
 
         Assert.AreEqual(1, scope.Log.FailCount);
     }
@@ -115,7 +115,7 @@ public sealed class AssertionsConvenienceTests
         using var scope = TestLogs.BeginScope(TextWriter.Null);
         var explicitLog = new BaseLog(output: TextWriter.Null);
 
-        Verify(false, explicitLog).IsTrue("explicit logger failure");
+        Assertions.Verify(false, explicitLog).IsTrue("explicit logger failure");
 
         Assert.AreEqual(1, scope.Log.FailCount);
         Assert.AreEqual(1, explicitLog.FailCount);

@@ -11,7 +11,7 @@ public sealed class VerifyBehaviorTests
         var log = new BaseLog(output: TextWriter.Null);
 
         var exception = Assert.ThrowsExactly<SoftAssertionException>(() =>
-            Verify(false, log, failHard: true).IsTrue("hard boolean failure"));
+            Assertions.Verify(false, log, failHard: true).IsTrue("hard boolean failure"));
 
         Assert.AreEqual(1, log.FailCount);
         Assert.AreEqual("hard boolean failure", exception.Failures.Single().Message);
@@ -23,7 +23,7 @@ public sealed class VerifyBehaviorTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(false, log).IsTrue("soft boolean failure");
+        Assertions.Verify(false, log).IsTrue("soft boolean failure");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -33,7 +33,7 @@ public sealed class VerifyBehaviorTests
     public void MSTestAdapterFailsAfterSoftAssertionFailures()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        Verify(false, log).IsTrue("boolean mismatch");
+        Assertions.Verify(false, log).IsTrue("boolean mismatch");
 
         var exception = Assert.ThrowsExactly<AssertFailedException>(log.AssertAll);
 
@@ -46,7 +46,7 @@ public sealed class VerifyBehaviorTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(true, log).IsTrue("true value");
+        Assertions.Verify(true, log).IsTrue("true value");
 
         Assert.AreEqual(0, log.FailCount);
         Assert.AreEqual(1, log.LogEntries.Count(entry => entry.IsAssertion));
@@ -58,7 +58,7 @@ public sealed class VerifyBehaviorTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(false, log).IsFalse("false value");
+        Assertions.Verify(false, log).IsFalse("false value");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -69,7 +69,7 @@ public sealed class VerifyBehaviorTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(true, log, failHard: true).IsTrue("hard mode pass");
+        Assertions.Verify(true, log, failHard: true).IsTrue("hard mode pass");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -80,8 +80,8 @@ public sealed class VerifyBehaviorTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(false, log).IsTrue("first assertion fails softly");
-        Verify(true, log).IsTrue("following assertion runs");
+        Assertions.Verify(false, log).IsTrue("first assertion fails softly");
+        Assertions.Verify(true, log).IsTrue("following assertion runs");
 
         Assert.AreEqual(1, log.FailCount);
         Assert.AreEqual(2, log.LogEntries.Count(entry => entry.IsAssertion));
@@ -94,7 +94,7 @@ public sealed class VerifyBehaviorTests
         using var scope = TestLogs.BeginScope(TextWriter.Null);
         var explicitLog = new BaseLog(output: TextWriter.Null);
 
-        Verify(false, explicitLog).IsTrue("explicit logger");
+        Assertions.Verify(false, explicitLog).IsTrue("explicit logger");
 
         Assert.AreEqual(1, scope.Log.FailCount);
         Assert.AreEqual(1, explicitLog.FailCount);
@@ -120,7 +120,7 @@ public sealed class VerifyBehaviorTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Verify(false).IsTrue("ambient soft failure");
+        Assertions.Verify(false).IsTrue("ambient soft failure");
 
         Assert.AreEqual(1, scope.Log.FailCount);
     }

@@ -10,7 +10,7 @@ public class BaseTest
     [TestCleanup]
     public void TestCleanup()
     {
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
         Assert.AreEqual(0, summary.Failed, $"{summary.Failed} soft assertion(s) failed.");
     }
 }

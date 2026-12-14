@@ -11,11 +11,11 @@ public sealed class AssertionsStringsTests
     public void ContainsChecksOnlyWhetherActualContainsExpected()
     {
         var passingLog = new BaseLog(output: TextWriter.Null);
-        Verify("prefix actual suffix", passingLog).Contains("actual", "substring");
+        Assertions.Verify("prefix actual suffix", passingLog).Contains("actual", "substring");
         passingLog.ThrowIfFailed();
 
         var failingLog = new BaseLog(output: TextWriter.Null);
-        Verify("actual", failingLog).Contains("prefix actual suffix", "reverse substring");
+        Assertions.Verify("actual", failingLog).Contains("prefix actual suffix", "reverse substring");
 
         Assert.AreEqual(1, failingLog.FailCount);
     }
@@ -25,22 +25,22 @@ public sealed class AssertionsStringsTests
     public void StringEqualityIsOrdinalAndDoesNotTrimWhitespace()
     {
         var caseInsensitiveLog = new BaseLog(output: TextWriter.Null);
-        Verify("Value", caseInsensitiveLog).Equals("value", "ignore case", ignoreCase: true);
+        Assertions.Verify("Value", caseInsensitiveLog).Equals("value", "ignore case", ignoreCase: true);
         caseInsensitiveLog.ThrowIfFailed();
 
         var whitespaceLog = new BaseLog(output: TextWriter.Null);
-        Verify(" Value ", whitespaceLog).Equals("Value", "preserve whitespace");
+        Assertions.Verify(" Value ", whitespaceLog).Equals("Value", "preserve whitespace");
 
         Assert.AreEqual(1, whitespaceLog.FailCount);
 
         var emptyCheckLog = new BaseLog(output: TextWriter.Null);
-        Verify((string?)null, emptyCheckLog).IsNullOrEmpty("null is empty");
-        Verify(string.Empty, emptyCheckLog).IsNullOrEmpty("empty is empty");
-        Verify(" ", emptyCheckLog).IsNotNullOrEmpty("whitespace is not empty");
+        Assertions.Verify((string?)null, emptyCheckLog).IsNullOrEmpty("null is empty");
+        Assertions.Verify(string.Empty, emptyCheckLog).IsNullOrEmpty("empty is empty");
+        Assertions.Verify(" ", emptyCheckLog).IsNotNullOrEmpty("whitespace is not empty");
         emptyCheckLog.ThrowIfFailed();
 
         var nullFailureLog = new BaseLog(output: TextWriter.Null);
-        Verify((string?)null, nullFailureLog).IsNotNullOrEmpty("null is not non-empty");
+        Assertions.Verify((string?)null, nullFailureLog).IsNotNullOrEmpty("null is not non-empty");
         Assert.AreEqual(1, nullFailureLog.FailCount);
     }
 
@@ -49,14 +49,14 @@ public sealed class AssertionsStringsTests
     public void StringAssertionsCoverPrefixesSuffixesRegexAndWhitespace()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        var assertion = Verify("Order-123.json", log);
+        var assertion = Assertions.Verify("Order-123.json", log);
         assertion.StartsWith("order-", "prefix ignoring case", ignoreCase: true);
         assertion.EndsWith(".json", "suffix");
         assertion.Matches(@"^Order-\d+\.json$", "pattern");
         assertion.IsNotNullOrWhiteSpace("has content");
         assertion.DoesNotContain("secret", "does not expose secret");
 
-        Verify(" \t", log).IsNullOrWhiteSpace("whitespace only");
+        Assertions.Verify(" \t", log).IsNullOrWhiteSpace("whitespace only");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -67,7 +67,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((string?)null, log).Equals(null, "both null");
+        Assertions.Verify((string?)null, log).Equals(null, "both null");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -78,7 +78,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify("1", log).Equals("1", "identical strings");
+        Assertions.Verify("1", log).Equals("1", "identical strings");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -89,7 +89,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify("2", log).Equals("1", "different strings");
+        Assertions.Verify("2", log).Equals("1", "different strings");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -100,7 +100,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify("left", log).DoesNotEqual("right", "different values");
+        Assertions.Verify("left", log).DoesNotEqual("right", "different values");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -111,7 +111,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify("Hello", log).DoesNotEqual("hello", "same ignoring case", ignoreCase: true);
+        Assertions.Verify("Hello", log).DoesNotEqual("hello", "same ignoring case", ignoreCase: true);
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -122,7 +122,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify("SoftVerify", log).Contains("verify", "case-insensitive substring", ignoreCase: true);
+        Assertions.Verify("SoftVerify", log).Contains("verify", "case-insensitive substring", ignoreCase: true);
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -133,7 +133,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify("prefix-value", log).StartsWith("value", "wrong prefix");
+        Assertions.Verify("prefix-value", log).StartsWith("value", "wrong prefix");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -144,7 +144,7 @@ public sealed class AssertionsStringsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify("file.json", log).EndsWith(".xml", "wrong extension");
+        Assertions.Verify("file.json", log).EndsWith(".xml", "wrong extension");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -154,7 +154,7 @@ public sealed class AssertionsStringsTests
     public void EmptyPrefixAndSuffixMatchNonNullString()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        var assertion = Verify("content", log);
+        var assertion = Assertions.Verify("content", log);
 
         assertion.StartsWith(string.Empty, "empty prefix");
         assertion.EndsWith(string.Empty, "empty suffix");
@@ -166,7 +166,7 @@ public sealed class AssertionsStringsTests
     [TestCategory(TestTrait.Negative)]
     public void NullExpectedSubstringThrowsArgumentNullException()
     {
-        var assertion = Verify("content", new BaseLog(output: TextWriter.Null));
+        var assertion = Assertions.Verify("content", new BaseLog(output: TextWriter.Null));
 
         Assert.ThrowsExactly<ArgumentNullException>(() => assertion.Contains(null!, "null expected"));
     }

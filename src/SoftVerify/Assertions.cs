@@ -94,7 +94,7 @@ public static class Assertions
     /// <param name="logging">The log used to record assertion results. Defaults to the current test log.</param>
     /// <param name="failHard">Whether to throw immediately on an assertion failure.</param>
     /// <returns>Numeric assertions.</returns>
-    public static IAssertionsNumbers<T> VerifyNumber<T>(T actual, BaseLog? logging = null, bool failHard = false) where T : INumber<T> => new AssertionsNumbers<T>(actual, logging ?? TestLogs.Log, failHard);
+    public static IAssertionsNumbers<T> Verify<T>(T actual, BaseLog? logging = null, bool failHard = false) where T : INumber<T> => new AssertionsNumbers<T>(actual, logging ?? TestLogs.Log, failHard);
 
     /// <summary>Creates assertions for <see cref="DateTime"/> values.</summary>
     public static IAssertionsDateTimes<DateTime> Verify(DateTime actual, BaseLog? logging = null, bool failHard = false) =>
@@ -110,7 +110,7 @@ public static class Assertions
     /// <param name="logging">The log used to record assertion results. Defaults to the current test log.</param>
     /// <param name="failHard">Whether to throw immediately on an assertion failure.</param>
     /// <returns>Enum assertions.</returns>
-    public static IAssertionsEnums<TEnum> VerifyEnum<TEnum>(TEnum actual, BaseLog? logging = null, bool failHard = false) where TEnum : struct, Enum => new AssertionsEnums<TEnum>(actual, logging ?? TestLogs.Log, failHard);
+    public static IAssertionsEnums<TEnum> VerifyEnums<TEnum>(TEnum actual, BaseLog? logging = null, bool failHard = false) where TEnum : struct, Enum => new AssertionsEnums<TEnum>(actual, logging ?? TestLogs.Log, failHard);
 
     /// <summary>Records whether an action throws the requested exception type.</summary>
     /// <typeparam name="TException">The expected exception type.</typeparam>

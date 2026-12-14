@@ -9,7 +9,7 @@ public sealed class AssertionsEnumerableTests
     public void GenericCollectionAssertionsHandleNullOrderingDuplicatesAndPredicates()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        var sequence = Verify([1, 2, 2], log);
+        var sequence = Assertions.Verify([1, 2, 2], log);
         sequence.HasCount(3, "count");
         sequence.Contains(2, "contains value");
         sequence.DoesNotContain(3, "missing value");
@@ -17,10 +17,10 @@ public sealed class AssertionsEnumerableTests
         sequence.AllSatisfy(value => value > 0, "all positive");
         sequence.AnySatisfy(value => value == 1, "contains one");
         sequence.IsNotEmpty("non-empty");
-        Verify(Array.Empty<int>(), log).AllSatisfy(value => value > 0, "all elements of an empty sequence satisfy the predicate");
+        Assertions.Verify(Array.Empty<int>(), log).AllSatisfy(value => value > 0, "all elements of an empty sequence satisfy the predicate");
 
         var nullLog = new BaseLog(output: TextWriter.Null);
-        Verify<int>(null, nullLog).IsEmpty("null is not treated as empty");
+        Assertions.Verify<int>(null, nullLog).IsEmpty("null is not treated as empty");
 
         Assert.AreEqual(0, log.FailCount);
         Assert.AreEqual(1, nullLog.FailCount);
@@ -32,7 +32,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify<int>(null, log).IsNull("null sequence");
+        Assertions.Verify<int>(null, log).IsNull("null sequence");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -43,7 +43,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(Array.Empty<string>(), log).IsEmpty("empty sequence");
+        Assertions.Verify(Array.Empty<string>(), log).IsEmpty("empty sequence");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -54,7 +54,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify<string>(null, log).IsEmpty("null is not an empty sequence");
+        Assertions.Verify<string>(null, log).IsEmpty("null is not an empty sequence");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -65,7 +65,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(Array.Empty<int>(), log).IsNotEmpty("empty sequence");
+        Assertions.Verify(Array.Empty<int>(), log).IsNotEmpty("empty sequence");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -76,7 +76,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(new[] { "a", "b" }, log).HasCount(2, "count matches");
+        Assertions.Verify(new[] { "a", "b" }, log).HasCount(2, "count matches");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -87,7 +87,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify([1, 2], log).HasCount(3, "count mismatch");
+        Assertions.Verify([1, 2], log).HasCount(3, "count mismatch");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -96,7 +96,7 @@ public sealed class AssertionsEnumerableTests
     [TestCategory(TestTrait.Negative)]
     public void NegativeExpectedCountThrowsArgumentOutOfRangeException()
     {
-        var assertion = Verify([1], new BaseLog(output: TextWriter.Null));
+        var assertion = Assertions.Verify([1], new BaseLog(output: TextWriter.Null));
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => assertion.HasCount(-1, "invalid count"));
     }
@@ -107,7 +107,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify([1, 2, 3], log).Equals([1, 2, 3], "same order");
+        Assertions.Verify([1, 2, 3], log).Equals([1, 2, 3], "same order");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -118,7 +118,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify([1, 2, 3], log).Equals([3, 2, 1], "different order");
+        Assertions.Verify([1, 2, 3], log).Equals([3, 2, 1], "different order");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -129,8 +129,8 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify([1, 2], log).Equals([1], "different dimensions", ignoreOrder: true);
-        Verify([1, 2], log).Equals([1, 3], "different values", ignoreOrder: true);
+        Assertions.Verify([1, 2], log).Equals([1], "different dimensions", ignoreOrder: true);
+        Assertions.Verify([1, 2], log).Equals([1, 3], "different values", ignoreOrder: true);
 
         Assert.AreEqual(2, log.FailCount);
     }
@@ -141,7 +141,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(new[] { "Alpha", "Beta" }, log).Contains("alpha", "case-insensitive membership", StringComparer.OrdinalIgnoreCase);
+        Assertions.Verify(new[] { "Alpha", "Beta" }, log).Contains("alpha", "case-insensitive membership", StringComparer.OrdinalIgnoreCase);
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -152,7 +152,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify([1, 2, -1], log).AllSatisfy(value => value > 0, "one non-positive element");
+        Assertions.Verify([1, 2, -1], log).AllSatisfy(value => value > 0, "one non-positive element");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -163,7 +163,7 @@ public sealed class AssertionsEnumerableTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(Array.Empty<int>(), log).AnySatisfy(value => value == 0, "no matching element");
+        Assertions.Verify(Array.Empty<int>(), log).AnySatisfy(value => value == 0, "no matching element");
 
         Assert.AreEqual(1, log.FailCount);
     }

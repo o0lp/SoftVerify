@@ -11,18 +11,18 @@ public sealed class AssertionsObjectsTests
         var equivalentLog = new BaseLog(output: TextWriter.Null);
         var actual = new Dictionary<string, object?> { ["name"] = "Value", ["count"] = 2 };
         var expected = new Dictionary<string, object?> { ["count"] = 2, ["name"] = "Value" };
-        Verify((object)actual, equivalentLog).Equals(expected, "same properties in different order");
+        Assertions.Verify((object)actual, equivalentLog).Equals(expected, "same properties in different order");
         equivalentLog.ThrowIfFailed();
 
         var differentLog = new BaseLog(output: TextWriter.Null);
-        Verify(actual, differentLog).Equals(
+        Assertions.Verify(actual, differentLog).Equals(
             new Dictionary<string, object?> { ["name"] = "value", ["count"] = 2 },
             "different string casing");
 
         Assert.AreEqual(1, differentLog.FailCount);
 
         var nullLog = new BaseLog(output: TextWriter.Null);
-        Verify((object?)null, nullLog).Equals(null, "null object values");
+        Assertions.Verify((object?)null, nullLog).Equals(null, "null object values");
         nullLog.ThrowIfFailed();
     }
 
@@ -33,10 +33,10 @@ public sealed class AssertionsObjectsTests
         var log = new BaseLog(output: TextWriter.Null);
         var actual = new { Database = "Database1", Server = "Server1" };
 
-        Verify((object)actual, log).Equals(
+        Assertions.Verify((object)actual, log).Equals(
             new { Database = "Database1", Server = "Server1" },
             "matching DTO properties");
-        Verify((object)actual, log).Equals(
+        Assertions.Verify((object)actual, log).Equals(
             new { Database = "Database2", Server = "Server2" },
             "different DTO properties");
 
@@ -52,7 +52,7 @@ public sealed class AssertionsObjectsTests
         var actual = new Dictionary<string, object?> { ["name"] = "actual" };
         var expected = new Dictionary<string, object?> { ["name"] = "expected" };
 
-        Verify((object)actual).Equals(expected, "The configured name should match.");
+        Assertions.Verify((object)actual).Equals(expected, "The configured name should match.");
 
         var text = output.ToString();
         Assert.IsTrue(text.Contains("$.name: expected", StringComparison.Ordinal));
@@ -66,13 +66,13 @@ public sealed class AssertionsObjectsTests
     {
         var instance = new List<int> { 1 };
         var log = new BaseLog(output: TextWriter.Null);
-        var assertions = Verify((object)instance, log);
+        var assertions = Assertions.Verify((object)instance, log);
         assertions.IsNotNull("not null");
         assertions.IsInstanceOf<IReadOnlyList<int>>("implements read-only list");
         assertions.AreSame(instance, "same reference");
         assertions.AreNotSame(new List<int> { 1 }, "distinct reference");
 
-        Verify((object?)null, log).IsNotInstanceOf<string>("null is not an instance");
+        Assertions.Verify((object?)null, log).IsNotInstanceOf<string>("null is not an instance");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -83,7 +83,7 @@ public sealed class AssertionsObjectsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((object?)null, log).IsNull("null reference");
+        Assertions.Verify((object?)null, log).IsNull("null reference");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -94,7 +94,7 @@ public sealed class AssertionsObjectsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((object)42, log).IsNull("non-null value");
+        Assertions.Verify((object)42, log).IsNull("non-null value");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -105,7 +105,7 @@ public sealed class AssertionsObjectsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((object?)null, log).IsNotNull("null is not non-null");
+        Assertions.Verify((object?)null, log).IsNotNull("null is not non-null");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -116,7 +116,7 @@ public sealed class AssertionsObjectsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((object)42, log).IsInstanceOf<string>("integer is not a string");
+        Assertions.Verify((object)42, log).IsInstanceOf<string>("integer is not a string");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -127,7 +127,7 @@ public sealed class AssertionsObjectsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((object)new List<int>(), log).IsNotInstanceOf<IReadOnlyCollection<int>>("list is assignable to interface");
+        Assertions.Verify((object)new List<int>(), log).IsNotInstanceOf<IReadOnlyCollection<int>>("list is assignable to interface");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -140,7 +140,7 @@ public sealed class AssertionsObjectsTests
         var expected = new List<int> { 1, 2 };
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((object)actual, log).AreSame(expected, "different references");
+        Assertions.Verify((object)actual, log).AreSame(expected, "different references");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -152,7 +152,7 @@ public sealed class AssertionsObjectsTests
         var instance = new object();
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify(instance, log).AreNotSame(instance, "same reference");
+        Assertions.Verify(instance, log).AreNotSame(instance, "same reference");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -163,7 +163,7 @@ public sealed class AssertionsObjectsTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Verify((object?)null, log).Equals(new Dictionary<string, object?>(), "null differs from empty object");
+        Assertions.Verify((object?)null, log).Equals(new Dictionary<string, object?>(), "null differs from empty object");
 
         Assert.AreEqual(1, log.FailCount);
     }

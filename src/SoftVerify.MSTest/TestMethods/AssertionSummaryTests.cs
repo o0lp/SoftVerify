@@ -10,7 +10,7 @@ public sealed class AssertionSummaryTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
 
         Assert.AreEqual(0, summary.Passed);
         Assert.AreEqual(0, summary.Failed);
@@ -22,10 +22,10 @@ public sealed class AssertionSummaryTests
     public void TakeSummaryCountsPassingAssertions()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Verify(true).IsTrue("true assertion");
-        Verify(5).Equals(5, "equal numbers");
+        Assertions.Verify(true).IsTrue("true assertion");
+        Assertions.Verify(5).Equals(5, "equal numbers");
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
 
         Assert.AreEqual(2, summary.Passed);
         Assert.AreEqual(0, summary.Failed);
@@ -36,9 +36,9 @@ public sealed class AssertionSummaryTests
     public void TakeSummaryCountsFailedAssertions()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Verify(false).IsTrue("false assertion");
+        Assertions.Verify(false).IsTrue("false assertion");
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
 
         Assert.AreEqual(0, summary.Passed);
         Assert.AreEqual(1, summary.Failed);
@@ -49,11 +49,11 @@ public sealed class AssertionSummaryTests
     public void TakeSummaryCountsPassingAndFailingAssertionsTogether()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Verify(true).IsTrue("pass");
-        Verify(false).IsTrue("fail");
-        Verify(2).Equals(2, "second pass");
+        Assertions.Verify(true).IsTrue("pass");
+        Assertions.Verify(false).IsTrue("fail");
+        Assertions.Verify(2).Equals(2, "second pass");
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
 
         Assert.AreEqual(2, summary.Passed);
         Assert.AreEqual(1, summary.Failed);
@@ -65,10 +65,10 @@ public sealed class AssertionSummaryTests
     public void TakingSummaryResetsAssertionCounts()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Verify(true).IsTrue("first scope assertion");
+        Assertions.Verify(true).IsTrue("first scope assertion");
 
-        var firstSummary = TakeSummary();
-        var secondSummary = TakeSummary();
+        var firstSummary = Assertions.TakeSummary();
+        var secondSummary = Assertions.TakeSummary();
 
         Assert.AreEqual(1, firstSummary.Passed);
         Assert.AreEqual(0, secondSummary.Total);
@@ -81,7 +81,7 @@ public sealed class AssertionSummaryTests
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
 
-        Verify(42).Equals(42, "expected answer");
+        Assertions.Verify(42).Equals(42, "expected answer");
 
         Assert.AreEqual($"[PASS] expected answer{Environment.NewLine}", output.ToString());
     }
@@ -93,7 +93,7 @@ public sealed class AssertionSummaryTests
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
 
-        Verify(false).IsTrue("expected true");
+        Assertions.Verify(false).IsTrue("expected true");
 
         var text = output.ToString();
         Assert.IsTrue(text.Contains("[FAIL]", StringComparison.Ordinal));
@@ -112,10 +112,10 @@ public sealed class AssertionSummaryTests
     {
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
-        Verify(true).IsTrue("pass");
-        Verify(false).IsTrue("fail");
+        Assertions.Verify(true).IsTrue("pass");
+        Assertions.Verify(false).IsTrue("fail");
 
-        TakeSummary();
+        Assertions.TakeSummary();
 
         Assert.IsTrue(output.ToString().Contains("[SUMMARY] 1 passed, 1 failed (2 total).", StringComparison.Ordinal));
     }
@@ -126,9 +126,9 @@ public sealed class AssertionSummaryTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
         scope.Log.Info("diagnostic information");
-        Verify(true).IsTrue("one assertion");
+        Assertions.Verify(true).IsTrue("one assertion");
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
 
         Assert.AreEqual(1, summary.Total);
         Assert.AreEqual(1, scope.Log.InfoCount);
@@ -140,9 +140,9 @@ public sealed class AssertionSummaryTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Assert.ThrowsExactly<SoftAssertionException>(() => Verify(false, failHard: true).IsTrue("hard failure"));
+        Assert.ThrowsExactly<SoftAssertionException>(() => Assertions.Verify(false, failHard: true).IsTrue("hard failure"));
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
         Assert.AreEqual(1, summary.Failed);
     }
 
@@ -151,10 +151,10 @@ public sealed class AssertionSummaryTests
     public void PassingAndFailingExceptionsAssertionsAreCounted()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
-        Throws<InvalidOperationException>(() => throw new InvalidOperationException(), "expected exception");
-        Throws<InvalidOperationException>(() => { }, "missing exception");
+        Assertions.Throws<InvalidOperationException>(() => throw new InvalidOperationException(), "expected exception");
+        Assertions.Throws<InvalidOperationException>(() => { }, "missing exception");
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
 
         Assert.AreEqual(1, summary.Passed);
         Assert.AreEqual(1, summary.Failed);
@@ -168,9 +168,9 @@ public sealed class AssertionSummaryTests
         using var scope = TestLogs.BeginScope(output);
         var explicitLog = new BaseLog(output: TextWriter.Null);
 
-        Verify(false, explicitLog).IsTrue("explicit logger failure");
+        Assertions.Verify(false, explicitLog).IsTrue("explicit logger failure");
 
-        var summary = TakeSummary();
+        var summary = Assertions.TakeSummary();
         var text = output.ToString();
 
         Assert.AreEqual(1, summary.Failed);
