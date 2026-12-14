@@ -1,5 +1,3 @@
-using SoftVerify.MSTest.Setup;
-
 namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]

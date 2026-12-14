@@ -110,6 +110,6 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
         } else
         {
             Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard);
-    }
+        }
     }
 }

@@ -1,4 +1,3 @@
-using SoftVerify.MSTest.Setup;
 using System.Text;
 
 namespace SoftVerify.MSTest.TestMethods;
