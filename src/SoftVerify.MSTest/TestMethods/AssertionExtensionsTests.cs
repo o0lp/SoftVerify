@@ -4,11 +4,14 @@ namespace SoftVerify.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.Verify)]
 public sealed class AssertionExtensionsTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
-    public void BooleanAndStringExtensionsRecordPassingAssertions()
+    public void BooleanAndStringExtensionsWritePassingAndFailingAssertionLogs()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        var output = new StringWriter(new StringBuilder());
+        using var scope = TestLogs.BeginScope(output);
 
         true.IsTrue("enabled");
         false.IsFalse("disabled");
@@ -32,10 +35,18 @@ public sealed class AssertionExtensionsTests
         var chained = "ready"
             .StartsWithText("re", "starts with text")
             .EndsWithText("dy", "ends with text");
+        "ready".IsEqualTo("pending", "different text");
+
+        var assertionOutput = output.ToString();
+        TestContext.WriteLine(assertionOutput);
 
         Assert.AreEqual("ready", chained);
-        Assert.AreEqual(0, scope.Log.AssertionFailCount);
+        Assert.AreEqual(1, scope.Log.AssertionFailCount);
         Assert.AreEqual(21, scope.Log.PassCount);
+        Assert.AreEqual(21, assertionOutput.Split("[PASS]", StringSplitOptions.None).Length - 1);
+        Assert.IsTrue(assertionOutput.Contains("[PASS] enabled", StringComparison.Ordinal));
+        Assert.IsTrue(assertionOutput.Contains("[FAIL] 22", StringComparison.Ordinal));
+        Assert.IsTrue(assertionOutput.Contains("Message: different text", StringComparison.Ordinal));
     }
 
     [TestMethod]

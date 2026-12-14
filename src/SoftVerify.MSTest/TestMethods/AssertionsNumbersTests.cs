@@ -2,7 +2,7 @@ namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Numbers)]
-public sealed class AssertionsNumbersTests
+public sealed class AssertionsNumbersTests : BaseTest
 {
     [TestMethod]
     [TestCategory(TestTrait.Exploratory)]

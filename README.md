@@ -4,6 +4,7 @@ SoftVerify collects assertion failures so a test can report multiple problems in
 ## Packages
 
 - `SoftVerify` contains framework-independent assertions and logging.
+- `SoftVerify.MSTest` provides MSTest integration, including the optional `SoftVerifyTestBase` lifecycle helper.
 The packages target .NET 10.
 
 ## Usage
@@ -38,6 +39,28 @@ Assert.AreEqual(0, summary.Failed, $"{summary.Failed} soft assertion(s) failed."
 ```
 
 Taking the summary resets the counts; take it once after each test. The console output uses the active `Console.Out`, so test-runner capture and redirection continue to work normally.
+
+### Optional MSTest base class
+
+MSTest consumers can inherit from `SoftVerifyTestBase` in the `SoftVerify.MSTest` package to create an isolated ambient log during test initialization, write assertion output to the MSTest test result, and fail cleanup if any soft assertions failed. This is opt-in; consumers can continue managing `TestLogs` and cleanup themselves.
+
+```csharp
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using SoftVerify;
+using SoftVerify.Extensions;
+using SoftVerify.MSTest;
+
+[TestClass]
+public sealed class ExampleTests : SoftVerifyTestBase
+{
+	[TestMethod]
+	public void ValuesAreChecked()
+	{
+		"ready".StartsWithText("re", "starts with text");
+		Assertions.Verify(42, Logging).IsGreaterThan(0, "sample number is positive");
+	}
+}
+```
 
 ## Test coverage
 
