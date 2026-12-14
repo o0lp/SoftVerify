@@ -5,6 +5,7 @@ namespace SoftVerify.MSTest;
 public sealed class AssertionsEnumerableTests
 {
     [TestMethod]
+    [TestCategory("Exploratory")]
     public void GenericCollectionAssertionsHandleNullOrderingDuplicatesAndPredicates()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -23,5 +24,135 @@ public sealed class AssertionsEnumerableTests
 
         Assert.AreEqual(0, log.FailCount);
         Assert.AreEqual(1, nullLog.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void NullSequenceCanBeAssertedNull()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify<int>(null, log).IsNull("null sequence");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void EmptySequencePassesIsEmpty()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(Array.Empty<string>(), log).IsEmpty("empty sequence");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void NullSequenceDoesNotPassIsEmpty()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify<string>(null, log).IsEmpty("null is not an empty sequence");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void EmptySequenceFailsIsNotEmpty()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(Array.Empty<int>(), log).IsNotEmpty("empty sequence");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void SequenceCountMatchesExpectedCount()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new[] { "a", "b" }, log).HasCount(2, "count matches");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SequenceCountMismatchIsRecorded()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new[] { 1, 2 }, log).HasCount(3, "count mismatch");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void NegativeExpectedCountThrowsArgumentOutOfRangeException()
+    {
+        var assertion = Verify(new[] { 1 }, new BaseLog(output: TextWriter.Null));
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => assertion.HasCount(-1, "invalid count"));
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void SequenceEqualityUsesOrderByDefault()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new[] { 1, 2, 3 }, log).Equals(new[] { 1, 2, 3 }, "same order");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SequenceEqualityRejectsDifferentOrderByDefault()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new[] { 1, 2, 3 }, log).Equals(new[] { 3, 2, 1 }, "different order");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void StringSequenceMembershipCanUseCustomComparer()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new[] { "Alpha", "Beta" }, log).Contains("alpha", "case-insensitive membership", StringComparer.OrdinalIgnoreCase);
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void AllSatisfyFailsWhenAnyElementViolatesPredicate()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new[] { 1, 2, -1 }, log).AllSatisfy(value => value > 0, "one non-positive element");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void AnySatisfyFailsForEmptySequence()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(Array.Empty<int>(), log).AnySatisfy(value => value == 0, "no matching element");
+
+        Assert.AreEqual(1, log.FailCount);
     }
 }

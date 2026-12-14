@@ -5,6 +5,7 @@ namespace SoftVerify.MSTest;
 public sealed class AssertionsNumbersTests
 {
     [TestMethod]
+    [TestCategory("Exploratory")]
     public void NumericAssertionsSupportBoundsAndTolerance()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -18,5 +19,104 @@ public sealed class AssertionsNumbersTests
         VerifyNumber(double.PositiveInfinity, log).IsCloseTo(double.NegativeInfinity, double.PositiveInfinity, "opposite infinities are not close");
 
         Assert.AreEqual(3, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void IntegerEqualityAndInequalityUseExpectedValue()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(7, log).Equals(7, "equal integers");
+        Verify(7, log).DoesNotEqual(8, "different integers");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void IntegerComparisonsSupportStrictBounds()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(8, log).IsGreaterThan(7, "greater than");
+        Verify(7, log).IsLessThan(8, "less than");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IntegerEqualityFailsForDifferentValues()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(7, log).Equals(8, "unequal integers");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IntegerInequalityFailsForEqualValues()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(7, log).DoesNotEqual(7, "equal integers");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IntegerComparisonFailsAtStrictBoundary()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(5, log).IsGreaterThan(5, "not strictly greater");
+        Verify(5, log).IsLessThan(5, "not strictly less");
+
+        Assert.AreEqual(2, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void IntegerInclusiveRangeAcceptsBothEndpoints()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(1, log).IsInRange(1, 3, "minimum endpoint");
+        Verify(3, log).IsInRange(1, 3, "maximum endpoint");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void IntegerRangeRejectsReversedBounds()
+    {
+        var assertion = Verify(2, new BaseLog(output: TextWriter.Null));
+
+        Assert.ThrowsExactly<ArgumentException>(() => assertion.IsInRange(3, 1, "reversed range"));
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IntegerToleranceRejectsNegativeTolerance()
+    {
+        var assertion = Verify(2, new BaseLog(output: TextWriter.Null));
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => assertion.IsCloseTo(2, -1, "negative tolerance"));
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void IntegerToleranceHandlesExtremeDifferenceWithoutOverflow()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(int.MinValue, log).IsCloseTo(int.MaxValue, int.MaxValue, "difference exceeds signed int range");
+
+        Assert.AreEqual(1, log.FailCount);
     }
 }

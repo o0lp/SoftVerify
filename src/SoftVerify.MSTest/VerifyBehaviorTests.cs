@@ -8,6 +8,7 @@ namespace SoftVerify.MSTest;
 public sealed class VerifyBehaviorTests
 {
     [TestMethod]
+    [TestCategory("Negative")]
     public void VerifyCanFailHardImmediatelyWhenRequested()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -20,6 +21,7 @@ public sealed class VerifyBehaviorTests
     }
 
     [TestMethod]
+    [TestCategory("Negative")]
     public void VerifyDefaultsToSoftFailureWhenFailHardIsOmitted()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -30,6 +32,7 @@ public sealed class VerifyBehaviorTests
     }
 
     [TestMethod]
+    [TestCategory("Negative")]
     public void MSTestAdapterFailsAfterSoftAssertionFailures()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -38,5 +41,90 @@ public sealed class VerifyBehaviorTests
         var exception = Assert.ThrowsExactly<AssertFailedException>(log.AssertAll);
 
         Assert.IsTrue(exception.Message.Contains("soft assertion", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void VerifyTrueRecordsAPassingAssertion()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(true, log).IsTrue("true value");
+
+        Assert.AreEqual(0, log.FailCount);
+        Assert.AreEqual(1, log.LogEntries.Count(entry => entry.IsAssertion));
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void VerifyFalseRecordsAPassingAssertion()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(false, log).IsFalse("false value");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void HardFailureModeDoesNotThrowWhenAssertionPasses()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(true, log, failHard: true).IsTrue("hard mode pass");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SoftFailureAllowsFollowingAssertionsToRun()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(false, log).IsTrue("first assertion fails softly");
+        Verify(true, log).IsTrue("following assertion runs");
+
+        Assert.AreEqual(1, log.FailCount);
+        Assert.AreEqual(2, log.LogEntries.Count(entry => entry.IsAssertion));
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void ExplicitLogOverridesCurrentAmbientLog()
+    {
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+        var explicitLog = new BaseLog(output: TextWriter.Null);
+
+        Verify(false, explicitLog).IsTrue("explicit logger");
+
+        Assert.AreEqual(0, scope.Log.FailCount);
+        Assert.AreEqual(1, explicitLog.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void NestedLogScopeRestoresOuterLog()
+    {
+        using var outerScope = TestLogs.BeginScope(TextWriter.Null);
+        var outerLog = TestLogs.Log;
+        using (TestLogs.BeginScope(TextWriter.Null))
+        {
+            Assert.AreNotSame(outerLog, TestLogs.Log);
+        }
+
+        Assert.AreSame(outerLog, TestLogs.Log);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void AssertionFactoryUsesAmbientLogWhenLoggerIsOmitted()
+    {
+        using var scope = TestLogs.BeginScope(TextWriter.Null);
+
+        Verify(false).IsTrue("ambient soft failure");
+
+        Assert.AreEqual(1, scope.Log.FailCount);
     }
 }

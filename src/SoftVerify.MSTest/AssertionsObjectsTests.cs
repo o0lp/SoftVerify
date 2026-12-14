@@ -5,6 +5,7 @@ namespace SoftVerify.MSTest;
 public sealed class AssertionsObjectsTests
 {
     [TestMethod]
+    [TestCategory("Exploratory")]
     public void ObjectEqualityIsStructuralAndCaseSensitiveForValues()
     {
         var equivalentLog = new BaseLog(output: TextWriter.Null);
@@ -26,6 +27,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
+    [TestCategory("Positive")]
     public void ObjectAssertionsCoverTypeNullAndReferenceIdentity()
     {
         var instance = new List<int> { 1 };
@@ -39,5 +41,96 @@ public sealed class AssertionsObjectsTests
         Verify((object?)null, log).IsNotInstanceOf<string>("null is not an instance");
 
         Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void IsNullPassesForNullReference()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((object?)null, log).IsNull("null reference");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IsNullFailsForNonNullValue()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((object)42, log).IsNull("non-null value");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IsNotNullFailsForNullReference()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((object?)null, log).IsNotNull("null is not non-null");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IsInstanceOfFailsForUnrelatedType()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((object)42, log).IsInstanceOf<string>("integer is not a string");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void IsNotInstanceOfFailsForAssignableType()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((object)new List<int>(), log).IsNotInstanceOf<IReadOnlyCollection<int>>("list is assignable to interface");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void AreSameFailsForEqualButDistinctReferences()
+    {
+        var actual = new List<int> { 1, 2 };
+        var expected = new List<int> { 1, 2 };
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((object)actual, log).AreSame(expected, "different references");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void AreNotSameFailsForSameReference()
+    {
+        var instance = new object();
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(instance, log).AreNotSame(instance, "same reference");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void StructuralObjectEqualityDistinguishesNullAndEmptyObjects()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((object?)null, log).Equals(new Dictionary<string, object?>(), "null differs from empty object");
+
+        Assert.AreEqual(1, log.FailCount);
     }
 }

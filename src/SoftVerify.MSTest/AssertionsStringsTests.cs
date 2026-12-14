@@ -7,6 +7,7 @@ namespace SoftVerify.MSTest;
 public sealed class AssertionsStringsTests
 {
     [TestMethod]
+    [TestCategory("Exploratory")]
     public void ContainsChecksOnlyWhetherActualContainsExpected()
     {
         var passingLog = new BaseLog(output: TextWriter.Null);
@@ -20,6 +21,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
+    [TestCategory("Exploratory")]
     public void StringEqualityIsOrdinalAndDoesNotTrimWhitespace()
     {
         var caseInsensitiveLog = new BaseLog(output: TextWriter.Null);
@@ -43,6 +45,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
+    [TestCategory("Positive")]
     public void StringAssertionsCoverPrefixesSuffixesRegexAndWhitespace()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -56,5 +59,93 @@ public sealed class AssertionsStringsTests
         Verify(" \t", log).IsNullOrWhiteSpace("whitespace only");
 
         Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void EqualityAcceptsMatchingNullValues()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify((string?)null, log).Equals(null, "both null");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void DoesNotEqualPassesForDifferentStrings()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify("left", log).DoesNotEqual("right", "different values");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void DoesNotEqualFailsForOrdinalCaseInsensitiveMatch()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify("Hello", log).DoesNotEqual("hello", "same ignoring case", ignoreCase: true);
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void ContainsCanIgnoreCase()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify("SoftVerify", log).Contains("verify", "case-insensitive substring", ignoreCase: true);
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void StartsWithFailsWhenPrefixIsNotAtBeginning()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify("prefix-value", log).StartsWith("value", "wrong prefix");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void EndsWithFailsWhenSuffixDiffers()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify("file.json", log).EndsWith(".xml", "wrong extension");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void EmptyPrefixAndSuffixMatchNonNullString()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+        var assertion = Verify("content", log);
+
+        assertion.StartsWith(string.Empty, "empty prefix");
+        assertion.EndsWith(string.Empty, "empty suffix");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void NullExpectedSubstringThrowsArgumentNullException()
+    {
+        var assertion = Verify("content", new BaseLog(output: TextWriter.Null));
+
+        Assert.ThrowsExactly<ArgumentNullException>(() => assertion.Contains(null!, "null expected"));
     }
 }

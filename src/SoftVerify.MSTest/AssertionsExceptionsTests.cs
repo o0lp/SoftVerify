@@ -5,6 +5,7 @@ namespace SoftVerify.MSTest;
 public sealed class AssertionsExceptionsTests
 {
     [TestMethod]
+    [TestCategory("Exploratory")]
     public async Task ExceptionAssertionsSupportSyncAsyncAndExactTypes()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -26,5 +27,116 @@ public sealed class AssertionsExceptionsTests
         var missingLog = new BaseLog(output: TextWriter.Null);
         Throws<InvalidOperationException>(() => { }, missingLog, "missing exception");
         Assert.AreEqual(1, missingLog.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void SyncThrowsAcceptsExactExpectedType()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        var exception = Throws<InvalidOperationException>(
+            () => throw new InvalidOperationException("expected"), log, "exact type");
+
+        Assert.AreEqual("expected", exception?.Message);
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SyncThrowsRejectsDerivedTypeWhenExactTypeRequested()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        var exception = Throws<ArgumentException>(
+            () => throw new ArgumentNullException("name"), log, "reject derived", exactType: true);
+
+        Assert.IsNull(exception);
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SyncThrowsRejectsUnexpectedExceptionType()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        var exception = Throws<ArgumentException>(
+            () => throw new InvalidOperationException(), log, "wrong exception");
+
+        Assert.IsNull(exception);
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SyncThrowsFailsWhenActionDoesNotThrow()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        var exception = Throws<InvalidOperationException>(() => { }, log, "no exception");
+
+        Assert.IsNull(exception);
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SyncThrowsHonorsFailHard()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Assert.ThrowsExactly<SoftAssertionException>(() =>
+            Throws<InvalidOperationException>(() => { }, log, "hard missing exception", failHard: true));
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public async Task AsyncThrowsAcceptsExactExpectedType()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        var exception = await ThrowsAsync<InvalidOperationException>(
+            () => Task.FromException(new InvalidOperationException("async expected")), log, "async exact type");
+
+        Assert.AreEqual("async expected", exception?.Message);
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public async Task AsyncThrowsRejectsUnexpectedExceptionType()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        var exception = await ThrowsAsync<ArgumentException>(
+            () => Task.FromException(new InvalidOperationException()), log, "async wrong type");
+
+        Assert.IsNull(exception);
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public async Task AsyncThrowsFailsWhenActionCompletesNormally()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        var exception = await ThrowsAsync<InvalidOperationException>(() => Task.CompletedTask, log, "async no exception");
+
+        Assert.IsNull(exception);
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void NullSyncActionIsRejectedImmediately()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Assert.ThrowsExactly<ArgumentNullException>(() => Throws<InvalidOperationException>(null!, log, "null action"));
+        Assert.AreEqual(0, log.Count);
     }
 }

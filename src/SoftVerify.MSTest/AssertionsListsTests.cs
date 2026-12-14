@@ -5,6 +5,7 @@ namespace SoftVerify.MSTest;
 public sealed class AssertionsListsTests
 {
     [TestMethod]
+    [TestCategory("Positive")]
     public void EmptyNestedCollectionsAreEqual()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -15,6 +16,7 @@ public sealed class AssertionsListsTests
     }
 
     [TestMethod]
+    [TestCategory("Negative")]
     public void NestedCollectionDimensionMismatchFails()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -26,6 +28,7 @@ public sealed class AssertionsListsTests
     }
 
     [TestMethod]
+    [TestCategory("Exploratory")]
     public void ListEqualityPreservesWhitespaceAndDuplicateCounts()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -35,5 +38,87 @@ public sealed class AssertionsListsTests
             .Equals(new List<string> { "same" }, "preserve duplicate count");
 
         Assert.AreEqual(2, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void StringListEqualityAcceptsSameItemsInSameOrder()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new List<string> { "one", "two" }, log).Equals(new List<string> { "one", "two" }, "same order");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void StringListEqualityCanIgnoreOrder()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new List<string> { "one", "two" }, log).Equals(new List<string> { "two", "one" }, "ignore order", sortLists: true);
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void StringListEqualityIsCaseSensitive()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new List<string> { "Value" }, log).Equals(new List<string> { "value" }, "different casing");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void StringListEqualityDetectsLengthMismatch()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new List<string> { "one" }, log).Equals(new List<string> { "one", "two" }, "extra expected item");
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Positive")]
+    public void SortingForComparisonDoesNotMutateInputLists()
+    {
+        var actual = new List<string> { "z", "a" };
+        var expected = new List<string> { "a", "z" };
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(actual, log).Equals(expected, "sorted comparison", sortLists: true);
+
+        Assert.AreEqual("z", actual[0]);
+        Assert.AreEqual("a", expected[0]);
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Negative")]
+    public void SortedComparisonStillDetectsDifferentDuplicateCounts()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new List<string> { "x", "x", "y" }, log)
+            .Equals(new List<string> { "x", "y", "y" }, "different duplicate counts", sortLists: true);
+
+        Assert.AreEqual(1, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory("Exploratory")]
+    public void EmptyListDiffersFromSingleEmptyString()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify(new List<string>(), log).Equals(new List<string> { string.Empty }, "empty dimensions differ");
+
+        Assert.AreEqual(1, log.FailCount);
     }
 }
