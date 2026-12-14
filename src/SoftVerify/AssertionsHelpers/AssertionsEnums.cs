@@ -17,11 +17,11 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
 
     /// <inheritdoc/>
     public void IsDefined(string message) => Record(Enum.IsDefined(Actual), message,
-        $"'{Actual}' is not a defined value of '{typeof(TEnum).Name}'.");
+        CreateFailureReason($"a defined value of '{typeof(TEnum).Name}'", $"'{Actual}' is not a defined value."));
 
     /// <inheritdoc/>
     public void IsNotDefined(string message) => Record(!Enum.IsDefined(Actual), message,
-        $"'{Actual}' is a defined value of '{typeof(TEnum).Name}'.");
+        CreateFailureReason($"an undefined value of '{typeof(TEnum).Name}'", $"'{Actual}' is a defined value."));
 
     private void Record(bool passed, string message, string failureReason)
     {
@@ -33,4 +33,10 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);
         }
     }
+
+    private string CreateFailureReason(string expected, string details) => new StringBuilder()
+        .AppendLine($"Expected: {expected}")
+        .AppendLine($"Actual: '{Actual}'")
+        .Append($"Details: {details}")
+        .ToString();
 }

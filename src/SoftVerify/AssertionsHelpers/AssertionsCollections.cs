@@ -37,14 +37,10 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
     /// <param name="message">A descriptive message for the assertion.</param>
     private void AreEqual(string message)
     {
-        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
         var description = new StringBuilder()
-            .AppendLine()
-            .AppendLine($"{count}. ASSERTION: Checking collections are equal for '{message}'")
+            .AppendLine("Assertion: Nested collection equality")
             .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
-            .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}")
-            .ToString();
-        Logging.Write(description, false);
+            .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
 
         var matches = Actual.Count == Expected.Count &&
                       Actual.Zip(Expected).All(pair => pair.First.SequenceEqual(pair.Second, StringComparer.Ordinal));
@@ -54,7 +50,35 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
             Logging.Pass(message, $"Collections are equal for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage("String collections differ in dimensions or values."), true, failHard);
+            description.AppendLine("Differences:");
+            for (var row = 0; row < Math.Max(Actual.Count, Expected.Count); row++)
+            {
+                if (row >= Actual.Count)
+                {
+                    description.AppendLine($"[{row}]: expected {Expected[row].GetJsonFromObject(formatting: Formatting.None)}, actual <missing>");
+                    continue;
+                }
+
+                if (row >= Expected.Count)
+                {
+                    description.AppendLine($"[{row}]: expected <missing>, actual {Actual[row].GetJsonFromObject(formatting: Formatting.None)}");
+                    continue;
+                }
+
+                var actualRow = Actual[row];
+                var expectedRow = Expected[row];
+                for (var column = 0; column < Math.Max(actualRow.Count, expectedRow.Count); column++)
+                {
+                    var actualValue = column < actualRow.Count ? $"'{actualRow[column]}'" : "<missing>";
+                    var expectedValue = column < expectedRow.Count ? $"'{expectedRow[column]}'" : "<missing>";
+                    if (!string.Equals(actualValue, expectedValue, StringComparison.Ordinal))
+                    {
+                        description.AppendLine($"[{row}][{column}]: expected {expectedValue}, actual {actualValue}");
+                    }
+                }
+            }
+
+            Logging.Fail(message, new ErrorMessage("String collections differ in dimensions or values."), true, failHard, description.ToString());
         }
     }
 }

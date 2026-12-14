@@ -17,6 +17,9 @@ public sealed class BaseLogTests
         Assert.AreEqual(2, exception.Failures.Count);
         Assert.IsTrue(exception.Message.Contains("integer mismatch", StringComparison.Ordinal));
         Assert.IsTrue(exception.Message.Contains("string mismatch", StringComparison.Ordinal));
+        Assert.IsTrue(exception.Message.Contains("Expected: 2", StringComparison.Ordinal));
+        Assert.IsTrue(exception.Message.Contains("Actual: 1", StringComparison.Ordinal));
+        Assert.IsTrue(exception.Message.TrimEnd().EndsWith("Message: string mismatch", StringComparison.Ordinal));
     }
 
     [TestMethod]
@@ -109,7 +112,7 @@ public sealed class BaseLogTests
         log.OutputFailures();
 
         Assert.IsTrue(output.ToString().Contains("ERROR:1", StringComparison.Ordinal));
-        Assert.IsTrue(output.ToString().Contains("FAILURE:1", StringComparison.Ordinal));
+        Assert.IsTrue(output.ToString().Contains("[FAIL] 1", StringComparison.Ordinal));
         Assert.IsTrue(output.ToString().Contains("error details", StringComparison.Ordinal));
         Assert.IsTrue(output.ToString().Contains("failure entry", StringComparison.Ordinal));
         Assert.AreEqual($"error entry\r\nfailure entry", log.ToString());

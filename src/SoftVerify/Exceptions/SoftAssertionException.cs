@@ -26,13 +26,22 @@ public sealed class SoftAssertionException : Exception
         ArgumentNullException.ThrowIfNull(failures);
 
         var message = new StringBuilder()
-            .Append($"{failures.Count} soft assertion(s) failed:");
+            .AppendLine($"{failures.Count} soft assertion(s) failed.");
 
         var index = 0;
         foreach (var failure in failures)
         {
             message.AppendLine()
-                .Append($"{++index}. {failure.Message}: {failure.Error?.FailureReason ?? failure.AdditionalInfo}");
+                .AppendLine($"[FAIL] {++index}");
+
+            if (!string.IsNullOrWhiteSpace(failure.AdditionalInfo))
+            {
+                message.AppendLine(failure.AdditionalInfo.TrimEnd());
+            }
+
+            message.AppendLine("Details:")
+                .AppendLine((failure.Error?.FailureReason ?? failure.AdditionalInfo).Trim())
+                .Append($"Message: {failure.Message}");
         }
 
         return message.ToString();

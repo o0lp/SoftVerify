@@ -319,15 +319,15 @@ public class BaseLog
     }
 
     /// <summary>
-    /// Logs a "Pass" message with a reason.
+    /// Writes a concise pass message and records its reason in the log entry.
     /// </summary>
     /// <param name="msg">The message to log.</param>
-    /// <param name="passReason">The reason for passing.</param>
+    /// <param name="passReason">The reason for passing, retained as additional log-entry information.</param>
     /// <param name="isAssertion">If log is from assertion.</param>
     public void Pass(string msg, string passReason, bool isAssertion)
     {
         var assertionLog = isAssertion ? TestLogs.Log : this;
-        assertionLog.WriteLine($"[PASS] {msg}: {passReason}", false);
+        assertionLog.WriteLine($"[PASS] {msg}", false);
         var line = new BaseConsoleLog(msg, LogLevel.Pass, passReason, isAssertion);
         AddEntry(line);
         if (isAssertion && !ReferenceEquals(assertionLog, this))
@@ -345,9 +345,27 @@ public class BaseLog
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
+        Fail(msg, error, isAssertion, failHard, assertionDetails: null);
+    }
+
+    /// <summary>
+    /// Logs a structured assertion failure, keeping diagnostic details and the consumer message together.
+    /// </summary>
+    /// <param name="msg">The consumer-provided assertion message.</param>
+    /// <param name="error">The associated failure reason.</param>
+    /// <param name="isAssertion">If log is from assertion.</param>
+    /// <param name="failHard">If the failure should be treated as a hard failure.</param>
+    /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
+    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails)
+    {
         var assertionLog = isAssertion ? TestLogs.Log : this;
-        assertionLog.WriteLine($"[FAIL] {msg}: {error.FailureReason}", false);
-        var line = new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion);
+        var failureNumber = isAssertion
+            ? assertionLog.LogEntries.Count(entry => entry.IsAssertion) + 1
+            : assertionLog.FailCount + 1;
+        assertionLog.WriteLine(FormatFailure(failureNumber, msg, error.FailureReason, assertionDetails), false);
+        var line = assertionDetails is null
+            ? new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion)
+            : new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion, assertionDetails);
         AddEntry(line);
         if (isAssertion && !ReferenceEquals(assertionLog, this))
         {
@@ -358,6 +376,23 @@ public class BaseLog
         {
             throw new SoftAssertionException([line]);
         }
+    }
+
+    private static string FormatFailure(int failureNumber, string message, string details, string? assertionDetails = null)
+    {
+        var output = new StringBuilder()
+            .AppendLine($"[FAIL] {failureNumber}");
+
+        if (!string.IsNullOrWhiteSpace(assertionDetails))
+        {
+            output.AppendLine(assertionDetails.TrimEnd());
+        }
+
+        return output
+            .AppendLine("Details:")
+            .AppendLine(details.Trim())
+            .AppendLine($"Message: {message}")
+            .ToString();
     }
 
     /// <summary>
@@ -500,20 +535,13 @@ public class BaseLog
     public void OutputFailures()
     {
         var failNumber = 1;
-        var message = new StringBuilder();
 
         LogEntries
             .Where(failEntry => failEntry.LogLevel == LogLevel.Fail)
             .ToList()
             .ForEach(failEntry =>
             {
-                message
-                    .Clear()
-                    .Append("FAILURE:")
-                    .Append(failNumber);
-                WriteLine(message.ToString(), false);
-                WriteLine(failEntry.Message, false);
-                WriteLine(failEntry.Error?.FailureReason ?? string.Empty, false);
+                WriteLine(FormatFailure(failNumber, failEntry.Message, failEntry.Error?.FailureReason ?? string.Empty, failEntry.AdditionalInfo), false);
                 failNumber++;
             });
     }

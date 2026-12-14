@@ -76,15 +76,14 @@ public sealed class AssertionSummaryTests
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
-    public void AssertionDetailsAreWrittenToConfiguredConsoleWriter()
+    public void PassingAssertionWritesOneConciseLine()
     {
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
 
         Verify(42).Equals(42, "expected answer");
 
-        Assert.IsTrue(output.ToString().Contains("[PASS]", StringComparison.Ordinal));
-        Assert.IsTrue(output.ToString().Contains("expected answer", StringComparison.Ordinal));
+        Assert.AreEqual($"[PASS] expected answer{Environment.NewLine}", output.ToString());
     }
 
     [TestMethod]
@@ -99,8 +98,12 @@ public sealed class AssertionSummaryTests
         var text = output.ToString();
         Assert.IsTrue(text.Contains("[FAIL]", StringComparison.Ordinal));
         Assert.IsFalse(text.Contains("SoftVerify", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("expected true", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("Expected: True", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("Actual: False", StringComparison.Ordinal));
         Assert.IsTrue(text.Contains("Expected value to be True", StringComparison.Ordinal));
+        var detailsIndex = text.IndexOf("Details:", StringComparison.Ordinal);
+        var messageIndex = text.IndexOf("Message: expected true", StringComparison.Ordinal);
+        Assert.IsTrue(detailsIndex >= 0 && messageIndex > detailsIndex);
     }
 
     [TestMethod]
@@ -168,8 +171,10 @@ public sealed class AssertionSummaryTests
         Verify(false, explicitLog).IsTrue("explicit logger failure");
 
         var summary = TakeSummary();
+        var text = output.ToString();
 
         Assert.AreEqual(1, summary.Failed);
-        Assert.IsTrue(output.ToString().Contains("[FAIL] explicit logger failure", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("[FAIL] 1", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("Message: explicit logger failure", StringComparison.Ordinal));
     }
 }

@@ -44,6 +44,23 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void StructuralFailureShowsPropertyDifferenceBeforeMessage()
+    {
+        var output = new StringWriter(new StringBuilder());
+        using var scope = TestLogs.BeginScope(output);
+        var actual = new Dictionary<string, object?> { ["name"] = "actual" };
+        var expected = new Dictionary<string, object?> { ["name"] = "expected" };
+
+        Verify((object)actual).Equals(expected, "The configured name should match.");
+
+        var text = output.ToString();
+        Assert.IsTrue(text.Contains("$.name: expected", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("actual", StringComparison.Ordinal));
+        Assert.IsTrue(text.TrimEnd().EndsWith("Message: The configured name should match.", StringComparison.Ordinal));
+    }
+
+    [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void ObjectAssertionsCoverTypeNullAndReferenceIdentity()
     {

@@ -142,4 +142,19 @@ public sealed class AssertionsListsTests
 
         Assert.AreEqual(1, log.FailCount);
     }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void ListFailureShowsIndexedDifferencesBeforeMessage()
+    {
+        var output = new StringWriter(new StringBuilder());
+        using var scope = TestLogs.BeginScope(output);
+
+        Verify(new List<string> { "same", "actual" })
+            .Equals(new List<string> { "same", "expected" }, "The second item should match.");
+
+        var text = output.ToString();
+        Assert.IsTrue(text.Contains("[1]: expected 'expected', actual 'actual'", StringComparison.Ordinal));
+        Assert.IsTrue(text.TrimEnd().EndsWith("Message: The second item should match.", StringComparison.Ordinal));
+    }
 }

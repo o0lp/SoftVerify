@@ -32,18 +32,18 @@ public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false)
     private void RecordAssertion(bool expected, string message)
     {
         var matches = ActualValue == expected;
-        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
         var description = new StringBuilder()
-            .AppendLine()
-            .AppendLine($"{count}. ASSERTION: Expected '{expected}', actual '{ActualValue}' for '{message}'");
-        Logging.Write(description.ToString(), false);
+            .AppendLine($"Assertion: Is{(expected ? "True" : "False")}")
+            .AppendLine($"Expected: {expected}")
+            .AppendLine($"Actual: {ActualValue}")
+            .ToString();
 
         if (matches)
         {
             Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected value to be {expected} but was {ActualValue}"), true, failHard);
+            Logging.Fail(message, new ErrorMessage($"Expected value to be {expected} but was {ActualValue}"), true, failHard, description);
         }
     }
 }

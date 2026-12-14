@@ -78,38 +78,37 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     {
         Expected = expected;
         var matches = shouldEqual ? Actual == Expected : Actual != Expected;
-        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
         var description = new StringBuilder()
-            .AppendLine()
-            .AppendLine($"{count}. ASSERTION: Expected {(shouldEqual ? "equality" : "inequality")} for '{message}'")
+            .AppendLine($"Assertion: {(shouldEqual ? "Equals" : "DoesNotEqual")}")
             .AppendLine($"Expected: {Expected}")
-            .AppendLine($"Actual: {Actual}");
-        Logging.Write(description.ToString(), false);
+            .AppendLine($"Actual: {Actual}")
+            .ToString();
 
         if (matches)
         {
             Logging.Pass(message, $"Actual and expected values satisfy the assertion for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard);
+            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard, description);
         }
     }
 
     private void RecordComparison(bool passed, int expected, string message, string comparison)
     {
         Expected = expected;
-        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
         var description = new StringBuilder()
-            .AppendLine()
-            .AppendLine($"{count}. ASSERTION: Expected '{Actual}' to be {comparison} '{expected}' for '{message}'.");
-        Logging.Write(description.ToString(), false);
+            .AppendLine("Assertion: Numeric comparison")
+            .AppendLine($"Expected: {expected}")
+            .AppendLine($"Actual: {Actual}")
+            .AppendLine($"Requirement: {comparison}")
+            .ToString();
 
         if (passed)
         {
             Logging.Pass(message, $"Numeric assertion passed for '{message}'.", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard);
+            Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard, description);
         }
     }
 }

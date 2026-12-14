@@ -40,7 +40,6 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
     private void AreEqual(string message, bool sortLists = false)
     {
         var actual = Actual;
-        var count = Logging.LogEntries.Count(entry => entry.IsAssertion) + 1;
         var expected = Expected;
 
         // Sort the lists if the flag is set.
@@ -52,18 +51,27 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
 
         var matches = actual.SequenceEqual(expected, StringComparer.Ordinal);
         var description = new StringBuilder()
-            .AppendLine()
-            .AppendLine($"{count}. ASSERTION: Checking lists are equal for '{message}'")
+            .AppendLine("Assertion: List equality")
             .AppendLine($"Expected: {expected.GetJsonFromObject(formatting: Formatting.None)}")
             .AppendLine($"Actual: {actual.GetJsonFromObject(formatting: Formatting.None)}");
-        Logging.Write(description.ToString(), false);
 
         if (matches)
         {
             Logging.Pass(message, $"Lists are equal for '{message}'", true);
         } else
         {
-            Logging.Fail(message, new ErrorMessage("String lists are not equal."), true, failHard);
+            description.AppendLine("Differences:");
+            for (var index = 0; index < Math.Max(actual.Count, expected.Count); index++)
+            {
+                var actualValue = index < actual.Count ? $"'{actual[index]}'" : "<missing>";
+                var expectedValue = index < expected.Count ? $"'{expected[index]}'" : "<missing>";
+                if (!string.Equals(actualValue, expectedValue, StringComparison.Ordinal))
+                {
+                    description.AppendLine($"[{index}]: expected {expectedValue}, actual {actualValue}");
+                }
+            }
+
+            Logging.Fail(message, new ErrorMessage("String lists are not equal."), true, failHard, description.ToString());
         }
     }
 }
