@@ -209,7 +209,7 @@ public class BaseLog
             _logEntries.RemoveAll(entry => entry.IsAssertion);
         }
 
-        WriteLine($"[SoftVerify SUMMARY] {summary.Passed} passed, {summary.Failed} failed ({summary.Total} total).", false);
+        WriteLine($"[SUMMARY] {summary.Passed} passed, {summary.Failed} failed ({summary.Total} total).", false);
         return summary;
     }
 
@@ -327,7 +327,7 @@ public class BaseLog
     public void Pass(string msg, string passReason, bool isAssertion)
     {
         var assertionLog = isAssertion ? TestLogs.Log : this;
-        assertionLog.WriteLine($"[SoftVerify PASS] {msg}: {passReason}", false);
+        assertionLog.WriteLine($"[PASS] {msg}: {passReason}", false);
         var line = new BaseConsoleLog(msg, LogLevel.Pass, passReason, isAssertion);
         AddEntry(line);
         if (isAssertion && !ReferenceEquals(assertionLog, this))

@@ -85,7 +85,7 @@ public sealed class AssertionSummaryTests
 
         Verify(42).Equals(42, "expected answer");
 
-        Assert.IsTrue(output.ToString().Contains("[SoftVerify PASS]", StringComparison.Ordinal));
+        Assert.IsTrue(output.ToString().Contains("[PASS]", StringComparison.Ordinal));
         Assert.IsTrue(output.ToString().Contains("expected answer", StringComparison.Ordinal));
     }
 
@@ -116,7 +116,7 @@ public sealed class AssertionSummaryTests
 
         TakeSummary();
 
-        Assert.IsTrue(output.ToString().Contains("[SoftVerify SUMMARY] 1 passed, 1 failed (2 total).", StringComparison.Ordinal));
+        Assert.IsTrue(output.ToString().Contains("[SUMMARY] 1 passed, 1 failed (2 total).", StringComparison.Ordinal));
     }
 
     [TestMethod]
