@@ -3,8 +3,9 @@
 /// <summary>
 /// Provides assertion methods for integer values and logs assertion results.
 /// </summary>
-public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = false) : IAssertionsIntegers
+public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsIntegers
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Gets the logging mechanism used to record assertion results and errors.
     /// </summary>
@@ -86,10 +87,10 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
 
         if (matches)
         {
-            Logging.Pass(message, $"Actual and expected values satisfy the assertion for '{message}'", true);
+            Logging.Pass(message, $"Actual and expected values satisfy the assertion for '{message}'", true, description, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard, description);
+            Logging.Fail(message, new ErrorMessage($"Expected {(shouldEqual ? "" : "not ")} '{Expected}' but was '{Actual}'"), true, failHard, description, _assertionOptions);
         }
     }
 
@@ -105,10 +106,10 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
 
         if (passed)
         {
-            Logging.Pass(message, $"Numeric assertion passed for '{message}'.", true);
+            Logging.Pass(message, $"Numeric assertion passed for '{message}'.", true, description, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard, description);
+            Logging.Fail(message, new ErrorMessage($"Expected '{Actual}' to be {comparison} '{expected}'."), true, failHard, description, _assertionOptions);
         }
     }
 }

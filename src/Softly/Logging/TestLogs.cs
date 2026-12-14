@@ -20,11 +20,12 @@ public class TestLogs
     /// Starts an isolated log scope for a test and makes it the current log until disposed.
     /// </summary>
     /// <param name="output">Optional log output writer. Defaults to no console output.</param>
+    /// <param name="assertionOptions">Default assertion options for the scope. Defaults to detailed pass output and soft failures.</param>
     /// <returns>A scope that exposes the test log and restores the previous log when disposed.</returns>
-    public static TestLogScope BeginScope(TextWriter? output = null)
+    public static TestLogScope BeginScope(TextWriter? output = null, AssertionOptions? assertionOptions = null)
     {
         var previousLog = CurrentLog.Value;
-        var log = new BaseLog(output: output ?? TextWriter.Null);
+        var log = new BaseLog(output: output ?? TextWriter.Null, assertionOptions: assertionOptions);
         CurrentLog.Value = log;
         return new TestLogScope(log, previousLog);
     }

@@ -4,169 +4,150 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.Strings)]
 public sealed class AssertionsStringsTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void ContainsChecksOnlyWhetherActualContainsExpected()
     {
-        var passingLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify("prefix actual suffix", passingLog).Contains("actual", "substring");
-        passingLog.ThrowIfFailed();
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
+        {
+            "prefix actual suffix".ContainsText("actual", "substring");
+            TestLogs.Log.ThrowIfFailed();
+        }
 
-        var failingLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify("actual", failingLog).Contains("prefix actual suffix", "reverse substring");
+        using var failingScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        "actual".ContainsText("prefix actual suffix", "reverse substring");
 
-        Assert.AreEqual(1, failingLog.FailCount);
+        ((Action)failingScope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("reverse substring fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void StringEqualityIsOrdinalAndDoesNotTrimWhitespace()
     {
-        var caseInsensitiveLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify("Value", caseInsensitiveLog).Equals("value", "ignore case", ignoreCase: true);
-        caseInsensitiveLog.ThrowIfFailed();
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
+        {
+            "Value".IsEqualTo("value", ignoreCase: true, message: "ignore case");
+            TestLogs.Log.ThrowIfFailed();
+        }
 
-        var whitespaceLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify(" Value ", whitespaceLog).Equals("Value", "preserve whitespace");
+        using (var whitespaceScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
+        {
+            " Value ".IsEqualTo("Value", "preserve whitespace");
+            ((Action)whitespaceScope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("whitespace is preserved", new AssertionOptions { FailHard = true });
+        }
 
-        Assert.AreEqual(1, whitespaceLog.FailCount);
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
+        {
+            ((string?)null).IsNullOrEmpty("null is empty");
+            string.Empty.IsNullOrEmpty("empty is empty");
+            " ".IsNotNullOrEmpty("whitespace is not empty");
+            TestLogs.Log.ThrowIfFailed();
+        }
 
-        var emptyCheckLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify((string?)null, emptyCheckLog).IsNullOrEmpty("null is empty");
-        Assertions.Verify(string.Empty, emptyCheckLog).IsNullOrEmpty("empty is empty");
-        Assertions.Verify(" ", emptyCheckLog).IsNotNullOrEmpty("whitespace is not empty");
-        emptyCheckLog.ThrowIfFailed();
-
-        var nullFailureLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify((string?)null, nullFailureLog).IsNotNullOrEmpty("null is not non-empty");
-        Assert.AreEqual(1, nullFailureLog.FailCount);
+        using var nullFailureScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        ((string?)null).IsNotNullOrEmpty("null is not non-empty");
+        ((Action)nullFailureScope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("null is not non-empty", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void StringAssertionsCoverPrefixesSuffixesRegexAndWhitespace()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-        var assertion = Assertions.Verify("Order-123.json", log);
-        assertion.StartsWith("order-", "prefix ignoring case", ignoreCase: true);
-        assertion.EndsWith(".json", "suffix");
-        assertion.Matches(@"^Order-\d+\.json$", "pattern");
-        assertion.IsNotNullOrWhiteSpace("has content");
-        assertion.DoesNotContain("secret", "does not expose secret");
+        "Order-123.json".StartsWithText("order-", ignoreCase: true, message: "prefix ignoring case")
+            .EndsWithText(".json", "suffix")
+            .Matches(@"^Order-\d+\.json$", "pattern")
+            .IsNotNullOrWhiteSpace("has content")
+            .DoesNotContainText("secret", "does not expose secret");
 
-        Assertions.Verify(" \t", log).IsNullOrWhiteSpace("whitespace only");
-
-        Assert.AreEqual(0, log.FailCount);
+        " \t".IsNullOrWhiteSpace("whitespace only");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void EqualityAcceptsMatchingNullValues()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify((string?)null, log).Equals(null, "both null");
-
-        Assert.AreEqual(0, log.FailCount);
+        ((string?)null).IsEqualTo(null, "both null");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void StringEqualityPassesForIdenticalNonNullValues()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify("1", log).Equals("1", "identical strings");
-
-        Assert.AreEqual(0, log.FailCount);
+        "1".IsEqualTo("1", "identical strings");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void StringEqualityFailsForDifferentValues()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify("2", log).Equals("1", "different strings");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        "2".IsEqualTo("1", "different strings");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("different strings fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void DoesNotEqualPassesForDifferentStrings()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify("left", log).DoesNotEqual("right", "different values");
-
-        Assert.AreEqual(0, log.FailCount);
+        "left".IsNotEqualTo("right", "different values");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void DoesNotEqualFailsForOrdinalCaseInsensitiveMatch()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify("Hello", log).DoesNotEqual("hello", "same ignoring case", ignoreCase: true);
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        "Hello".IsNotEqualTo("hello", ignoreCase: true, message: "same ignoring case");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("same ignoring case fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void ContainsCanIgnoreCase()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify("Softly", log).Contains("FTL", "case-insensitive substring", ignoreCase: true);
-
-        Assert.AreEqual(0, log.FailCount);
+        "Softly".ContainsText("FTL", ignoreCase: true, message: "case-insensitive substring");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void StartsWithFailsWhenPrefixIsNotAtBeginning()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify("prefix-value", log).StartsWith("value", "wrong prefix");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        "prefix-value".StartsWithText("value", "wrong prefix");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong prefix fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EndsWithFailsWhenSuffixDiffers()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify("file.json", log).EndsWith(".xml", "wrong extension");
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        "file.json".EndsWithText(".xml", "wrong extension");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong extension fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void EmptyPrefixAndSuffixMatchNonNullString()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-        var assertion = Assertions.Verify("content", log);
-
-        assertion.StartsWith(string.Empty, "empty prefix");
-        assertion.EndsWith(string.Empty, "empty suffix");
-
-        Assert.AreEqual(0, log.FailCount);
+        "content".StartsWithText(string.Empty, "empty prefix");
+        "content".EndsWithText(string.Empty, "empty suffix");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void NullExpectedSubstringThrowsArgumentNullException()
     {
-        var assertion = Assertions.Verify("content", new BaseLog(output: TextWriter.Null));
-
-        Assert.ThrowsExactly<ArgumentNullException>(() => assertion.Contains(null!, "null expected"));
+        ((Action)(() => "content".ContainsText(null!, "null expected")))
+            .ThrowsExactly<ArgumentNullException>("null expected substring", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -175,11 +156,11 @@ public sealed class AssertionsStringsTests
     {
         string? nullValue = null;
 
-        Assert.IsTrue(nullValue!.IsNullOrEmpty());
-        Assert.IsTrue(string.Empty.IsNullOrEmpty());
-        Assert.IsFalse("content".IsNullOrEmpty());
-        Assert.IsTrue("Softly".HasValue("FTL"));
-        Assert.IsFalse("Softly".HasValue("FTL", StringComparison.Ordinal));
-        Assert.IsFalse(string.Empty.HasValue(string.Empty));
+        nullValue!.IsNullOrEmpty().IsTrue("null is empty");
+        string.Empty.IsNullOrEmpty().IsTrue("empty is empty");
+        "content".IsNullOrEmpty().IsFalse("content is not empty");
+        "Softly".HasValue("FTL").IsTrue("contains ignoring case");
+        "Softly".HasValue("FTL", StringComparison.Ordinal).IsFalse("ordinal comparison is case-sensitive");
+        string.Empty.HasValue(string.Empty).IsFalse("empty does not have a value");
     }
 }

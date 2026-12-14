@@ -12,11 +12,14 @@ public sealed class BaseLogTests
         Assertions.Verify(1, log).Equals(2, "integer mismatch");
         Assertions.Verify("actual", log).Equals("expected", "string mismatch");
 
-        var exception = Assert.ThrowsExactly<SoftAssertionException>(log.ThrowIfFailed);
+        var exception = Assert.ThrowsExactly<SoftlyException>(log.ThrowIfFailed);
 
         Assert.AreEqual(2, exception.Failures.Count);
         Assert.IsTrue(exception.Message.Contains("integer mismatch", StringComparison.Ordinal));
         Assert.IsTrue(exception.Message.Contains("string mismatch", StringComparison.Ordinal));
+        Assert.IsTrue(exception.Message.Contains("Assertion #1", StringComparison.Ordinal));
+        Assert.IsTrue(exception.Message.Contains("Assertion #2", StringComparison.Ordinal));
+        Assert.IsFalse(exception.Message.Contains("Details:", StringComparison.Ordinal));
         Assert.IsTrue(exception.Message.Contains("Expected: 2", StringComparison.Ordinal));
         Assert.IsTrue(exception.Message.Contains("Actual: 1", StringComparison.Ordinal));
         Assert.IsTrue(exception.Message.TrimEnd().EndsWith("Message: string mismatch", StringComparison.Ordinal));
@@ -112,7 +115,9 @@ public sealed class BaseLogTests
         log.OutputFailures();
 
         Assert.IsTrue(output.ToString().Contains("ERROR:1", StringComparison.Ordinal));
-        Assert.IsTrue(output.ToString().Contains("[FAIL] 1", StringComparison.Ordinal));
+        Assert.IsTrue(output.ToString().Contains("[FAIL]", StringComparison.Ordinal));
+        Assert.IsFalse(output.ToString().Contains("Assertion #", StringComparison.Ordinal));
+        Assert.IsTrue(output.ToString().Contains("Reason: failure details", StringComparison.Ordinal));
         Assert.IsTrue(output.ToString().Contains("error details", StringComparison.Ordinal));
         Assert.IsTrue(output.ToString().Contains("failure entry", StringComparison.Ordinal));
         Assert.AreEqual($"error entry\r\nfailure entry", log.ToString());
@@ -247,7 +252,7 @@ public sealed class BaseLogTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assert.ThrowsExactly<SoftAssertionException>(() =>
+        Assert.ThrowsExactly<SoftlyException>(() =>
             log.Fail("hard failure", new ErrorMessage("bad value"), true, failHard: true));
 
         Assert.AreEqual(1, log.FailCount);

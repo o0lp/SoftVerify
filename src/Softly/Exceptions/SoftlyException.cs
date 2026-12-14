@@ -3,13 +3,13 @@ namespace Softly.Exceptions;
 /// <summary>
 /// Represents one or more soft assertion failures collected during a test.
 /// </summary>
-public sealed class SoftAssertionException : Exception
+public sealed class SoftlyException : Exception
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="SoftAssertionException"/> class.
+    /// Initializes a new instance of the <see cref="SoftlyException"/> class.
     /// </summary>
     /// <param name="failures">The failed assertion log entries.</param>
-    public SoftAssertionException(IReadOnlyCollection<BaseConsoleLog> failures)
+    public SoftlyException(IReadOnlyCollection<BaseConsoleLog> failures)
         : base(CreateMessage(failures))
     {
         ArgumentNullException.ThrowIfNull(failures);
@@ -28,20 +28,10 @@ public sealed class SoftAssertionException : Exception
         var message = new StringBuilder()
             .AppendLine($"{failures.Count} soft assertion(s) failed.");
 
-        var index = 0;
         foreach (var failure in failures)
         {
             message.AppendLine()
-                .AppendLine($"[FAIL] {++index}");
-
-            if (!string.IsNullOrWhiteSpace(failure.AdditionalInfo))
-            {
-                message.AppendLine(failure.AdditionalInfo.TrimEnd());
-            }
-
-            message.AppendLine("Details:")
-                .AppendLine((failure.Error?.FailureReason ?? failure.AdditionalInfo).Trim())
-                .Append($"Message: {failure.Message}");
+                .Append(BaseConsoleLog.FormatFailure(failure));
         }
 
         return message.ToString();

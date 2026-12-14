@@ -35,6 +35,9 @@ public class BaseConsoleLog
     /// </summary>
     public bool IsAssertion { get; }
 
+    /// <summary>Gets the one-based position of this assertion within its test log.</summary>
+    public int? AssertionNumber { get; init; }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="BaseConsoleLog"/> class with default values.
     /// </summary>
@@ -113,5 +116,92 @@ public class BaseConsoleLog
         AdditionalInfo = additionalInfo;
         EntryDateTime = DateTime.Now;
         IsAssertion = isAssertion;
+    }
+
+    internal static string FormatPass(BaseConsoleLog entry, bool includeDetails)
+    {
+        var output = new StringBuilder().AppendLine("[PASS]");
+        var additionalInfo = entry.AdditionalInfo;
+        var hasAdditionalInfo = !string.IsNullOrWhiteSpace(additionalInfo);
+
+        if (entry.IsAssertion)
+        {
+            output.Append("Assertion");
+            if (entry.AssertionNumber is int assertionNumber)
+            {
+                output.Append(" #").Append(assertionNumber);
+            }
+
+            using var reader = new StringReader(additionalInfo);
+            var firstLine = reader.ReadLine();
+            if (firstLine?.StartsWith("Assertion: ", StringComparison.Ordinal) == true)
+            {
+                output.Append(": ").AppendLine(firstLine["Assertion: ".Length..]);
+                if (includeDetails)
+                {
+                    while (reader.ReadLine() is { } line)
+                    {
+                        output.AppendLine(line);
+                    }
+                }
+            } else
+            {
+                output.AppendLine();
+                if (includeDetails && hasAdditionalInfo)
+                {
+                    output.Append("Reason: ").AppendLine(additionalInfo.Trim());
+                }
+            }
+        } else
+        {
+            output.AppendLine(entry.Message);
+            return output.ToString().TrimEnd('\r', '\n');
+        }
+
+        return output.Append($"Message: {entry.Message}").ToString();
+    }
+
+    internal static string FormatFailure(BaseConsoleLog entry)
+    {
+        var output = new StringBuilder().AppendLine("[FAIL]");
+        var additionalInfo = entry.AdditionalInfo;
+        var hasAdditionalInfo = !string.IsNullOrWhiteSpace(additionalInfo);
+
+        if (entry.IsAssertion)
+        {
+            output.Append("Assertion");
+            if (entry.AssertionNumber is int assertionNumber)
+            {
+                output.Append(" #").Append(assertionNumber);
+            }
+
+            using var reader = new StringReader(additionalInfo);
+            var firstLine = reader.ReadLine();
+            if (firstLine?.StartsWith("Assertion: ", StringComparison.Ordinal) == true)
+            {
+                output.Append(": ").AppendLine(firstLine["Assertion: ".Length..]);
+                while (reader.ReadLine() is { } line)
+                {
+                    output.AppendLine(line);
+                }
+            } else
+            {
+                output.AppendLine();
+                if (hasAdditionalInfo)
+                {
+                    output.Append(additionalInfo.TrimEnd()).AppendLine();
+                }
+            }
+        } else if (hasAdditionalInfo)
+        {
+            output.AppendLine(additionalInfo.TrimEnd());
+        }
+
+        if (!hasAdditionalInfo)
+        {
+            output.Append("Reason: ").AppendLine((entry.Error?.FailureReason ?? string.Empty).Trim());
+        }
+
+        return output.Append($"Message: {entry.Message}").ToString();
     }
 }

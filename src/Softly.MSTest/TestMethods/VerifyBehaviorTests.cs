@@ -4,124 +4,86 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.Verify)]
 public sealed class VerifyBehaviorTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void VerifyCanFailHardImmediatelyWhenRequested()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = Assert.ThrowsExactly<SoftAssertionException>(() =>
-            Assertions.Verify(false, log, failHard: true).IsTrue("hard boolean failure"));
-
-        Assert.AreEqual(1, log.FailCount);
-        Assert.AreEqual("hard boolean failure", exception.Failures.Single().Message);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        var exception = ((Action)(() => false.IsTrue("hard boolean failure", options: new AssertionOptions { FailHard = true })))
+            .ThrowsExactly<SoftlyException>("hard boolean failure throws", new AssertionOptions { FailHard = true });
+        exception?.Failures.Single().Message.IsEqualTo("hard boolean failure", "failure message", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void VerifyDefaultsToSoftFailureWhenFailHardIsOmitted()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(false, log).IsTrue("soft boolean failure");
-
-        Assert.AreEqual(1, log.FailCount);
-    }
-
-    [TestMethod]
-    [TestCategory(TestTrait.Negative)]
-    public void MSTestAdapterFailsAfterSoftAssertionFailures()
-    {
-        var log = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify(false, log).IsTrue("boolean mismatch");
-
-        var exception = Assert.ThrowsExactly<AssertFailedException>(log.AssertAll);
-
-        Assert.IsTrue(exception.Message.Contains("soft assertion", StringComparison.OrdinalIgnoreCase));
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        false.IsTrue("soft boolean failure");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("soft boolean failure is aggregated", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void VerifyTrueRecordsAPassingAssertion()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(true, log).IsTrue("true value");
-
-        Assert.AreEqual(0, log.FailCount);
-        Assert.AreEqual(1, log.LogEntries.Count(entry => entry.IsAssertion));
+        true.IsTrue("true value");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void VerifyFalseRecordsAPassingAssertion()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(false, log).IsFalse("false value");
-
-        Assert.AreEqual(0, log.FailCount);
+        false.IsFalse("false value");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void HardFailureModeDoesNotThrowWhenAssertionPasses()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(true, log, failHard: true).IsTrue("hard mode pass");
-
-        Assert.AreEqual(0, log.FailCount);
+        true.IsTrue("hard mode pass", options: new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SoftFailureAllowsFollowingAssertionsToRun()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(false, log).IsTrue("first assertion fails softly");
-        Assertions.Verify(true, log).IsTrue("following assertion runs");
-
-        Assert.AreEqual(1, log.FailCount);
-        Assert.AreEqual(2, log.LogEntries.Count(entry => entry.IsAssertion));
-    }
-
-    [TestMethod]
-    [TestCategory(TestTrait.Negative)]
-    public void ExplicitLogOverridesCurrentAmbientLog()
-    {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
-        var explicitLog = new BaseLog(output: TextWriter.Null);
-
-        Assertions.Verify(false, explicitLog).IsTrue("explicit logger");
-
-        Assert.AreEqual(1, scope.Log.FailCount);
-        Assert.AreEqual(1, explicitLog.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        false.IsTrue("first assertion fails softly");
+        true.IsTrue("following assertion runs");
+        var assertionCount = scope.Log.LogEntries.Count(entry => entry.IsAssertion);
+        assertionCount.IsEqualTo(2, "soft failure does not stop following assertions", new AssertionOptions { FailHard = true });
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("soft failure is aggregated", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void NestedLogScopeRestoresOuterLog()
     {
-        using var outerScope = TestLogs.BeginScope(TextWriter.Null);
+        using var outerScope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         var outerLog = TestLogs.Log;
-        using (TestLogs.BeginScope(TextWriter.Null))
+        using (TestLogs.BeginScope(new TestContextLogWriter(TestContext)))
         {
-            Assert.AreNotSame(outerLog, TestLogs.Log);
+            TestLogs.Log.IsNotSameAs(outerLog, "nested scope uses a different log");
         }
 
-        Assert.AreSame(outerLog, TestLogs.Log);
+        TestLogs.Log.IsSameAs(outerLog, "outer scope is restored");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void AssertionFactoryUsesAmbientLogWhenLoggerIsOmitted()
     {
-        using var scope = TestLogs.BeginScope(TextWriter.Null);
-
-        Assertions.Verify(false).IsTrue("ambient soft failure");
-
-        Assert.AreEqual(1, scope.Log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        false.IsTrue("ambient soft failure");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("ambient failure is aggregated", new AssertionOptions { FailHard = true });
     }
 }

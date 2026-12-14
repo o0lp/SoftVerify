@@ -2,9 +2,10 @@ namespace Softly.AssertionsHelpers;
 
 /// <summary>Provides generic numeric assertions.</summary>
 /// <typeparam name="T">A numeric type.</typeparam>
-public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHard = false) : IAssertionsNumbers<T>
+public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsNumbers<T>
     where T : INumber<T>
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>Gets the actual value.</summary>
     public T Actual { get; } = actual;
 
@@ -12,22 +13,22 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
     public BaseLog Logging { get; } = logging;
 
     /// <inheritdoc/>
-    public void Equals(T expected, string message) => Record(Actual == expected, message, $"Expected '{expected}', actual '{Actual}'.");
+    public void Equals(T expected, string message) => Record(Actual == expected, message, $"Expected '{expected}', actual '{Actual}'.", "Equals", expected, Actual);
 
     /// <inheritdoc/>
-    public void DoesNotEqual(T expected, string message) => Record(Actual != expected, message, $"Expected value to differ from '{expected}', actual '{Actual}'.");
+    public void DoesNotEqual(T expected, string message) => Record(Actual != expected, message, $"Expected value to differ from '{expected}', actual '{Actual}'.", "DoesNotEqual", expected, Actual);
 
     /// <inheritdoc/>
-    public void IsGreaterThan(T expected, string message) => Record(Actual > expected, message, $"Expected '{Actual}' to be greater than '{expected}'.");
+    public void IsGreaterThan(T expected, string message) => Record(Actual > expected, message, $"Expected '{Actual}' to be greater than '{expected}'.", "IsGreaterThan", $"greater than {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsGreaterThanOrEqualTo(T expected, string message) => Record(Actual >= expected, message, $"Expected '{Actual}' to be greater than or equal to '{expected}'.");
+    public void IsGreaterThanOrEqualTo(T expected, string message) => Record(Actual >= expected, message, $"Expected '{Actual}' to be greater than or equal to '{expected}'.", "IsGreaterThanOrEqualTo", $"greater than or equal to {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsLessThan(T expected, string message) => Record(Actual < expected, message, $"Expected '{Actual}' to be less than '{expected}'.");
+    public void IsLessThan(T expected, string message) => Record(Actual < expected, message, $"Expected '{Actual}' to be less than '{expected}'.", "IsLessThan", $"less than {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsLessThanOrEqualTo(T expected, string message) => Record(Actual <= expected, message, $"Expected '{Actual}' to be less than or equal to '{expected}'.");
+    public void IsLessThanOrEqualTo(T expected, string message) => Record(Actual <= expected, message, $"Expected '{Actual}' to be less than or equal to '{expected}'.", "IsLessThanOrEqualTo", $"less than or equal to {expected}", Actual);
 
     /// <inheritdoc/>
     public void IsInRange(T minimum, T maximum, string message)
@@ -37,7 +38,7 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
             throw new ArgumentException("The minimum value cannot be greater than the maximum value.", nameof(minimum));
         }
 
-        Record(Actual >= minimum && Actual <= maximum, message, $"Expected '{Actual}' to be in the inclusive range [{minimum}, {maximum}].");
+        Record(Actual >= minimum && Actual <= maximum, message, $"Expected '{Actual}' to be in the inclusive range [{minimum}, {maximum}].", "IsInRange", $"[{minimum}, {maximum}]", Actual);
     }
 
     /// <inheritdoc/>
@@ -49,7 +50,7 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
         }
 
         Record(IsWithinTolerance(expected, tolerance), message,
-            $"Expected '{Actual}' to be within tolerance '{tolerance}' of '{expected}'.");
+            $"Expected '{Actual}' to be within tolerance '{tolerance}' of '{expected}'.", "IsCloseTo", $"{expected} ± {tolerance}", Actual);
     }
 
     private bool IsWithinTolerance(T expected, T tolerance)
@@ -98,14 +99,20 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
         return T.Abs(Actual - expected) <= tolerance;
     }
 
-    private void Record(bool passed, string message, string failureReason)
+    private void Record(bool passed, string message, string failureReason, string assertion, object expected, object actual)
     {
+        var details = new StringBuilder()
+            .AppendLine($"Assertion: {assertion}")
+            .AppendLine($"Expected: {expected}")
+            .AppendLine($"Actual: {actual}")
+            .ToString();
+
         if (passed)
         {
-            Logging.Pass(message, failureReason, true);
+            Logging.Pass(message, failureReason, true, details, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details, _assertionOptions);
         }
     }
 }

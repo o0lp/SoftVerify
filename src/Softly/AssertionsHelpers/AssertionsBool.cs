@@ -3,8 +3,9 @@
 /// <summary>
 /// Provides assertion methods for boolean values and logs assertion results.
 /// </summary>
-public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false) : IAssertionsBool
+public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsBool
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Gets the logging mechanism used to record assertion results.
     /// </summary>
@@ -40,10 +41,10 @@ public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false)
 
         if (matches)
         {
-            Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
+            Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true, description, _assertionOptions);
         } else
         {
-            Logging.Fail(message, new ErrorMessage($"Expected value to be {expected} but was {ActualValue}"), true, failHard, description);
+            Logging.Fail(message, new ErrorMessage($"Expected value to be {expected} but was {ActualValue}"), true, failHard, description, _assertionOptions);
         }
     }
 }

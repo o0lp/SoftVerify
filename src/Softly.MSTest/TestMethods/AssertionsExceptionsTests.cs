@@ -4,140 +4,115 @@ namespace Softly.MSTest.TestMethods;
 [TestCategory(TestTrait.Unit, TestTrait.Exceptions)]
 public sealed class AssertionsExceptionsTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
+    [TestInitialize]
+    public void InitializeSoftly() => Softly.Initialize(TestContext);
+
+    [TestCleanup]
+    public void CleanupSoftly() => Softly.Cleanup();
+
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public async Task ExceptionAssertionsSupportSyncAsyncAndExactTypes()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-        var syncException = Assertions.Throws<ArgumentException>(
-            () => throw new ArgumentNullException("name"), log, "derived exception accepted");
-        var asyncException = await Assertions.ThrowsAsync<InvalidOperationException>(
-            () => Task.FromException(new InvalidOperationException("async")), log, "expected async exception");
+        var syncException = ((Action)(() => throw new ArgumentNullException("name")))
+            .Throws<ArgumentException>("derived exception accepted");
+        var asyncException = await ((Func<Task>)(() => Task.FromException(new InvalidOperationException("async"))))
+            .ThrowsAsync<InvalidOperationException>("expected async exception");
 
-        Assert.IsInstanceOfType<ArgumentNullException>(syncException);
-        Assert.AreEqual("async", asyncException?.Message);
-        Assert.AreEqual(0, log.FailCount);
+        syncException.IsInstanceOf<ArgumentNullException>("derived exception accepted");
+        asyncException?.Message.IsEqualTo("async", "async exception message");
 
-        var mismatchLog = new BaseLog(output: TextWriter.Null);
-        var mismatch = Assertions.Throws<ArgumentException>(
-            () => throw new ArgumentNullException("name"), mismatchLog, "exact type", exactType: true);
-        Assert.IsNull(mismatch);
-        Assert.AreEqual(1, mismatchLog.FailCount);
-
-        var missingLog = new BaseLog(output: TextWriter.Null);
-        Assertions.Throws<InvalidOperationException>(() => { }, missingLog, "missing exception");
-        Assert.AreEqual(1, missingLog.FailCount);
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        ((Action)(() => throw new ArgumentNullException("name")))
+            .ThrowsExactly<ArgumentException>("exact type requested");
+        ((Action)(() => { }))
+            .Throws<InvalidOperationException>("missing exception");
+        ((Action)failures.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong and missing exceptions fail", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void SyncThrowsAcceptsExactExpectedType()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = Assertions.Throws<InvalidOperationException>(
-            () => throw new InvalidOperationException("expected"), log, "exact type");
-
-        Assert.AreEqual("expected", exception?.Message);
-        Assert.AreEqual(0, log.FailCount);
+        var exception = ((Action)(() => throw new InvalidOperationException("expected")))
+            .ThrowsExactly<InvalidOperationException>("exact type");
+        exception?.Message.IsEqualTo("expected", "exception message");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsRejectsDerivedTypeWhenExactTypeRequested()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = Assertions.Throws<ArgumentException>(
-            () => throw new ArgumentNullException("name"), log, "reject derived", exactType: true);
-
-        Assert.IsNull(exception);
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        ((Action)(() => throw new ArgumentNullException("name")))
+            .ThrowsExactly<ArgumentException>("reject derived");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("derived exception is not exact", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsRejectsUnexpectedExceptionType()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = Assertions.Throws<ArgumentException>(
-            () => throw new InvalidOperationException(), log, "wrong exception");
-
-        Assert.IsNull(exception);
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        ((Action)(() => throw new InvalidOperationException()))
+            .Throws<ArgumentException>("wrong exception");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("wrong exception type fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsFailsWhenActionDoesNotThrow()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = Assertions.Throws<InvalidOperationException>(() => { }, log, "no exception");
-
-        Assert.IsNull(exception);
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        ((Action)(() => { })).Throws<InvalidOperationException>("no exception");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("missing exception fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void SyncThrowsHonorsFailHard()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assert.ThrowsExactly<SoftAssertionException>(() =>
-            Assertions.Throws<InvalidOperationException>(() => { }, log, "hard missing exception", failHard: true));
-
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        ((Action)(() => ((Action)(() => { })).Throws<InvalidOperationException>("hard missing exception", new AssertionOptions { FailHard = true })))
+            .ThrowsExactly<SoftlyException>("fail-hard exception assertion", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public async Task AsyncThrowsAcceptsExactExpectedType()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = await Assertions.ThrowsAsync<InvalidOperationException>(
-            () => Task.FromException(new InvalidOperationException("async expected")), log, "async exact type");
-
-        Assert.AreEqual("async expected", exception?.Message);
-        Assert.AreEqual(0, log.FailCount);
+        var exception = await ((Func<Task>)(() => Task.FromException(new InvalidOperationException("async expected"))))
+            .ThrowsExactlyAsync<InvalidOperationException>("async exact type");
+        exception?.Message.IsEqualTo("async expected", "exception message");
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public async Task AsyncThrowsRejectsUnexpectedExceptionType()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = await Assertions.ThrowsAsync<ArgumentException>(
-            () => Task.FromException(new InvalidOperationException()), log, "async wrong type");
-
-        Assert.IsNull(exception);
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        await ((Func<Task>)(() => Task.FromException(new InvalidOperationException())))
+            .ThrowsAsync<ArgumentException>("async wrong type");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("async wrong type fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public async Task AsyncThrowsFailsWhenActionCompletesNormally()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        var exception = await Assertions.ThrowsAsync<InvalidOperationException>(() => Task.CompletedTask, log, "async no exception");
-
-        Assert.IsNull(exception);
-        Assert.AreEqual(1, log.FailCount);
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        await ((Func<Task>)(() => Task.CompletedTask)).ThrowsAsync<InvalidOperationException>("async no exception");
+        ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("missing async exception fails", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void NullSyncActionIsRejectedImmediately()
     {
-        var log = new BaseLog(output: TextWriter.Null);
-
-        Assert.ThrowsExactly<ArgumentNullException>(() => Assertions.Throws<InvalidOperationException>(null!, log, "null action"));
-        Assert.AreEqual(0, log.Count);
+        ((Action)(() => ((Action)null!).Throws<InvalidOperationException>("null action")))
+            .ThrowsExactly<ArgumentNullException>("null action is rejected", new AssertionOptions { FailHard = true });
     }
 
     [TestMethod]
@@ -158,12 +133,12 @@ public sealed class AssertionsExceptionsTests
 
         var withStackTrace = new ErrorMessage(thrownException);
 
-        Assert.IsTrue(customMessage.FailureReason.Contains("custom failure", StringComparison.Ordinal));
-        Assert.AreEqual(string.Empty, customMessage.StackTrace);
-        Assert.IsTrue(customMessage.ToString().Contains("custom failure", StringComparison.Ordinal));
-        Assert.AreEqual(string.Empty, noStackTrace.StackTrace);
-        Assert.IsTrue(withStackTrace.StackTrace.Contains(nameof(ErrorMessageFormatsCustomAndExceptionDetails), StringComparison.Ordinal));
-        Assert.IsTrue(withStackTrace.ToString().Contains(withStackTrace.StackTrace, StringComparison.Ordinal));
+        customMessage.FailureReason.Contains("custom failure", StringComparison.Ordinal).IsTrue("custom failure is retained");
+        customMessage.StackTrace.IsEqualTo(string.Empty, "custom error has no stack trace");
+        customMessage.ToString().Contains("custom failure", StringComparison.Ordinal).IsTrue("custom message is formatted");
+        noStackTrace.StackTrace.IsEqualTo(string.Empty, "unthrown exception has no stack trace");
+        withStackTrace.StackTrace.Contains(nameof(ErrorMessageFormatsCustomAndExceptionDetails), StringComparison.Ordinal).IsTrue("thrown exception has stack trace");
+        withStackTrace.ToString().Contains(withStackTrace.StackTrace, StringComparison.Ordinal).IsTrue("formatted error includes stack trace");
     }
 
     [TestMethod]
@@ -179,16 +154,16 @@ public sealed class AssertionsExceptionsTests
         var retryInner = new RetryLimitExceededException(inner);
         var retryMessageAndInner = new RetryLimitExceededException("custom retry with inner", inner);
 
-        Assert.IsNotNull(invalidDefault);
-        Assert.AreEqual("invalid enum", invalidMessage.Message);
-        Assert.AreSame(inner, invalidWithInner.InnerException);
-        Assert.IsTrue(retryDefault.Message.Contains("retry limit", StringComparison.OrdinalIgnoreCase));
-        Assert.AreEqual("custom retry", retryMessage.Message);
-        Assert.AreSame(inner, retryInner.InnerException);
-        Assert.AreEqual("inner", retryInner.Message);
-        Assert.AreEqual("custom retry with inner", retryMessageAndInner.Message);
-        Assert.AreSame(inner, retryMessageAndInner.InnerException);
-        Assert.AreEqual(retryDefault.Message, new RetryLimitExceededException((Exception)null!).Message);
+        invalidDefault.IsNotNull("default invalid enum exception exists");
+        invalidMessage.Message.IsEqualTo("invalid enum", "custom invalid enum message");
+        invalidWithInner.InnerException.IsSameAs(inner, "inner exception is retained");
+        retryDefault.Message.Contains("retry limit", StringComparison.OrdinalIgnoreCase).IsTrue("default retry message");
+        retryMessage.Message.IsEqualTo("custom retry", "custom retry message");
+        retryInner.InnerException.IsSameAs(inner, "retry inner exception is retained");
+        retryInner.Message.IsEqualTo("inner", "retry inner exception message");
+        retryMessageAndInner.Message.IsEqualTo("custom retry with inner", "custom retry message and inner");
+        retryMessageAndInner.InnerException.IsSameAs(inner, "retry message inner exception is retained");
+        new RetryLimitExceededException((Exception)null!).Message.IsEqualTo(retryDefault.Message, "null inner exception uses default message");
     }
 
     [TestMethod]
@@ -200,10 +175,10 @@ public sealed class AssertionsExceptionsTests
         var empty = new TestException(string.Empty);
         var whitespace = new TestException("  ");
 
-        Assert.IsTrue(formatted.Message.Contains("TEST FAILURE:", StringComparison.Ordinal));
-        Assert.IsTrue(formatted.Message.Contains("failure details", StringComparison.Ordinal));
-        Assert.IsInstanceOfType<InvalidOperationException>(withInner.InnerException);
-        Assert.AreEqual(string.Empty, empty.Message);
-        Assert.AreEqual(string.Empty, whitespace.Message);
+        formatted.Message.Contains("TEST FAILURE:", StringComparison.Ordinal).IsTrue("test exception prefix");
+        formatted.Message.Contains("failure details", StringComparison.Ordinal).IsTrue("test exception details");
+        withInner.InnerException.IsInstanceOf<InvalidOperationException>("inner exception type");
+        empty.Message.IsEqualTo(string.Empty, "empty message stays empty");
+        whitespace.Message.IsEqualTo(string.Empty, "whitespace message is omitted");
     }
 }

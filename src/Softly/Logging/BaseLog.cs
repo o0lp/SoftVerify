@@ -7,6 +7,8 @@ public class BaseLog
 {
     private readonly object _logEntriesLock = new();
     private readonly List<BaseConsoleLog> _logEntries;
+    private readonly object _assertionNumberLock = new();
+    private int _assertionCount;
     private readonly object _outputLock = new();
     private readonly TextWriter _output;
     private readonly object _resultFilePathsLock = new();
@@ -17,11 +19,17 @@ public class BaseLog
     /// </summary>
     /// <param name="logEntries">Initial entries to copy into the log.</param>
     /// <param name="output">The writer for console-style log output. Defaults to <see cref="Console.Out"/>.</param>
-    public BaseLog(IEnumerable<BaseConsoleLog>? logEntries = null, TextWriter? output = null)
+    /// <param name="assertionOptions">Default options for assertions recorded by this log.</param>
+    public BaseLog(IEnumerable<BaseConsoleLog>? logEntries = null, TextWriter? output = null, AssertionOptions? assertionOptions = null)
     {
         _logEntries = logEntries is null ? [] : [.. logEntries];
+        _assertionCount = _logEntries.Count(entry => entry.IsAssertion);
         _output = output ?? Console.Out;
+        AssertionOptions = assertionOptions ?? AssertionOptions.Default;
     }
+
+    /// <summary>Gets the default assertion options for this log.</summary>
+    public AssertionOptions AssertionOptions { get; }
 
     /// <summary>
     /// Gets a thread-safe snapshot of the log entries.
@@ -214,16 +222,16 @@ public class BaseLog
     }
 
     /// <summary>
-    /// Throws a <see cref="SoftAssertionException"/> containing every recorded failure.
+    /// Throws a <see cref="SoftlyException"/> containing every recorded failure.
     /// Call this once at the end of a test to make accumulated soft failures fail the test.
     /// </summary>
-    /// <exception cref="SoftAssertionException">The log contains one or more failed assertions.</exception>
+    /// <exception cref="SoftlyException">The log contains one or more failed assertions.</exception>
     public void ThrowIfFailed()
     {
         var failures = LogEntries.Where(entry => entry.LogLevel == LogLevel.Fail).ToArray();
         if (failures.Length > 0)
         {
-            throw new SoftAssertionException(failures);
+            throw new SoftlyException(failures);
         }
     }
 
@@ -319,21 +327,28 @@ public class BaseLog
     }
 
     /// <summary>
-    /// Writes a concise pass message and records its reason in the log entry.
+    /// Writes a pass message and records assertion details in the log entry.
     /// </summary>
     /// <param name="msg">The message to log.</param>
-    /// <param name="passReason">The reason for passing, retained as additional log-entry information.</param>
+    /// <param name="passReason">The reason for passing, retained when structured assertion details are not provided.</param>
     /// <param name="isAssertion">If log is from assertion.</param>
-    public void Pass(string msg, string passReason, bool isAssertion)
+    /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
+    /// <param name="assertionOptions">Options for controlling the output of passing assertions.</param>
+    public void Pass(string msg, string passReason, bool isAssertion, string? assertionDetails = null, AssertionOptions? assertionOptions = null)
     {
         var assertionLog = isAssertion ? TestLogs.Log : this;
-        assertionLog.WriteLine($"[PASS] {msg}", false);
-        var line = new BaseConsoleLog(msg, LogLevel.Pass, passReason, isAssertion);
-        AddEntry(line);
-        if (isAssertion && !ReferenceEquals(assertionLog, this))
+        if (isAssertion)
         {
-            assertionLog.AddEntry(line);
+            var options = assertionOptions ?? assertionLog.AssertionOptions;
+            RecordAssertion(assertionLog,
+                number => new BaseConsoleLog(msg, LogLevel.Pass, assertionDetails ?? passReason, true) { AssertionNumber = number },
+                entry => BaseConsoleLog.FormatPass(entry, options.LogDetailedPassingAssertions),
+                options.LogPassingAssertions);
+            return;
         }
+
+        assertionLog.WriteLine($"[PASS] {msg}", false);
+        AddEntry(new BaseConsoleLog(msg, LogLevel.Pass, passReason, false));
     }
 
     /// <summary>
@@ -345,7 +360,7 @@ public class BaseLog
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
-        Fail(msg, error, isAssertion, failHard, assertionDetails: null);
+        Fail(msg, error, isAssertion, failHard, assertionDetails: null, assertionOptions: null);
     }
 
     /// <summary>
@@ -356,43 +371,47 @@ public class BaseLog
     /// <param name="isAssertion">If log is from assertion.</param>
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
-    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails)
+    /// <param name="assertionOptions">Optional options overriding the active log defaults.</param>
+    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
     {
         var assertionLog = isAssertion ? TestLogs.Log : this;
-        var failureNumber = isAssertion
-            ? assertionLog.LogEntries.Count(entry => entry.IsAssertion) + 1
-            : assertionLog.FailCount + 1;
-        assertionLog.WriteLine(FormatFailure(failureNumber, msg, error.FailureReason, assertionDetails), false);
-        var line = assertionDetails is null
-            ? new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion)
-            : new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion, assertionDetails);
-        AddEntry(line);
-        if (isAssertion && !ReferenceEquals(assertionLog, this))
+        var options = assertionOptions ?? assertionLog.AssertionOptions;
+        BaseConsoleLog CreateEntry(int? assertionNumber) => assertionDetails is null
+            ? new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion) { AssertionNumber = assertionNumber }
+            : new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion, assertionDetails) { AssertionNumber = assertionNumber };
+
+        var line = isAssertion
+            ? RecordAssertion(assertionLog, CreateEntry, BaseConsoleLog.FormatFailure)
+            : CreateEntry(null);
+        if (!isAssertion)
         {
-            assertionLog.AddEntry(line);
+            assertionLog.WriteLine(BaseConsoleLog.FormatFailure(line), false);
+            AddEntry(line);
         }
 
-        if (failHard)
+        if (failHard || (isAssertion && options.FailHard))
         {
-            throw new SoftAssertionException([line]);
+            throw new SoftlyException([line]);
         }
     }
 
-    private static string FormatFailure(int failureNumber, string message, string details, string? assertionDetails = null)
+    private BaseConsoleLog RecordAssertion(BaseLog assertionLog, Func<int?, BaseConsoleLog> createEntry, Func<BaseConsoleLog, string> formatOutput, bool writeOutput = true)
     {
-        var output = new StringBuilder()
-            .AppendLine($"[FAIL] {failureNumber}");
-
-        if (!string.IsNullOrWhiteSpace(assertionDetails))
+        lock (assertionLog._assertionNumberLock)
         {
-            output.AppendLine(assertionDetails.TrimEnd());
-        }
+            var entry = createEntry(++assertionLog._assertionCount);
+            if (writeOutput)
+            {
+                assertionLog.WriteLine($"{formatOutput(entry)}{Environment.NewLine}", false);
+            }
+            AddEntry(entry);
+            if (!ReferenceEquals(assertionLog, this))
+            {
+                assertionLog.AddEntry(entry);
+            }
 
-        return output
-            .AppendLine("Details:")
-            .AppendLine(details.Trim())
-            .AppendLine($"Message: {message}")
-            .ToString();
+            return entry;
+        }
     }
 
     /// <summary>
@@ -534,15 +553,12 @@ public class BaseLog
     /// </summary>
     public void OutputFailures()
     {
-        var failNumber = 1;
-
         LogEntries
             .Where(failEntry => failEntry.LogLevel == LogLevel.Fail)
             .ToList()
             .ForEach(failEntry =>
             {
-                WriteLine(FormatFailure(failNumber, failEntry.Message, failEntry.Error?.FailureReason ?? string.Empty, failEntry.AdditionalInfo), false);
-                failNumber++;
+                WriteLine($"{BaseConsoleLog.FormatFailure(failEntry)}{Environment.NewLine}", false);
             });
     }
 }
