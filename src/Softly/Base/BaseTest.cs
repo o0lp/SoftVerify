@@ -56,7 +56,7 @@ public abstract class BaseTest
 
     private sealed class TestContextTextWriter(TestContext testContext) : TextWriter
     {
-        public override Encoding Encoding => System.Text.Encoding.UTF8;
+        public override Encoding Encoding => Encoding.UTF8;
 
         public override void WriteLine(string? value) => testContext.WriteLine(value ?? string.Empty);
     }

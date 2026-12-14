@@ -398,7 +398,7 @@ public class BaseLog
             var entry = createEntry(++assertionLog._assertionCount);
             if (writeOutput)
             {
-                assertionLog.WriteLine(formatOutput(entry), false);
+                assertionLog.WriteLine($"{formatOutput(entry)}{Environment.NewLine}", false);
             }
             AddEntry(entry);
             if (!ReferenceEquals(assertionLog, this))
@@ -554,7 +554,7 @@ public class BaseLog
             .ToList()
             .ForEach(failEntry =>
             {
-                WriteLine(BaseConsoleLog.FormatFailure(failEntry), false);
+                WriteLine($"{BaseConsoleLog.FormatFailure(failEntry)}{Environment.NewLine}", false);
             });
     }
 }

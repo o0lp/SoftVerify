@@ -162,6 +162,7 @@ public sealed class AssertionsEnumerableTests
             .AppendLine("Expected: every element satisfies the predicate")
             .AppendLine("Actual: [1, 2, -1]")
             .AppendLine("Message: one non-positive element")
+            .AppendLine()
             .ToString();
         Assert.AreEqual(expectedOutput, output.ToString());
     }

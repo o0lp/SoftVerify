@@ -84,7 +84,7 @@ public sealed class AssertionSummaryTests
         Assertions.Verify(42).Equals(42, "expected answer");
 
         Assert.AreEqual(
-            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Expected: 42{Environment.NewLine}Actual: 42{Environment.NewLine}Message: expected answer{Environment.NewLine}",
+            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Expected: 42{Environment.NewLine}Actual: 42{Environment.NewLine}Message: expected answer{Environment.NewLine}{Environment.NewLine}",
             output.ToString());
     }
 
@@ -99,7 +99,7 @@ public sealed class AssertionSummaryTests
         Assertions.Verify(42).Equals(42, "expected answer");
 
         Assert.AreEqual(
-            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Message: expected answer{Environment.NewLine}",
+            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Message: expected answer{Environment.NewLine}{Environment.NewLine}",
             output.ToString());
         Assert.IsTrue(scope.Log.LogEntries.Single().AdditionalInfo.Contains("Expected: 42", StringComparison.Ordinal));
         Assert.AreEqual(1, scope.Log.PassCount);
