@@ -346,7 +346,7 @@ public class BaseLog
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
         var assertionLog = isAssertion ? TestLogs.Log : this;
-        assertionLog.WriteLine($"[SoftVerify FAIL] {msg}: {error.FailureReason}", false);
+        assertionLog.WriteLine($"[FAIL] {msg}: {error.FailureReason}", false);
         var line = new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion);
         AddEntry(line);
         if (isAssertion && !ReferenceEquals(assertionLog, this))

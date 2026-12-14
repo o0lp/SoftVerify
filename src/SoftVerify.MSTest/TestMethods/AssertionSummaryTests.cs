@@ -1,3 +1,4 @@
+using SoftVerify.MSTest.Setup;
 using System.Text;
 
 namespace SoftVerify.MSTest.TestMethods;
@@ -12,7 +13,7 @@ public sealed class AssertionSummaryTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
 
         Assert.AreEqual(0, summary.Passed);
         Assert.AreEqual(0, summary.Failed);
@@ -27,7 +28,7 @@ public sealed class AssertionSummaryTests
         Verify(true).IsTrue("true assertion");
         Verify(5).Equals(5, "equal numbers");
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
 
         Assert.AreEqual(2, summary.Passed);
         Assert.AreEqual(0, summary.Failed);
@@ -40,7 +41,7 @@ public sealed class AssertionSummaryTests
         using var scope = TestLogs.BeginScope(TextWriter.Null);
         Verify(false).IsTrue("false assertion");
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
 
         Assert.AreEqual(0, summary.Passed);
         Assert.AreEqual(1, summary.Failed);
@@ -55,7 +56,7 @@ public sealed class AssertionSummaryTests
         Verify(false).IsTrue("fail");
         Verify(2).Equals(2, "second pass");
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
 
         Assert.AreEqual(2, summary.Passed);
         Assert.AreEqual(1, summary.Failed);
@@ -69,8 +70,8 @@ public sealed class AssertionSummaryTests
         using var scope = TestLogs.BeginScope(TextWriter.Null);
         Verify(true).IsTrue("first scope assertion");
 
-        var firstSummary = Assertions.TakeSummary();
-        var secondSummary = Assertions.TakeSummary();
+        var firstSummary = TakeSummary();
+        var secondSummary = TakeSummary();
 
         Assert.AreEqual(1, firstSummary.Passed);
         Assert.AreEqual(0, secondSummary.Total);
@@ -99,7 +100,8 @@ public sealed class AssertionSummaryTests
         Verify(false).IsTrue("expected true");
 
         var text = output.ToString();
-        Assert.IsTrue(text.Contains("[SoftVerify FAIL]", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("[FAIL]", StringComparison.Ordinal));
+        Assert.IsFalse(text.Contains("SoftVerify", StringComparison.Ordinal));
         Assert.IsTrue(text.Contains("expected true", StringComparison.Ordinal));
         Assert.IsTrue(text.Contains("Expected value to be True", StringComparison.Ordinal));
     }
@@ -113,7 +115,7 @@ public sealed class AssertionSummaryTests
         Verify(true).IsTrue("pass");
         Verify(false).IsTrue("fail");
 
-        Assertions.TakeSummary();
+        TakeSummary();
 
         Assert.IsTrue(output.ToString().Contains("[SoftVerify SUMMARY] 1 passed, 1 failed (2 total).", StringComparison.Ordinal));
     }
@@ -126,7 +128,7 @@ public sealed class AssertionSummaryTests
         scope.Log.Info("diagnostic information");
         Verify(true).IsTrue("one assertion");
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
 
         Assert.AreEqual(1, summary.Total);
         Assert.AreEqual(1, scope.Log.InfoCount);
@@ -140,7 +142,7 @@ public sealed class AssertionSummaryTests
 
         Assert.ThrowsExactly<SoftAssertionException>(() => Verify(false, failHard: true).IsTrue("hard failure"));
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
         Assert.AreEqual(1, summary.Failed);
     }
 
@@ -152,7 +154,7 @@ public sealed class AssertionSummaryTests
         Throws<InvalidOperationException>(() => throw new InvalidOperationException(), "expected exception");
         Throws<InvalidOperationException>(() => { }, "missing exception");
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
 
         Assert.AreEqual(1, summary.Passed);
         Assert.AreEqual(1, summary.Failed);
@@ -168,9 +170,9 @@ public sealed class AssertionSummaryTests
 
         Verify(false, explicitLog).IsTrue("explicit logger failure");
 
-        var summary = Assertions.TakeSummary();
+        var summary = TakeSummary();
 
         Assert.AreEqual(1, summary.Failed);
-        Assert.IsTrue(output.ToString().Contains("[SoftVerify FAIL] explicit logger failure", StringComparison.Ordinal));
+        Assert.IsTrue(output.ToString().Contains("[FAIL] explicit logger failure", StringComparison.Ordinal));
     }
 }
