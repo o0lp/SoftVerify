@@ -12,13 +12,13 @@ public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T,
     public BaseLog Logging { get; } = logging;
 
     /// <inheritdoc/>
-    public void Equals(T expected, string message) => Record(Actual.CompareTo(expected) == 0, message, $"Expected '{expected}', actual '{Actual}'.");
+    public void Equals(T expected, string message) => Record(Actual.CompareTo(expected) == 0, message, $"Expected '{expected}', actual '{Actual}'.", "Equals", expected, Actual);
 
     /// <inheritdoc/>
-    public void IsBefore(T expected, string message) => Record(Actual.CompareTo(expected) < 0, message, $"Expected '{Actual}' to be before '{expected}'.");
+    public void IsBefore(T expected, string message) => Record(Actual.CompareTo(expected) < 0, message, $"Expected '{Actual}' to be before '{expected}'.", "IsBefore", $"before {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsAfter(T expected, string message) => Record(Actual.CompareTo(expected) > 0, message, $"Expected '{Actual}' to be after '{expected}'.");
+    public void IsAfter(T expected, string message) => Record(Actual.CompareTo(expected) > 0, message, $"Expected '{Actual}' to be after '{expected}'.", "IsAfter", $"after {expected}", Actual);
 
     /// <inheritdoc/>
     public void IsWithin(T expected, TimeSpan tolerance, string message)
@@ -29,17 +29,23 @@ public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T,
         }
 
         Record(difference(Actual, expected).Duration() <= tolerance, message,
-            $"Expected '{Actual}' to be within '{tolerance}' of '{expected}'.");
+            $"Expected '{Actual}' to be within '{tolerance}' of '{expected}'.", "IsWithin", $"{expected} ± {tolerance}", Actual);
     }
 
-    private void Record(bool passed, string message, string failureReason)
+    private void Record(bool passed, string message, string failureReason, string assertion, object expected, object actual)
     {
+        var details = new StringBuilder()
+            .AppendLine($"Assertion: {assertion}")
+            .AppendLine($"Expected: {expected}")
+            .AppendLine($"Actual: {actual}")
+            .ToString();
+
         if (passed)
         {
-            Logging.Pass(message, failureReason, true);
+            Logging.Pass(message, failureReason, true, details);
         } else
         {
-            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);
         }
     }
 }

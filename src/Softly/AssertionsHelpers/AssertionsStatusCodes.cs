@@ -25,20 +25,20 @@ public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool 
     /// <param name="message">A descriptive message for the assertion being performed.</param>
     public void Equals(HttpStatusCode expected, string message)
     {
-        Record(Actual == expected, message, $"Expected status code {expected} but was {Actual}.");
+        Record(Actual == expected, message, $"Expected status code {expected} but was {Actual}.", "Equals", expected.ToString(), Actual.ToString());
     }
 
     /// <inheritdoc/>
-    public void IsSuccess(string message) => Record(IsStatusInRange(200, 299), message, $"Expected a 2xx success status but was {(int)Actual} ({Actual}).");
+    public void IsSuccess(string message) => Record(IsStatusInRange(200, 299), message, $"Expected a 2xx success status but was {(int)Actual} ({Actual}).", "IsSuccess", "2xx success status", $"{(int)Actual} ({Actual})");
 
     /// <inheritdoc/>
-    public void IsRedirection(string message) => Record(IsStatusInRange(300, 399), message, $"Expected a 3xx redirection status but was {(int)Actual} ({Actual}).");
+    public void IsRedirection(string message) => Record(IsStatusInRange(300, 399), message, $"Expected a 3xx redirection status but was {(int)Actual} ({Actual}).", "IsRedirection", "3xx redirection status", $"{(int)Actual} ({Actual})");
 
     /// <inheritdoc/>
-    public void IsClientError(string message) => Record(IsStatusInRange(400, 499), message, $"Expected a 4xx client-error status but was {(int)Actual} ({Actual}).");
+    public void IsClientError(string message) => Record(IsStatusInRange(400, 499), message, $"Expected a 4xx client-error status but was {(int)Actual} ({Actual}).", "IsClientError", "4xx client-error status", $"{(int)Actual} ({Actual})");
 
     /// <inheritdoc/>
-    public void IsServerError(string message) => Record(IsStatusInRange(500, 599), message, $"Expected a 5xx server-error status but was {(int)Actual} ({Actual}).");
+    public void IsServerError(string message) => Record(IsStatusInRange(500, 599), message, $"Expected a 5xx server-error status but was {(int)Actual} ({Actual}).", "IsServerError", "5xx server-error status", $"{(int)Actual} ({Actual})");
 
     /// <inheritdoc/>
     public void IsInRange(HttpStatusCode minimum, HttpStatusCode maximum, string message)
@@ -49,19 +49,25 @@ public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool 
         }
 
         Record((int)Actual >= (int)minimum && (int)Actual <= (int)maximum, message,
-            $"Expected status code '{Actual}' to be in inclusive range [{minimum}, {maximum}].");
+            $"Expected status code '{Actual}' to be in inclusive range [{minimum}, {maximum}].", "IsInRange", $"[{minimum}, {maximum}]", Actual.ToString());
     }
 
     private bool IsStatusInRange(int minimum, int maximum) => (int)Actual >= minimum && (int)Actual <= maximum;
 
-    private void Record(bool passed, string message, string failureReason)
+    private void Record(bool passed, string message, string failureReason, string assertion, string expected, string actual)
     {
+        var details = new StringBuilder()
+            .AppendLine($"Assertion: {assertion}")
+            .AppendLine($"Expected: {expected}")
+            .AppendLine($"Actual: {actual}")
+            .ToString();
+
         if (passed)
         {
-            Logging.Pass(message, failureReason, true);
+            Logging.Pass(message, failureReason, true, details);
         } else
         {
-            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard);
+            Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);
         }
     }
 }

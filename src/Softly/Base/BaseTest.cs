@@ -15,6 +15,9 @@ public abstract class BaseTest
     /// <summary>Gets the log shared by ambient extensions and explicit Verify calls.</summary>
     protected BaseLog Logging { get; private set; } = null!;
 
+    /// <summary>Gets the assertion output options for each test. Override to customize pass logging.</summary>
+    protected virtual AssertionOptions AssertionLogOptions => Softly.Logging.AssertionOptions.Default;
+
     /// <summary>Starts an isolated assertion log for the current test.</summary>
     [TestInitialize]
     public void InitializeSoftly()
@@ -26,7 +29,7 @@ public abstract class BaseTest
             throw new InvalidOperationException("The Softly test log has already been initialized.");
         }
 
-        _logScope = TestLogs.BeginScope(new TestContextTextWriter(TestContext));
+        _logScope = TestLogs.BeginScope(new TestContextTextWriter(TestContext), AssertionLogOptions);
         Logging = _logScope.Log;
     }
 

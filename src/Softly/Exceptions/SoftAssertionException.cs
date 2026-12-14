@@ -28,20 +28,10 @@ public sealed class SoftAssertionException : Exception
         var message = new StringBuilder()
             .AppendLine($"{failures.Count} soft assertion(s) failed.");
 
-        var index = 0;
         foreach (var failure in failures)
         {
             message.AppendLine()
-                .AppendLine($"[FAIL] {++index}");
-
-            if (!string.IsNullOrWhiteSpace(failure.AdditionalInfo))
-            {
-                message.AppendLine(failure.AdditionalInfo.TrimEnd());
-            }
-
-            message.AppendLine("Details:")
-                .AppendLine((failure.Error?.FailureReason ?? failure.AdditionalInfo).Trim())
-                .Append($"Message: {failure.Message}");
+                .Append(BaseConsoleLog.FormatFailure(failure));
         }
 
         return message.ToString();

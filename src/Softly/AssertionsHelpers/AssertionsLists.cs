@@ -57,7 +57,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
 
         if (matches)
         {
-            Logging.Pass(message, $"Lists are equal for '{message}'", true);
+            Logging.Pass(message, $"Lists are equal for '{message}'", true, description.ToString());
         } else
         {
             description.AppendLine("Differences:");

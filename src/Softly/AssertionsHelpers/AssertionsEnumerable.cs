@@ -112,7 +112,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     {
         if (passed)
         {
-            Logging.Pass(message, failureReason, true);
+            Logging.Pass(message, failureReason, true, assertionDetails);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, assertionDetails);

@@ -1,0 +1,14 @@
+namespace Softly.Logging;
+
+/// <summary>Controls which passing assertion output is written for a test log.</summary>
+public sealed record AssertionOptions
+{
+    /// <summary>Gets the default options, which write passing assertions with their details.</summary>
+    public static AssertionOptions Default { get; } = new();
+
+    /// <summary>Gets whether passing assertion lines are written. Defaults to <see langword="true"/>.</summary>
+    public bool LogPassingAssertions { get; init; } = true;
+
+    /// <summary>Gets whether expected and actual details are included with passing assertions. Defaults to <see langword="true"/>.</summary>
+    public bool LogDetailedPassingAssertions { get; init; } = true;
+}

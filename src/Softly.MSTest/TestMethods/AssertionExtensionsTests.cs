@@ -44,8 +44,9 @@ public sealed class AssertionExtensionsTests
         Assert.AreEqual(1, scope.Log.AssertionFailCount);
         Assert.AreEqual(21, scope.Log.PassCount);
         Assert.AreEqual(21, assertionOutput.Split("[PASS]", StringSplitOptions.None).Length - 1);
-        Assert.IsTrue(assertionOutput.Contains("[PASS] enabled", StringComparison.Ordinal));
-        Assert.IsTrue(assertionOutput.Contains("[FAIL] 22", StringComparison.Ordinal));
+        Assert.IsTrue(assertionOutput.Contains($"[PASS]{Environment.NewLine}Assertion #1: IsTrue", StringComparison.Ordinal));
+        Assert.IsTrue(assertionOutput.Contains("[FAIL]", StringComparison.Ordinal));
+        Assert.IsTrue(assertionOutput.Contains("Assertion #22:", StringComparison.Ordinal));
         Assert.IsTrue(assertionOutput.Contains("Message: different text", StringComparison.Ordinal));
     }
 

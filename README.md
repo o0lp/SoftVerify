@@ -74,3 +74,14 @@ The extension API covers strings, numeric values, objects, sequences, dates, enu
 ## Log output
 
 When output logging is enabled, Softly writes timestamped text logs to `TestResults/Softly` under the current working directory. Set the `SOFTLY_LOG_DIRECTORY` environment variable to use a different directory; Softly creates the directory if needed.
+
+Passing assertions include their assertion number and expected/actual details by default. Configure those logs per test scope without affecting recorded results:
+
+```csharp
+using Softly.Logging;
+
+using var scope = TestLogs.BeginScope(output,
+	new AssertionOptions { LogDetailedPassingAssertions = false });
+```
+
+Set `LogPassingAssertions = false` to suppress passing assertion output entirely; pass entries and assertion numbering are still retained. With the optional MSTest `BaseTest`, override `AssertionLogOptions` to apply the same options for each test.

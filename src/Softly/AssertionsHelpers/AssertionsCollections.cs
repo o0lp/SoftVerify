@@ -47,7 +47,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
 
         if (matches)
         {
-            Logging.Pass(message, $"Collections are equal for '{message}'", true);
+            Logging.Pass(message, $"Collections are equal for '{message}'", true, description.ToString());
         } else
         {
             description.AppendLine("Differences:");

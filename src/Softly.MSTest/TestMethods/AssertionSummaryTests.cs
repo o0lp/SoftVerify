@@ -76,14 +76,50 @@ public sealed class AssertionSummaryTests
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
-    public void PassingAssertionWritesOneConciseLine()
+    public void PassingAssertionWritesAssertionNumberAndExpectedActualDetails()
     {
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
 
         Assertions.Verify(42).Equals(42, "expected answer");
 
-        Assert.AreEqual($"[PASS] expected answer{Environment.NewLine}", output.ToString());
+        Assert.AreEqual(
+            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Expected: 42{Environment.NewLine}Actual: 42{Environment.NewLine}Message: expected answer{Environment.NewLine}",
+            output.ToString());
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public void PassingAssertionCanSuppressExpectedActualDetails()
+    {
+        var output = new StringWriter(new StringBuilder());
+        var options = new AssertionOptions { LogDetailedPassingAssertions = false };
+        using var scope = TestLogs.BeginScope(output, options);
+
+        Assertions.Verify(42).Equals(42, "expected answer");
+
+        Assert.AreEqual(
+            $"[PASS]{Environment.NewLine}Assertion #1: Equals{Environment.NewLine}Message: expected answer{Environment.NewLine}",
+            output.ToString());
+        Assert.IsTrue(scope.Log.LogEntries.Single().AdditionalInfo.Contains("Expected: 42", StringComparison.Ordinal));
+        Assert.AreEqual(1, scope.Log.PassCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void SuppressingPassingAssertionOutputPreservesCountsAndFailureNumbering()
+    {
+        var output = new StringWriter(new StringBuilder());
+        var options = new AssertionOptions { LogPassingAssertions = false };
+        using var scope = TestLogs.BeginScope(output, options);
+
+        Assertions.Verify(true).IsTrue("suppressed pass");
+        Assertions.Verify(false).IsTrue("visible failure");
+
+        Assert.IsFalse(output.ToString().Contains("[PASS]", StringComparison.Ordinal));
+        Assert.IsTrue(output.ToString().Contains("Assertion #2: IsTrue", StringComparison.Ordinal));
+        Assert.AreEqual(1, scope.Log.PassCount);
+        Assert.AreEqual(1, scope.Log.AssertionFailCount);
     }
 
     [TestMethod]
@@ -93,17 +129,19 @@ public sealed class AssertionSummaryTests
         var output = new StringWriter(new StringBuilder());
         using var scope = TestLogs.BeginScope(output);
 
+        Assertions.Verify(true).IsTrue("prior assertion");
         Assertions.Verify(false).IsTrue("expected true");
 
         var text = output.ToString();
         Assert.IsTrue(text.Contains("[FAIL]", StringComparison.Ordinal));
         Assert.IsFalse(text.Contains("Softly", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("Assertion #2: IsTrue", StringComparison.Ordinal));
         Assert.IsTrue(text.Contains("Expected: True", StringComparison.Ordinal));
         Assert.IsTrue(text.Contains("Actual: False", StringComparison.Ordinal));
-        Assert.IsTrue(text.Contains("Expected value to be True", StringComparison.Ordinal));
-        var detailsIndex = text.IndexOf("Details:", StringComparison.Ordinal);
+        Assert.IsFalse(text.Contains("Details:", StringComparison.Ordinal));
+        Assert.IsFalse(text.Contains("Expected value to be True", StringComparison.Ordinal));
         var messageIndex = text.IndexOf("Message: expected true", StringComparison.Ordinal);
-        Assert.IsTrue(detailsIndex >= 0 && messageIndex > detailsIndex);
+        Assert.IsTrue(messageIndex > text.IndexOf("Actual: False", StringComparison.Ordinal));
     }
 
     [TestMethod]
@@ -174,7 +212,8 @@ public sealed class AssertionSummaryTests
         var text = output.ToString();
 
         Assert.AreEqual(1, summary.Failed);
-        Assert.IsTrue(text.Contains("[FAIL] 1", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("[FAIL]", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("Assertion #1: IsTrue", StringComparison.Ordinal));
         Assert.IsTrue(text.Contains("Message: explicit logger failure", StringComparison.Ordinal));
     }
 }

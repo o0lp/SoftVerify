@@ -41,14 +41,33 @@ public sealed class SoftlyTestBaseTests
         Assert.AreEqual(1, fixture.Log.AssertionFailCount);
     }
 
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public void InitializeUsesOverriddenAssertionOptions()
+    {
+        using var previousScope = TestLogs.BeginScope(TextWriter.Null);
+        var options = new AssertionOptions { LogPassingAssertions = false };
+        var fixture = new Fixture(TestContext, options);
+
+        fixture.InitializeSoftly();
+
+        Assert.IsFalse(fixture.Log.AssertionOptions.LogPassingAssertions);
+        fixture.CleanupSoftly();
+    }
+
     private sealed class Fixture : BaseTest
     {
-        public Fixture(TestContext testContext)
+        private readonly AssertionOptions _assertionOptions;
+
+        public Fixture(TestContext testContext, AssertionOptions? assertionOptions = null)
         {
             TestContext = testContext;
+            _assertionOptions = assertionOptions ?? AssertionOptions.Default;
         }
 
         public BaseLog Log => Logging;
+
+        protected override AssertionOptions AssertionLogOptions => _assertionOptions;
     }
 }
 

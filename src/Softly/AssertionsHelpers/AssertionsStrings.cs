@@ -111,7 +111,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
 
         if (passed)
         {
-            Logging.Pass(message, $"Actual string satisfies the assertion for '{message}'", true);
+            Logging.Pass(message, $"Actual string satisfies the assertion for '{message}'", true, description);
         } else
         {
             Logging.Fail(message, new ErrorMessage($"Expected string to {expectation}, but actual value was '{Actual ?? "<null>"}'"), true, failHard, description);

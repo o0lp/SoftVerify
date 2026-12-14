@@ -133,15 +133,18 @@ public static class Assertions
         {
             if (exception is TException expectedException && (!exactType || exception.GetType() == typeof(TException)))
             {
-                logging.Pass(message, $"Expected exception '{typeof(TException).Name}' was thrown.", true);
+                logging.Pass(message, $"Expected exception '{typeof(TException).Name}' was thrown.", true,
+                    FormatExceptionDetails(typeof(TException), exception, exactType));
                 return expectedException;
             }
 
-            logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard);
+            logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard,
+                FormatExceptionDetails(typeof(TException), exception, exactType));
             return null;
         }
 
-        logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard);
+        logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard,
+            FormatExceptionDetails(typeof(TException), null, exactType));
         return null;
     }
 
@@ -170,19 +173,28 @@ public static class Assertions
         {
             if (exception is TException expectedException && (!exactType || exception.GetType() == typeof(TException)))
             {
-                logging.Pass(message, $"Expected exception '{typeof(TException).Name}' was thrown.", true);
+                logging.Pass(message, $"Expected exception '{typeof(TException).Name}' was thrown.", true,
+                    FormatExceptionDetails(typeof(TException), exception, exactType));
                 return expectedException;
             }
 
-            logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard);
+            logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but '{exception.GetType().Name}' was thrown."), true, failHard,
+                FormatExceptionDetails(typeof(TException), exception, exactType));
             return null;
         }
 
-        logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard);
+        logging.Fail(message, new ErrorMessage($"Expected exception '{typeof(TException).Name}', but no exception was thrown."), true, failHard,
+            FormatExceptionDetails(typeof(TException), null, exactType));
         return null;
     }
 
     /// <summary>Records whether an asynchronous action throws the requested exception type using the current test log.</summary>
     public static Task<TException?> ThrowsAsync<TException>(Func<Task> action, string message, bool failHard = false, bool exactType = false)
         where TException : Exception => ThrowsAsync<TException>(action, TestLogs.Log, message, failHard, exactType);
+
+    private static string FormatExceptionDetails(Type expected, Exception? actual, bool exactType) => new StringBuilder()
+        .AppendLine($"Assertion: {(exactType ? "ThrowsExactly" : "Throws")}")
+        .AppendLine($"Expected: {expected.Name}")
+        .Append($"Actual: {(actual is null ? "<no exception>" : $"{actual.GetType().Name}: {actual.Message}")}")
+        .ToString();
 }

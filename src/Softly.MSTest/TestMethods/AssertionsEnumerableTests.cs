@@ -150,11 +150,20 @@ public sealed class AssertionsEnumerableTests
     [TestCategory(TestTrait.Negative)]
     public void AllSatisfyFailsWhenAnyElementViolatesPredicate()
     {
-        var log = new BaseLog(output: TextWriter.Null);
+        var output = new StringWriter(new StringBuilder());
+        using var scope = TestLogs.BeginScope(output);
 
-        Assertions.Verify([1, 2, -1], log).AllSatisfy(value => value > 0, "one non-positive element");
+        Assertions.Verify([1, 2, -1]).AllSatisfy(value => value > 0, "one non-positive element");
 
-        Assert.AreEqual(1, log.FailCount);
+        Assert.AreEqual(1, scope.Log.FailCount);
+        var expectedOutput = new StringBuilder()
+            .AppendLine("[FAIL]")
+            .AppendLine("Assertion #1: AllSatisfy")
+            .AppendLine("Expected: every element satisfies the predicate")
+            .AppendLine("Actual: [1, 2, -1]")
+            .AppendLine("Message: one non-positive element")
+            .ToString();
+        Assert.AreEqual(expectedOutput, output.ToString());
     }
 
     [TestMethod]

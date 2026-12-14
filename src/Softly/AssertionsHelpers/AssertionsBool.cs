@@ -40,7 +40,7 @@ public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false)
 
         if (matches)
         {
-            Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true);
+            Logging.Pass(message, $"Value is {ActualValue} for '{message}'", true, description);
         } else
         {
             Logging.Fail(message, new ErrorMessage($"Expected value to be {expected} but was {ActualValue}"), true, failHard, description);
