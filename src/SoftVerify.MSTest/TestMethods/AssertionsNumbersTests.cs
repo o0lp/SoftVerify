@@ -41,8 +41,43 @@ public sealed class AssertionsNumbersTests
 
         Verify(8, log).IsGreaterThan(7, "greater than");
         Verify(7, log).IsLessThan(8, "less than");
+        Verify(7, log).IsLessThanOrEqualTo(7, "less than or equal to");
 
         Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void GenericNumericAssertionsCoverComparisonsAndNumericTypes()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+        var assertions = VerifyNumber(5.5m, log);
+        assertions.Equals(5.5m, "decimal equality");
+        assertions.DoesNotEqual(5m, "decimal inequality");
+        assertions.IsGreaterThan(5m, "decimal greater than");
+        assertions.IsGreaterThanOrEqualTo(5.5m, "decimal inclusive greater than");
+        assertions.IsLessThan(6m, "decimal less than");
+        assertions.IsLessThanOrEqualTo(5.5m, "decimal inclusive less than");
+        assertions.IsInRange(5m, 6m, "decimal range");
+        VerifyNumber(1.0f, log).IsCloseTo(1.05f, 0.1f, "float tolerance");
+        VerifyNumber((Half)1.0, log).IsCloseTo((Half)1.05, (Half)0.1, "half tolerance");
+
+        Assert.AreEqual(0, log.FailCount);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void GenericNumericAssertionsRejectInvalidRangesAndHandleOverflow()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+        var assertion = VerifyNumber(1m, log);
+
+        Assert.ThrowsExactly<ArgumentException>(() => assertion.IsInRange(2m, 1m, "reversed decimal range"));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => assertion.IsCloseTo(1m, -1m, "negative decimal tolerance"));
+
+        VerifyNumber(decimal.MaxValue, log).IsCloseTo(decimal.MinValue, 0m, "decimal subtraction overflow");
+
+        Assert.AreEqual(1, log.FailCount);
     }
 
     [TestMethod]

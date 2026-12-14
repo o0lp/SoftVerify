@@ -1,3 +1,5 @@
+using SoftVerify.Extensions;
+
 namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
@@ -167,5 +169,19 @@ public sealed class AssertionsStringsTests
         var assertion = Verify("content", new BaseLog(output: TextWriter.Null));
 
         Assert.ThrowsExactly<ArgumentNullException>(() => assertion.Contains(null!, "null expected"));
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void StringExtensionsHandleNullEmptyAndComparisonModes()
+    {
+        string? nullValue = null;
+
+        Assert.IsTrue(nullValue!.IsNullOrEmpty());
+        Assert.IsTrue(string.Empty.IsNullOrEmpty());
+        Assert.IsFalse("content".IsNullOrEmpty());
+        Assert.IsTrue("SoftVerify".HasValue("verify"));
+        Assert.IsFalse("SoftVerify".HasValue("verify", StringComparison.Ordinal));
+        Assert.IsFalse(string.Empty.HasValue(string.Empty));
     }
 }

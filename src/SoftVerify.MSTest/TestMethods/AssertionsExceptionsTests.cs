@@ -139,4 +139,71 @@ public sealed class AssertionsExceptionsTests
         Assert.ThrowsExactly<ArgumentNullException>(() => Throws<InvalidOperationException>(null!, log, "null action"));
         Assert.AreEqual(0, log.Count);
     }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void ErrorMessageFormatsCustomAndExceptionDetails()
+    {
+        var customMessage = new ErrorMessage("custom failure");
+        var unthrownException = new InvalidOperationException("not thrown");
+        var noStackTrace = new ErrorMessage(unthrownException);
+
+        var thrownException = new InvalidOperationException("thrown failure");
+        try
+        {
+            throw thrownException;
+        } catch (InvalidOperationException)
+        {
+        }
+
+        var withStackTrace = new ErrorMessage(thrownException);
+
+        Assert.IsTrue(customMessage.FailureReason.Contains("custom failure", StringComparison.Ordinal));
+        Assert.AreEqual(string.Empty, customMessage.StackTrace);
+        Assert.IsTrue(customMessage.ToString().Contains("custom failure", StringComparison.Ordinal));
+        Assert.AreEqual(string.Empty, noStackTrace.StackTrace);
+        Assert.IsTrue(withStackTrace.StackTrace.Contains(nameof(ErrorMessageFormatsCustomAndExceptionDetails), StringComparison.Ordinal));
+        Assert.IsTrue(withStackTrace.ToString().Contains(withStackTrace.StackTrace, StringComparison.Ordinal));
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void ExceptionTypesPreserveMessagesAndInnerExceptions()
+    {
+        var inner = new InvalidOperationException("inner");
+        var invalidDefault = new InvalidEnumException();
+        var invalidMessage = new InvalidEnumException("invalid enum");
+        var invalidWithInner = new InvalidEnumException("invalid enum with inner", inner);
+        var retryDefault = new RetryLimitExceededException();
+        var retryMessage = new RetryLimitExceededException("custom retry");
+        var retryInner = new RetryLimitExceededException(inner);
+        var retryMessageAndInner = new RetryLimitExceededException("custom retry with inner", inner);
+
+        Assert.IsNotNull(invalidDefault);
+        Assert.AreEqual("invalid enum", invalidMessage.Message);
+        Assert.AreSame(inner, invalidWithInner.InnerException);
+        Assert.IsTrue(retryDefault.Message.Contains("retry limit", StringComparison.OrdinalIgnoreCase));
+        Assert.AreEqual("custom retry", retryMessage.Message);
+        Assert.AreSame(inner, retryInner.InnerException);
+        Assert.AreEqual("inner", retryInner.Message);
+        Assert.AreEqual("custom retry with inner", retryMessageAndInner.Message);
+        Assert.AreSame(inner, retryMessageAndInner.InnerException);
+        Assert.AreEqual(retryDefault.Message, new RetryLimitExceededException((Exception)null!).Message);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void TestExceptionFormatsOnlyNonWhitespaceMessages()
+    {
+        var formatted = new TestException("failure details");
+        var withInner = new TestException("inner failure", new InvalidOperationException("cause"));
+        var empty = new TestException(string.Empty);
+        var whitespace = new TestException("  ");
+
+        Assert.IsTrue(formatted.Message.Contains("TEST FAILURE:", StringComparison.Ordinal));
+        Assert.IsTrue(formatted.Message.Contains("failure details", StringComparison.Ordinal));
+        Assert.IsInstanceOfType<InvalidOperationException>(withInner.InnerException);
+        Assert.AreEqual(string.Empty, empty.Message);
+        Assert.AreEqual(string.Empty, whitespace.Message);
+    }
 }

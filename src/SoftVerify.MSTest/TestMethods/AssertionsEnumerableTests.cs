@@ -124,6 +124,18 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void UnorderedSequenceEqualityRejectsDimensionAndValueMismatches()
+    {
+        var log = new BaseLog(output: TextWriter.Null);
+
+        Verify([1, 2], log).Equals([1], "different dimensions", ignoreOrder: true);
+        Verify([1, 2], log).Equals([1, 3], "different values", ignoreOrder: true);
+
+        Assert.AreEqual(2, log.FailCount);
+    }
+
+    [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void StringSequenceMembershipCanUseCustomComparer()
     {

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.7376" branch-rate="0.6214" version="1.9" timestamp="1797221184" lines-covered="689" lines-valid="934" branches-covered="174" branches-valid="280">
+<coverage line-rate="0.97" branch-rate="0.7642" version="1.9" timestamp="1797221470" lines-covered="906" lines-valid="934" branches-covered="214" branches-valid="280">
   <sources>
     <source>C:\Git\SoftVerify\src\SoftVerify\</source>
   </sources>
   <packages>
-    <package name="SoftVerify" line-rate="0.7376" branch-rate="0.6214" complexity="409">
+    <package name="SoftVerify" line-rate="0.97" branch-rate="0.7642" complexity="409">
       <classes>
         <class name="SoftVerify.Assertions" filename="Assertions.cs" line-rate="1" branch-rate="0.8332999999999999" complexity="33">
           <methods>
@@ -33,7 +33,7 @@
             </method>
             <method name="Verify" signature="(System.Int32,SoftVerify.Logging.BaseLog,System.Boolean)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="42" hits="20" branch="True" condition-coverage="100% (2/2)">
+                <line number="42" hits="21" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="3" type="jump" coverage="100%" />
                   </conditions>
@@ -78,7 +78,7 @@
             </method>
             <method name="Verify" signature="(System.Collections.Generic.IEnumerable`1&lt;T&gt;,SoftVerify.Logging.BaseLog,System.Boolean)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="89" hits="17" branch="True" condition-coverage="100% (2/2)">
+                <line number="89" hits="19" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="3" type="jump" coverage="100%" />
                   </conditions>
@@ -87,7 +87,7 @@
             </method>
             <method name="VerifyNumber" signature="(T,SoftVerify.Logging.BaseLog,System.Boolean)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="97" hits="6" branch="True" condition-coverage="100% (2/2)">
+                <line number="97" hits="11" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="3" type="jump" coverage="100%" />
                   </conditions>
@@ -170,7 +170,7 @@
                 <condition number="3" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="42" hits="20" branch="True" condition-coverage="100% (2/2)">
+            <line number="42" hits="21" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="3" type="jump" coverage="100%" />
               </conditions>
@@ -195,12 +195,12 @@
                 <condition number="3" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="89" hits="17" branch="True" condition-coverage="100% (2/2)">
+            <line number="89" hits="19" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="3" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="97" hits="6" branch="True" condition-coverage="100% (2/2)">
+            <line number="97" hits="11" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="3" type="jump" coverage="100%" />
               </conditions>
@@ -318,135 +318,135 @@
             <line number="11" hits="15" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Logging.BaseConsoleLog" filename="Logging\BaseConsoleLog.cs" line-rate="0.8856999999999999" branch-rate="1" complexity="11">
+        <class name="SoftVerify.Logging.BaseConsoleLog" filename="Logging\BaseConsoleLog.cs" line-rate="1" branch-rate="1" complexity="11">
           <methods>
             <method name="get_Message" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="11" hits="702" branch="False" />
+                <line number="11" hits="737" branch="False" />
               </lines>
             </method>
             <method name="get_Error" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="16" hits="9" branch="False" />
+                <line number="16" hits="11" branch="False" />
               </lines>
             </method>
             <method name="get_LogLevel" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="21" hits="207" branch="False" />
+                <line number="21" hits="231" branch="False" />
               </lines>
             </method>
             <method name="get_AdditionalInfo" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="26" hits="691" branch="False" />
+                <line number="26" hits="717" branch="False" />
               </lines>
             </method>
-            <method name="get_EntryDateTime" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="get_EntryDateTime" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="31" hits="0" branch="False" />
+                <line number="31" hits="2" branch="False" />
               </lines>
             </method>
             <method name="get_IsAssertion" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="36" hits="83" branch="False" />
+                <line number="36" hits="88" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="41" hits="0" branch="False" />
-                <line number="42" hits="0" branch="False" />
-                <line number="44" hits="0" branch="False" />
+                <line number="41" hits="1" branch="False" />
+                <line number="42" hits="1" branch="False" />
+                <line number="44" hits="1" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="51" hits="504" branch="False" />
-                <line number="52" hits="504" branch="False" />
-                <line number="53" hits="504" branch="False" />
-                <line number="54" hits="504" branch="False" />
+                <line number="51" hits="508" branch="False" />
+                <line number="52" hits="508" branch="False" />
+                <line number="53" hits="508" branch="False" />
+                <line number="54" hits="508" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.String,SoftVerify.Enums.LogLevel)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="61" hits="1" branch="False" />
-                <line number="62" hits="1" branch="False" />
-                <line number="63" hits="1" branch="False" />
-                <line number="64" hits="1" branch="False" />
-                <line number="65" hits="1" branch="False" />
-                <line number="66" hits="1" branch="False" />
+                <line number="61" hits="4" branch="False" />
+                <line number="62" hits="4" branch="False" />
+                <line number="63" hits="4" branch="False" />
+                <line number="64" hits="4" branch="False" />
+                <line number="65" hits="4" branch="False" />
+                <line number="66" hits="4" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.String,SoftVerify.Enums.LogLevel,System.String,System.Boolean)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="75" hits="106" branch="False" />
-                <line number="76" hits="106" branch="False" />
-                <line number="77" hits="106" branch="False" />
-                <line number="78" hits="106" branch="False" />
-                <line number="79" hits="106" branch="False" />
-                <line number="80" hits="106" branch="False" />
-                <line number="81" hits="106" branch="False" />
-                <line number="82" hits="106" branch="False" />
+                <line number="75" hits="116" branch="False" />
+                <line number="76" hits="116" branch="False" />
+                <line number="77" hits="116" branch="False" />
+                <line number="78" hits="116" branch="False" />
+                <line number="79" hits="116" branch="False" />
+                <line number="80" hits="116" branch="False" />
+                <line number="81" hits="116" branch="False" />
+                <line number="82" hits="116" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.String,SoftVerify.Enums.LogLevel,SoftVerify.Exceptions.ErrorMessage,System.Boolean)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="91" hits="80" branch="False" />
-                <line number="92" hits="80" branch="False" />
-                <line number="93" hits="80" branch="False" />
-                <line number="94" hits="80" branch="False" />
-                <line number="95" hits="80" branch="False" />
-                <line number="96" hits="80" branch="False" />
-                <line number="97" hits="80" branch="False" />
-                <line number="98" hits="80" branch="False" />
+                <line number="91" hits="87" branch="False" />
+                <line number="92" hits="87" branch="False" />
+                <line number="93" hits="87" branch="False" />
+                <line number="94" hits="87" branch="False" />
+                <line number="95" hits="87" branch="False" />
+                <line number="96" hits="87" branch="False" />
+                <line number="97" hits="87" branch="False" />
+                <line number="98" hits="87" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="11" hits="702" branch="False" />
-            <line number="16" hits="9" branch="False" />
-            <line number="21" hits="207" branch="False" />
-            <line number="26" hits="691" branch="False" />
-            <line number="31" hits="0" branch="False" />
-            <line number="36" hits="83" branch="False" />
-            <line number="41" hits="0" branch="False" />
-            <line number="42" hits="0" branch="False" />
-            <line number="44" hits="0" branch="False" />
-            <line number="51" hits="504" branch="False" />
-            <line number="52" hits="504" branch="False" />
-            <line number="53" hits="504" branch="False" />
-            <line number="54" hits="504" branch="False" />
-            <line number="61" hits="1" branch="False" />
-            <line number="62" hits="1" branch="False" />
-            <line number="63" hits="1" branch="False" />
-            <line number="64" hits="1" branch="False" />
-            <line number="65" hits="1" branch="False" />
-            <line number="66" hits="1" branch="False" />
-            <line number="75" hits="106" branch="False" />
-            <line number="76" hits="106" branch="False" />
-            <line number="77" hits="106" branch="False" />
-            <line number="78" hits="106" branch="False" />
-            <line number="79" hits="106" branch="False" />
-            <line number="80" hits="106" branch="False" />
-            <line number="81" hits="106" branch="False" />
-            <line number="82" hits="106" branch="False" />
-            <line number="91" hits="80" branch="False" />
-            <line number="92" hits="80" branch="False" />
-            <line number="93" hits="80" branch="False" />
-            <line number="94" hits="80" branch="False" />
-            <line number="95" hits="80" branch="False" />
-            <line number="96" hits="80" branch="False" />
-            <line number="97" hits="80" branch="False" />
-            <line number="98" hits="80" branch="False" />
+            <line number="11" hits="737" branch="False" />
+            <line number="16" hits="11" branch="False" />
+            <line number="21" hits="231" branch="False" />
+            <line number="26" hits="717" branch="False" />
+            <line number="31" hits="2" branch="False" />
+            <line number="36" hits="88" branch="False" />
+            <line number="41" hits="1" branch="False" />
+            <line number="42" hits="1" branch="False" />
+            <line number="44" hits="1" branch="False" />
+            <line number="51" hits="508" branch="False" />
+            <line number="52" hits="508" branch="False" />
+            <line number="53" hits="508" branch="False" />
+            <line number="54" hits="508" branch="False" />
+            <line number="61" hits="4" branch="False" />
+            <line number="62" hits="4" branch="False" />
+            <line number="63" hits="4" branch="False" />
+            <line number="64" hits="4" branch="False" />
+            <line number="65" hits="4" branch="False" />
+            <line number="66" hits="4" branch="False" />
+            <line number="75" hits="116" branch="False" />
+            <line number="76" hits="116" branch="False" />
+            <line number="77" hits="116" branch="False" />
+            <line number="78" hits="116" branch="False" />
+            <line number="79" hits="116" branch="False" />
+            <line number="80" hits="116" branch="False" />
+            <line number="81" hits="116" branch="False" />
+            <line number="82" hits="116" branch="False" />
+            <line number="91" hits="87" branch="False" />
+            <line number="92" hits="87" branch="False" />
+            <line number="93" hits="87" branch="False" />
+            <line number="94" hits="87" branch="False" />
+            <line number="95" hits="87" branch="False" />
+            <line number="96" hits="87" branch="False" />
+            <line number="97" hits="87" branch="False" />
+            <line number="98" hits="87" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Logging.BaseLog" filename="Logging\BaseLog.cs" line-rate="0.5407" branch-rate="0.48" complexity="66">
+        <class name="SoftVerify.Logging.BaseLog" filename="Logging\BaseLog.cs" line-rate="0.9570000000000001" branch-rate="0.76" complexity="66">
           <methods>
             <method name="get_LogEntries" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="32" hits="232" branch="False" />
-                <line number="33" hits="232" branch="False" />
-                <line number="34" hits="232" branch="False" />
-                <line number="35" hits="232" branch="False" />
-                <line number="37" hits="232" branch="False" />
+                <line number="32" hits="249" branch="False" />
+                <line number="33" hits="249" branch="False" />
+                <line number="34" hits="249" branch="False" />
+                <line number="35" hits="249" branch="False" />
+                <line number="37" hits="249" branch="False" />
               </lines>
             </method>
             <method name="GetLogEntries" signature="()" line-rate="1" branch-rate="1" complexity="1">
@@ -456,21 +456,21 @@
                 <line number="47" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="AddResultFilePath" signature="(System.String)" line-rate="0.7777" branch-rate="0.5" complexity="2">
+            <method name="AddResultFilePath" signature="(System.String)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="54" hits="3" branch="False" />
-                <line number="55" hits="3" branch="True" condition-coverage="50% (1/2)">
+                <line number="54" hits="5" branch="False" />
+                <line number="55" hits="5" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="9" type="jump" coverage="50%" />
+                    <condition number="9" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="56" hits="0" branch="False" />
-                <line number="57" hits="0" branch="False" />
+                <line number="56" hits="2" branch="False" />
+                <line number="57" hits="2" branch="False" />
                 <line number="60" hits="3" branch="False" />
                 <line number="61" hits="3" branch="False" />
                 <line number="62" hits="3" branch="False" />
                 <line number="63" hits="3" branch="False" />
-                <line number="64" hits="3" branch="False" />
+                <line number="64" hits="5" branch="False" />
               </lines>
             </method>
             <method name="GetResultFilePaths" signature="()" line-rate="1" branch-rate="1" complexity="1">
@@ -492,28 +492,28 @@
                 <line number="87" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="DisposeBaseLog" signature="(System.Boolean)" line-rate="0" branch-rate="0" complexity="2">
+            <method name="DisposeBaseLog" signature="(System.Boolean)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="94" hits="0" branch="False" />
-                <line number="95" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="94" hits="2" branch="False" />
+                <line number="95" hits="2" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="4" type="jump" coverage="0%" />
+                    <condition number="4" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="96" hits="0" branch="False" />
-                <line number="97" hits="0" branch="False" />
-                <line number="98" hits="0" branch="False" />
-                <line number="99" hits="0" branch="False" />
-                <line number="100" hits="0" branch="False" />
-                <line number="101" hits="0" branch="False" />
-                <line number="102" hits="0" branch="False" />
+                <line number="96" hits="1" branch="False" />
+                <line number="97" hits="1" branch="False" />
+                <line number="98" hits="1" branch="False" />
+                <line number="99" hits="1" branch="False" />
+                <line number="100" hits="1" branch="False" />
+                <line number="101" hits="1" branch="False" />
+                <line number="102" hits="2" branch="False" />
               </lines>
             </method>
-            <method name="DisposeBaseLog" signature="(System.String,System.String,System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="DisposeBaseLog" signature="(System.String,System.String,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="173" hits="0" branch="False" />
-                <line number="174" hits="0" branch="False" />
-                <line number="175" hits="0" branch="False" />
+                <line number="173" hits="1" branch="False" />
+                <line number="174" hits="1" branch="False" />
+                <line number="175" hits="1" branch="False" />
               </lines>
             </method>
             <method name="get_Count" signature="()" line-rate="1" branch-rate="1" complexity="1">
@@ -523,23 +523,23 @@
             </method>
             <method name="get_FailCount" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="185" hits="281" branch="False" />
+                <line number="185" hits="297" branch="False" />
               </lines>
             </method>
-            <method name="get_PassCount" signature="()" line-rate="0" branch-rate="0" complexity="2">
+            <method name="get_PassCount" signature="()" line-rate="1" branch-rate="0.5" complexity="2">
               <lines>
-                <line number="190" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="190" hits="2" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
-                    <condition number="6" type="jump" coverage="0%" />
+                    <condition number="6" type="jump" coverage="50%" />
                   </conditions>
                 </line>
               </lines>
             </method>
-            <method name="get_AssertionFailCount" signature="()" line-rate="0" branch-rate="0" complexity="2">
+            <method name="get_AssertionFailCount" signature="()" line-rate="1" branch-rate="0.5" complexity="2">
               <lines>
-                <line number="195" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="195" hits="4" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
-                    <condition number="6" type="jump" coverage="0%" />
+                    <condition number="6" type="jump" coverage="50%" />
                   </conditions>
                 </line>
               </lines>
@@ -583,12 +583,12 @@
             </method>
             <method name="AddEntry" signature="(SoftVerify.Logging.BaseConsoleLog)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="231" hits="849" branch="False" />
-                <line number="232" hits="849" branch="False" />
-                <line number="233" hits="849" branch="False" />
-                <line number="234" hits="849" branch="False" />
-                <line number="235" hits="849" branch="False" />
-                <line number="236" hits="849" branch="False" />
+                <line number="231" hits="882" branch="False" />
+                <line number="232" hits="882" branch="False" />
+                <line number="233" hits="882" branch="False" />
+                <line number="234" hits="882" branch="False" />
+                <line number="235" hits="882" branch="False" />
+                <line number="236" hits="882" branch="False" />
               </lines>
             </method>
             <method name="get_InfoCount" signature="()" line-rate="1" branch-rate="1" complexity="1">
@@ -598,7 +598,7 @@
             </method>
             <method name="get_ErrorCount" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="251" hits="8" branch="False" />
+                <line number="251" hits="13" branch="False" />
               </lines>
             </method>
             <method name="get_WarningCount" signature="()" line-rate="1" branch-rate="1" complexity="1">
@@ -608,49 +608,49 @@
             </method>
             <method name="Write" signature="(System.String,System.Boolean)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="268" hits="592" branch="False" />
-                <line number="269" hits="592" branch="True" condition-coverage="100% (2/2)">
+                <line number="268" hits="595" branch="False" />
+                <line number="269" hits="595" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="4" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="270" hits="504" branch="False" />
-                <line number="271" hits="504" branch="False" />
-                <line number="272" hits="504" branch="False" />
-                <line number="273" hits="592" branch="False" />
-                <line number="274" hits="592" branch="False" />
-                <line number="275" hits="592" branch="False" />
-                <line number="276" hits="592" branch="False" />
-                <line number="277" hits="592" branch="False" />
+                <line number="270" hits="506" branch="False" />
+                <line number="271" hits="506" branch="False" />
+                <line number="272" hits="506" branch="False" />
+                <line number="273" hits="595" branch="False" />
+                <line number="274" hits="595" branch="False" />
+                <line number="275" hits="595" branch="False" />
+                <line number="276" hits="595" branch="False" />
+                <line number="277" hits="595" branch="False" />
               </lines>
             </method>
-            <method name="WriteLine" signature="(System.String,System.Boolean)" line-rate="0.7" branch-rate="0.5" complexity="2">
+            <method name="WriteLine" signature="(System.String,System.Boolean)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="285" hits="198" branch="False" />
-                <line number="286" hits="198" branch="True" condition-coverage="50% (1/2)">
+                <line number="285" hits="221" branch="False" />
+                <line number="286" hits="221" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="4" type="jump" coverage="50%" />
+                    <condition number="4" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="287" hits="0" branch="False" />
-                <line number="288" hits="0" branch="False" />
-                <line number="289" hits="0" branch="False" />
-                <line number="290" hits="198" branch="False" />
-                <line number="291" hits="198" branch="False" />
-                <line number="292" hits="198" branch="False" />
-                <line number="293" hits="198" branch="False" />
-                <line number="294" hits="198" branch="False" />
+                <line number="287" hits="1" branch="False" />
+                <line number="288" hits="1" branch="False" />
+                <line number="289" hits="1" branch="False" />
+                <line number="290" hits="221" branch="False" />
+                <line number="291" hits="221" branch="False" />
+                <line number="292" hits="221" branch="False" />
+                <line number="293" hits="221" branch="False" />
+                <line number="294" hits="221" branch="False" />
               </lines>
             </method>
             <method name="Info" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="301" hits="504" branch="False" />
-                <line number="302" hits="504" branch="False" />
-                <line number="303" hits="504" branch="False" />
-                <line number="304" hits="504" branch="False" />
-                <line number="305" hits="504" branch="False" />
-                <line number="306" hits="504" branch="False" />
-                <line number="307" hits="504" branch="False" />
+                <line number="301" hits="506" branch="False" />
+                <line number="302" hits="506" branch="False" />
+                <line number="303" hits="506" branch="False" />
+                <line number="304" hits="506" branch="False" />
+                <line number="305" hits="506" branch="False" />
+                <line number="306" hits="506" branch="False" />
+                <line number="307" hits="506" branch="False" />
               </lines>
             </method>
             <method name="Warning" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
@@ -665,88 +665,88 @@
             </method>
             <method name="Pass" signature="(System.String,System.String,System.Boolean)" line-rate="1" branch-rate="0.6666" complexity="6">
               <lines>
-                <line number="328" hits="106" branch="False" />
-                <line number="329" hits="106" branch="True" condition-coverage="50% (1/2)">
+                <line number="328" hits="116" branch="False" />
+                <line number="329" hits="116" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="2" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="330" hits="106" branch="False" />
-                <line number="331" hits="106" branch="False" />
-                <line number="332" hits="106" branch="False" />
-                <line number="333" hits="106" branch="True" condition-coverage="75% (3/4)">
+                <line number="330" hits="116" branch="False" />
+                <line number="331" hits="116" branch="False" />
+                <line number="332" hits="116" branch="False" />
+                <line number="333" hits="116" branch="True" condition-coverage="75% (3/4)">
                   <conditions>
                     <condition number="57" type="jump" coverage="50%" />
                     <condition number="71" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="334" hits="87" branch="False" />
-                <line number="335" hits="87" branch="False" />
-                <line number="336" hits="87" branch="False" />
-                <line number="337" hits="106" branch="False" />
+                <line number="334" hits="97" branch="False" />
+                <line number="335" hits="97" branch="False" />
+                <line number="336" hits="97" branch="False" />
+                <line number="337" hits="116" branch="False" />
               </lines>
             </method>
             <method name="Fail" signature="(System.String,SoftVerify.Exceptions.ErrorMessage,System.Boolean,System.Boolean)" line-rate="1" branch-rate="0.75" complexity="8">
               <lines>
-                <line number="347" hits="79" branch="False" />
-                <line number="348" hits="79" branch="True" condition-coverage="50% (1/2)">
+                <line number="347" hits="82" branch="False" />
+                <line number="348" hits="82" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="2" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="349" hits="79" branch="False" />
-                <line number="350" hits="79" branch="False" />
-                <line number="351" hits="79" branch="False" />
-                <line number="352" hits="79" branch="True" condition-coverage="75% (3/4)">
+                <line number="349" hits="82" branch="False" />
+                <line number="350" hits="82" branch="False" />
+                <line number="351" hits="82" branch="False" />
+                <line number="352" hits="82" branch="True" condition-coverage="75% (3/4)">
                   <conditions>
                     <condition number="62" type="jump" coverage="50%" />
                     <condition number="76" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="353" hits="71" branch="False" />
-                <line number="354" hits="71" branch="False" />
-                <line number="355" hits="71" branch="False" />
-                <line number="357" hits="79" branch="True" condition-coverage="100% (2/2)">
+                <line number="353" hits="74" branch="False" />
+                <line number="354" hits="74" branch="False" />
+                <line number="355" hits="74" branch="False" />
+                <line number="357" hits="82" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="92" type="jump" coverage="100%" />
                   </conditions>
                 </line>
                 <line number="358" hits="4" branch="False" />
                 <line number="359" hits="4" branch="False" />
-                <line number="361" hits="75" branch="False" />
+                <line number="361" hits="78" branch="False" />
               </lines>
             </method>
-            <method name="Error" signature="(System.String,SoftVerify.Exceptions.ErrorMessage,System.Boolean)" line-rate="0" branch-rate="0" complexity="2">
+            <method name="Error" signature="(System.String,SoftVerify.Exceptions.ErrorMessage,System.Boolean)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="370" hits="0" branch="False" />
-                <line number="371" hits="0" branch="False" />
-                <line number="372" hits="0" branch="False" />
-                <line number="373" hits="0" branch="False" />
-                <line number="375" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="370" hits="1" branch="False" />
+                <line number="371" hits="1" branch="False" />
+                <line number="372" hits="1" branch="False" />
+                <line number="373" hits="1" branch="False" />
+                <line number="375" hits="1" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="44" type="jump" coverage="0%" />
+                    <condition number="44" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="376" hits="0" branch="False" />
-                <line number="377" hits="0" branch="False" />
-                <line number="378" hits="0" branch="False" />
-                <line number="379" hits="0" branch="False" />
-                <line number="380" hits="0" branch="False" />
-                <line number="382" hits="0" branch="False" />
-                <line number="384" hits="0" branch="False" />
-                <line number="386" hits="0" branch="False" />
-                <line number="387" hits="0" branch="False" />
+                <line number="376" hits="1" branch="False" />
+                <line number="377" hits="1" branch="False" />
+                <line number="378" hits="1" branch="False" />
+                <line number="379" hits="1" branch="False" />
+                <line number="380" hits="1" branch="False" />
+                <line number="382" hits="1" branch="False" />
+                <line number="384" hits="1" branch="False" />
+                <line number="386" hits="1" branch="False" />
+                <line number="387" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="Error" signature="(SoftVerify.Exceptions.ErrorMessage)" line-rate="0" branch-rate="0" complexity="2">
+            <method name="Error" signature="(SoftVerify.Exceptions.ErrorMessage)" line-rate="0.6428" branch-rate="0.5" complexity="2">
               <lines>
-                <line number="394" hits="0" branch="False" />
-                <line number="395" hits="0" branch="False" />
-                <line number="396" hits="0" branch="False" />
-                <line number="397" hits="0" branch="False" />
-                <line number="399" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="394" hits="1" branch="False" />
+                <line number="395" hits="1" branch="False" />
+                <line number="396" hits="1" branch="False" />
+                <line number="397" hits="1" branch="False" />
+                <line number="399" hits="1" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
-                    <condition number="44" type="jump" coverage="0%" />
+                    <condition number="44" type="jump" coverage="50%" />
                   </conditions>
                 </line>
                 <line number="400" hits="0" branch="False" />
@@ -754,10 +754,10 @@
                 <line number="402" hits="0" branch="False" />
                 <line number="403" hits="0" branch="False" />
                 <line number="404" hits="0" branch="False" />
-                <line number="406" hits="0" branch="False" />
-                <line number="408" hits="0" branch="False" />
-                <line number="409" hits="0" branch="False" />
-                <line number="410" hits="0" branch="False" />
+                <line number="406" hits="1" branch="False" />
+                <line number="408" hits="1" branch="False" />
+                <line number="409" hits="1" branch="False" />
+                <line number="410" hits="1" branch="False" />
               </lines>
             </method>
             <method name="Error" signature="(System.String)" line-rate="0.6666" branch-rate="0.5" complexity="2">
@@ -783,135 +783,135 @@
                 <line number="433" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="KnownIssue" signature="(System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="KnownIssue" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="440" hits="0" branch="False" />
-                <line number="441" hits="0" branch="False" />
-                <line number="442" hits="0" branch="False" />
-                <line number="443" hits="0" branch="False" />
-                <line number="444" hits="0" branch="False" />
-                <line number="445" hits="0" branch="False" />
-                <line number="447" hits="0" branch="False" />
-                <line number="448" hits="0" branch="False" />
-                <line number="449" hits="0" branch="False" />
+                <line number="440" hits="1" branch="False" />
+                <line number="441" hits="1" branch="False" />
+                <line number="442" hits="1" branch="False" />
+                <line number="443" hits="1" branch="False" />
+                <line number="444" hits="1" branch="False" />
+                <line number="445" hits="1" branch="False" />
+                <line number="447" hits="1" branch="False" />
+                <line number="448" hits="1" branch="False" />
+                <line number="449" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="Bug" signature="(System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="Bug" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="456" hits="0" branch="False" />
-                <line number="457" hits="0" branch="False" />
-                <line number="458" hits="0" branch="False" />
-                <line number="459" hits="0" branch="False" />
-                <line number="460" hits="0" branch="False" />
-                <line number="461" hits="0" branch="False" />
-                <line number="463" hits="0" branch="False" />
-                <line number="464" hits="0" branch="False" />
-                <line number="465" hits="0" branch="False" />
+                <line number="456" hits="1" branch="False" />
+                <line number="457" hits="1" branch="False" />
+                <line number="458" hits="1" branch="False" />
+                <line number="459" hits="1" branch="False" />
+                <line number="460" hits="1" branch="False" />
+                <line number="461" hits="1" branch="False" />
+                <line number="463" hits="1" branch="False" />
+                <line number="464" hits="1" branch="False" />
+                <line number="465" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="ToString" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="ToString" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="471" hits="0" branch="False" />
+                <line number="471" hits="7" branch="False" />
               </lines>
             </method>
-            <method name="OutputErrors" signature="()" line-rate="0" branch-rate="0" complexity="4">
+            <method name="OutputErrors" signature="()" line-rate="1" branch-rate="0.5" complexity="4">
               <lines>
-                <line number="477" hits="0" branch="False" />
-                <line number="478" hits="0" branch="False" />
-                <line number="479" hits="0" branch="False" />
-                <line number="481" hits="0" branch="False" />
-                <line number="482" hits="0" branch="False" />
-                <line number="483" hits="0" branch="False" />
-                <line number="484" hits="0" branch="False" />
-                <line number="485" hits="0" branch="False" />
-                <line number="486" hits="0" branch="False" />
-                <line number="487" hits="0" branch="False" />
-                <line number="488" hits="0" branch="False" />
-                <line number="489" hits="0" branch="False" />
-                <line number="490" hits="0" branch="False" />
-                <line number="491" hits="0" branch="False" />
-                <line number="492" hits="0" branch="True" condition-coverage="0% (0/4)">
+                <line number="477" hits="1" branch="False" />
+                <line number="478" hits="1" branch="False" />
+                <line number="479" hits="1" branch="False" />
+                <line number="481" hits="1" branch="False" />
+                <line number="482" hits="2" branch="False" />
+                <line number="483" hits="1" branch="False" />
+                <line number="484" hits="1" branch="False" />
+                <line number="485" hits="1" branch="False" />
+                <line number="486" hits="1" branch="False" />
+                <line number="487" hits="1" branch="False" />
+                <line number="488" hits="1" branch="False" />
+                <line number="489" hits="1" branch="False" />
+                <line number="490" hits="1" branch="False" />
+                <line number="491" hits="1" branch="False" />
+                <line number="492" hits="1" branch="True" condition-coverage="50% (2/4)">
                   <conditions>
-                    <condition number="71" type="jump" coverage="0%" />
-                    <condition number="83" type="jump" coverage="0%" />
+                    <condition number="71" type="jump" coverage="50%" />
+                    <condition number="83" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="493" hits="0" branch="False" />
-                <line number="494" hits="0" branch="False" />
-                <line number="495" hits="0" branch="False" />
+                <line number="493" hits="1" branch="False" />
+                <line number="494" hits="2" branch="False" />
+                <line number="495" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="OutputFailures" signature="()" line-rate="0" branch-rate="0" complexity="4">
+            <method name="OutputFailures" signature="()" line-rate="1" branch-rate="0.5" complexity="4">
               <lines>
-                <line number="501" hits="0" branch="False" />
-                <line number="502" hits="0" branch="False" />
-                <line number="503" hits="0" branch="False" />
-                <line number="505" hits="0" branch="False" />
-                <line number="506" hits="0" branch="False" />
-                <line number="507" hits="0" branch="False" />
-                <line number="508" hits="0" branch="False" />
-                <line number="509" hits="0" branch="False" />
-                <line number="510" hits="0" branch="False" />
-                <line number="511" hits="0" branch="False" />
-                <line number="512" hits="0" branch="False" />
-                <line number="513" hits="0" branch="False" />
-                <line number="514" hits="0" branch="False" />
-                <line number="515" hits="0" branch="False" />
-                <line number="516" hits="0" branch="True" condition-coverage="0% (0/4)">
+                <line number="501" hits="1" branch="False" />
+                <line number="502" hits="1" branch="False" />
+                <line number="503" hits="1" branch="False" />
+                <line number="505" hits="1" branch="False" />
+                <line number="506" hits="2" branch="False" />
+                <line number="507" hits="1" branch="False" />
+                <line number="508" hits="1" branch="False" />
+                <line number="509" hits="1" branch="False" />
+                <line number="510" hits="1" branch="False" />
+                <line number="511" hits="1" branch="False" />
+                <line number="512" hits="1" branch="False" />
+                <line number="513" hits="1" branch="False" />
+                <line number="514" hits="1" branch="False" />
+                <line number="515" hits="1" branch="False" />
+                <line number="516" hits="1" branch="True" condition-coverage="50% (2/4)">
                   <conditions>
-                    <condition number="90" type="jump" coverage="0%" />
-                    <condition number="102" type="jump" coverage="0%" />
+                    <condition number="90" type="jump" coverage="50%" />
+                    <condition number="102" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="517" hits="0" branch="False" />
-                <line number="518" hits="0" branch="False" />
-                <line number="519" hits="0" branch="False" />
+                <line number="517" hits="1" branch="False" />
+                <line number="518" hits="2" branch="False" />
+                <line number="519" hits="1" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.Collections.Generic.IEnumerable`1&lt;SoftVerify.Logging.BaseConsoleLog&gt;,System.IO.TextWriter)" line-rate="1" branch-rate="0.75" complexity="4">
+            <method name=".ctor" signature="(System.Collections.Generic.IEnumerable`1&lt;SoftVerify.Logging.BaseConsoleLog&gt;,System.IO.TextWriter)" line-rate="1" branch-rate="1" complexity="4">
               <lines>
-                <line number="8" hits="258" branch="False" />
-                <line number="10" hits="258" branch="False" />
-                <line number="12" hits="258" branch="False" />
-                <line number="13" hits="258" branch="False" />
-                <line number="20" hits="258" branch="False" />
-                <line number="21" hits="258" branch="False" />
-                <line number="22" hits="258" branch="True" condition-coverage="50% (1/2)">
+                <line number="8" hits="272" branch="False" />
+                <line number="10" hits="272" branch="False" />
+                <line number="12" hits="272" branch="False" />
+                <line number="13" hits="272" branch="False" />
+                <line number="20" hits="272" branch="False" />
+                <line number="21" hits="272" branch="False" />
+                <line number="22" hits="272" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="59" type="jump" coverage="50%" />
+                    <condition number="59" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="23" hits="258" branch="True" condition-coverage="100% (2/2)">
+                <line number="23" hits="272" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="82" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="24" hits="258" branch="False" />
+                <line number="24" hits="272" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="32" hits="232" branch="False" />
-            <line number="33" hits="232" branch="False" />
-            <line number="34" hits="232" branch="False" />
-            <line number="35" hits="232" branch="False" />
-            <line number="37" hits="232" branch="False" />
+            <line number="32" hits="249" branch="False" />
+            <line number="33" hits="249" branch="False" />
+            <line number="34" hits="249" branch="False" />
+            <line number="35" hits="249" branch="False" />
+            <line number="37" hits="249" branch="False" />
             <line number="45" hits="1" branch="False" />
             <line number="46" hits="1" branch="False" />
             <line number="47" hits="1" branch="False" />
-            <line number="54" hits="3" branch="False" />
-            <line number="55" hits="3" branch="True" condition-coverage="50% (1/2)">
+            <line number="54" hits="5" branch="False" />
+            <line number="55" hits="5" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="9" type="jump" coverage="50%" />
+                <condition number="9" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="56" hits="0" branch="False" />
-            <line number="57" hits="0" branch="False" />
+            <line number="56" hits="2" branch="False" />
+            <line number="57" hits="2" branch="False" />
             <line number="60" hits="3" branch="False" />
             <line number="61" hits="3" branch="False" />
             <line number="62" hits="3" branch="False" />
             <line number="63" hits="3" branch="False" />
-            <line number="64" hits="3" branch="False" />
+            <line number="64" hits="5" branch="False" />
             <line number="71" hits="2" branch="False" />
             <line number="72" hits="2" branch="False" />
             <line number="73" hits="2" branch="False" />
@@ -923,32 +923,32 @@
             <line number="85" hits="1" branch="False" />
             <line number="86" hits="1" branch="False" />
             <line number="87" hits="1" branch="False" />
-            <line number="94" hits="0" branch="False" />
-            <line number="95" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="94" hits="2" branch="False" />
+            <line number="95" hits="2" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="4" type="jump" coverage="0%" />
+                <condition number="4" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="96" hits="0" branch="False" />
-            <line number="97" hits="0" branch="False" />
-            <line number="98" hits="0" branch="False" />
-            <line number="99" hits="0" branch="False" />
-            <line number="100" hits="0" branch="False" />
-            <line number="101" hits="0" branch="False" />
-            <line number="102" hits="0" branch="False" />
-            <line number="173" hits="0" branch="False" />
-            <line number="174" hits="0" branch="False" />
-            <line number="175" hits="0" branch="False" />
+            <line number="96" hits="1" branch="False" />
+            <line number="97" hits="1" branch="False" />
+            <line number="98" hits="1" branch="False" />
+            <line number="99" hits="1" branch="False" />
+            <line number="100" hits="1" branch="False" />
+            <line number="101" hits="1" branch="False" />
+            <line number="102" hits="2" branch="False" />
+            <line number="173" hits="1" branch="False" />
+            <line number="174" hits="1" branch="False" />
+            <line number="175" hits="1" branch="False" />
             <line number="180" hits="5" branch="False" />
-            <line number="185" hits="281" branch="False" />
-            <line number="190" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="185" hits="297" branch="False" />
+            <line number="190" hits="2" branch="True" condition-coverage="50% (1/2)">
               <conditions>
-                <condition number="6" type="jump" coverage="0%" />
+                <condition number="6" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="195" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="195" hits="4" branch="True" condition-coverage="50% (1/2)">
               <conditions>
-                <condition number="6" type="jump" coverage="0%" />
+                <condition number="6" type="jump" coverage="50%" />
               </conditions>
             </line>
             <line number="202" hits="11" branch="False" />
@@ -980,126 +980,126 @@
             <line number="225" hits="3" branch="False" />
             <line number="226" hits="3" branch="False" />
             <line number="228" hits="6" branch="False" />
-            <line number="231" hits="849" branch="False" />
-            <line number="232" hits="849" branch="False" />
-            <line number="233" hits="849" branch="False" />
-            <line number="234" hits="849" branch="False" />
-            <line number="235" hits="849" branch="False" />
-            <line number="236" hits="849" branch="False" />
+            <line number="231" hits="882" branch="False" />
+            <line number="232" hits="882" branch="False" />
+            <line number="233" hits="882" branch="False" />
+            <line number="234" hits="882" branch="False" />
+            <line number="235" hits="882" branch="False" />
+            <line number="236" hits="882" branch="False" />
             <line number="243" hits="8" branch="False" />
-            <line number="251" hits="8" branch="False" />
+            <line number="251" hits="13" branch="False" />
             <line number="259" hits="4" branch="False" />
-            <line number="268" hits="592" branch="False" />
-            <line number="269" hits="592" branch="True" condition-coverage="100% (2/2)">
+            <line number="268" hits="595" branch="False" />
+            <line number="269" hits="595" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="4" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="270" hits="504" branch="False" />
-            <line number="271" hits="504" branch="False" />
-            <line number="272" hits="504" branch="False" />
-            <line number="273" hits="592" branch="False" />
-            <line number="274" hits="592" branch="False" />
-            <line number="275" hits="592" branch="False" />
-            <line number="276" hits="592" branch="False" />
-            <line number="277" hits="592" branch="False" />
-            <line number="285" hits="198" branch="False" />
-            <line number="286" hits="198" branch="True" condition-coverage="50% (1/2)">
+            <line number="270" hits="506" branch="False" />
+            <line number="271" hits="506" branch="False" />
+            <line number="272" hits="506" branch="False" />
+            <line number="273" hits="595" branch="False" />
+            <line number="274" hits="595" branch="False" />
+            <line number="275" hits="595" branch="False" />
+            <line number="276" hits="595" branch="False" />
+            <line number="277" hits="595" branch="False" />
+            <line number="285" hits="221" branch="False" />
+            <line number="286" hits="221" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="4" type="jump" coverage="50%" />
+                <condition number="4" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="287" hits="0" branch="False" />
-            <line number="288" hits="0" branch="False" />
-            <line number="289" hits="0" branch="False" />
-            <line number="290" hits="198" branch="False" />
-            <line number="291" hits="198" branch="False" />
-            <line number="292" hits="198" branch="False" />
-            <line number="293" hits="198" branch="False" />
-            <line number="294" hits="198" branch="False" />
-            <line number="301" hits="504" branch="False" />
-            <line number="302" hits="504" branch="False" />
-            <line number="303" hits="504" branch="False" />
-            <line number="304" hits="504" branch="False" />
-            <line number="305" hits="504" branch="False" />
-            <line number="306" hits="504" branch="False" />
-            <line number="307" hits="504" branch="False" />
+            <line number="287" hits="1" branch="False" />
+            <line number="288" hits="1" branch="False" />
+            <line number="289" hits="1" branch="False" />
+            <line number="290" hits="221" branch="False" />
+            <line number="291" hits="221" branch="False" />
+            <line number="292" hits="221" branch="False" />
+            <line number="293" hits="221" branch="False" />
+            <line number="294" hits="221" branch="False" />
+            <line number="301" hits="506" branch="False" />
+            <line number="302" hits="506" branch="False" />
+            <line number="303" hits="506" branch="False" />
+            <line number="304" hits="506" branch="False" />
+            <line number="305" hits="506" branch="False" />
+            <line number="306" hits="506" branch="False" />
+            <line number="307" hits="506" branch="False" />
             <line number="314" hits="1" branch="False" />
             <line number="315" hits="1" branch="False" />
             <line number="316" hits="1" branch="False" />
             <line number="317" hits="1" branch="False" />
             <line number="318" hits="1" branch="False" />
             <line number="319" hits="1" branch="False" />
-            <line number="328" hits="106" branch="False" />
-            <line number="329" hits="106" branch="True" condition-coverage="50% (1/2)">
+            <line number="328" hits="116" branch="False" />
+            <line number="329" hits="116" branch="True" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="2" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="330" hits="106" branch="False" />
-            <line number="331" hits="106" branch="False" />
-            <line number="332" hits="106" branch="False" />
-            <line number="333" hits="106" branch="True" condition-coverage="75% (3/4)">
+            <line number="330" hits="116" branch="False" />
+            <line number="331" hits="116" branch="False" />
+            <line number="332" hits="116" branch="False" />
+            <line number="333" hits="116" branch="True" condition-coverage="75% (3/4)">
               <conditions>
                 <condition number="57" type="jump" coverage="50%" />
                 <condition number="71" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="334" hits="87" branch="False" />
-            <line number="335" hits="87" branch="False" />
-            <line number="336" hits="87" branch="False" />
-            <line number="337" hits="106" branch="False" />
-            <line number="347" hits="79" branch="False" />
-            <line number="348" hits="79" branch="True" condition-coverage="50% (1/2)">
+            <line number="334" hits="97" branch="False" />
+            <line number="335" hits="97" branch="False" />
+            <line number="336" hits="97" branch="False" />
+            <line number="337" hits="116" branch="False" />
+            <line number="347" hits="82" branch="False" />
+            <line number="348" hits="82" branch="True" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="2" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="349" hits="79" branch="False" />
-            <line number="350" hits="79" branch="False" />
-            <line number="351" hits="79" branch="False" />
-            <line number="352" hits="79" branch="True" condition-coverage="75% (3/4)">
+            <line number="349" hits="82" branch="False" />
+            <line number="350" hits="82" branch="False" />
+            <line number="351" hits="82" branch="False" />
+            <line number="352" hits="82" branch="True" condition-coverage="75% (3/4)">
               <conditions>
                 <condition number="62" type="jump" coverage="50%" />
                 <condition number="76" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="353" hits="71" branch="False" />
-            <line number="354" hits="71" branch="False" />
-            <line number="355" hits="71" branch="False" />
-            <line number="357" hits="79" branch="True" condition-coverage="100% (2/2)">
+            <line number="353" hits="74" branch="False" />
+            <line number="354" hits="74" branch="False" />
+            <line number="355" hits="74" branch="False" />
+            <line number="357" hits="82" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="92" type="jump" coverage="100%" />
               </conditions>
             </line>
             <line number="358" hits="4" branch="False" />
             <line number="359" hits="4" branch="False" />
-            <line number="361" hits="75" branch="False" />
-            <line number="370" hits="0" branch="False" />
-            <line number="371" hits="0" branch="False" />
-            <line number="372" hits="0" branch="False" />
-            <line number="373" hits="0" branch="False" />
-            <line number="375" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="361" hits="78" branch="False" />
+            <line number="370" hits="1" branch="False" />
+            <line number="371" hits="1" branch="False" />
+            <line number="372" hits="1" branch="False" />
+            <line number="373" hits="1" branch="False" />
+            <line number="375" hits="1" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="44" type="jump" coverage="0%" />
+                <condition number="44" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="376" hits="0" branch="False" />
-            <line number="377" hits="0" branch="False" />
-            <line number="378" hits="0" branch="False" />
-            <line number="379" hits="0" branch="False" />
-            <line number="380" hits="0" branch="False" />
-            <line number="382" hits="0" branch="False" />
-            <line number="384" hits="0" branch="False" />
-            <line number="386" hits="0" branch="False" />
-            <line number="387" hits="0" branch="False" />
-            <line number="394" hits="0" branch="False" />
-            <line number="395" hits="0" branch="False" />
-            <line number="396" hits="0" branch="False" />
-            <line number="397" hits="0" branch="False" />
-            <line number="399" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="376" hits="1" branch="False" />
+            <line number="377" hits="1" branch="False" />
+            <line number="378" hits="1" branch="False" />
+            <line number="379" hits="1" branch="False" />
+            <line number="380" hits="1" branch="False" />
+            <line number="382" hits="1" branch="False" />
+            <line number="384" hits="1" branch="False" />
+            <line number="386" hits="1" branch="False" />
+            <line number="387" hits="1" branch="False" />
+            <line number="394" hits="1" branch="False" />
+            <line number="395" hits="1" branch="False" />
+            <line number="396" hits="1" branch="False" />
+            <line number="397" hits="1" branch="False" />
+            <line number="399" hits="1" branch="True" condition-coverage="50% (1/2)">
               <conditions>
-                <condition number="44" type="jump" coverage="0%" />
+                <condition number="44" type="jump" coverage="50%" />
               </conditions>
             </line>
             <line number="400" hits="0" branch="False" />
@@ -1107,10 +1107,10 @@
             <line number="402" hits="0" branch="False" />
             <line number="403" hits="0" branch="False" />
             <line number="404" hits="0" branch="False" />
-            <line number="406" hits="0" branch="False" />
-            <line number="408" hits="0" branch="False" />
-            <line number="409" hits="0" branch="False" />
-            <line number="410" hits="0" branch="False" />
+            <line number="406" hits="1" branch="False" />
+            <line number="408" hits="1" branch="False" />
+            <line number="409" hits="1" branch="False" />
+            <line number="410" hits="1" branch="False" />
             <line number="417" hits="1" branch="False" />
             <line number="418" hits="1" branch="False" />
             <line number="419" hits="1" branch="False" />
@@ -1130,213 +1130,213 @@
             <line number="431" hits="1" branch="False" />
             <line number="432" hits="1" branch="False" />
             <line number="433" hits="1" branch="False" />
-            <line number="440" hits="0" branch="False" />
-            <line number="441" hits="0" branch="False" />
-            <line number="442" hits="0" branch="False" />
-            <line number="443" hits="0" branch="False" />
-            <line number="444" hits="0" branch="False" />
-            <line number="445" hits="0" branch="False" />
-            <line number="447" hits="0" branch="False" />
-            <line number="448" hits="0" branch="False" />
-            <line number="449" hits="0" branch="False" />
-            <line number="456" hits="0" branch="False" />
-            <line number="457" hits="0" branch="False" />
-            <line number="458" hits="0" branch="False" />
-            <line number="459" hits="0" branch="False" />
-            <line number="460" hits="0" branch="False" />
-            <line number="461" hits="0" branch="False" />
-            <line number="463" hits="0" branch="False" />
-            <line number="464" hits="0" branch="False" />
-            <line number="465" hits="0" branch="False" />
-            <line number="471" hits="0" branch="False" />
-            <line number="477" hits="0" branch="False" />
-            <line number="478" hits="0" branch="False" />
-            <line number="479" hits="0" branch="False" />
-            <line number="481" hits="0" branch="False" />
-            <line number="482" hits="0" branch="False" />
-            <line number="483" hits="0" branch="False" />
-            <line number="484" hits="0" branch="False" />
-            <line number="485" hits="0" branch="False" />
-            <line number="486" hits="0" branch="False" />
-            <line number="487" hits="0" branch="False" />
-            <line number="488" hits="0" branch="False" />
-            <line number="489" hits="0" branch="False" />
-            <line number="490" hits="0" branch="False" />
-            <line number="491" hits="0" branch="False" />
-            <line number="492" hits="0" branch="True" condition-coverage="0% (0/4)">
+            <line number="440" hits="1" branch="False" />
+            <line number="441" hits="1" branch="False" />
+            <line number="442" hits="1" branch="False" />
+            <line number="443" hits="1" branch="False" />
+            <line number="444" hits="1" branch="False" />
+            <line number="445" hits="1" branch="False" />
+            <line number="447" hits="1" branch="False" />
+            <line number="448" hits="1" branch="False" />
+            <line number="449" hits="1" branch="False" />
+            <line number="456" hits="1" branch="False" />
+            <line number="457" hits="1" branch="False" />
+            <line number="458" hits="1" branch="False" />
+            <line number="459" hits="1" branch="False" />
+            <line number="460" hits="1" branch="False" />
+            <line number="461" hits="1" branch="False" />
+            <line number="463" hits="1" branch="False" />
+            <line number="464" hits="1" branch="False" />
+            <line number="465" hits="1" branch="False" />
+            <line number="471" hits="7" branch="False" />
+            <line number="477" hits="1" branch="False" />
+            <line number="478" hits="1" branch="False" />
+            <line number="479" hits="1" branch="False" />
+            <line number="481" hits="1" branch="False" />
+            <line number="482" hits="2" branch="False" />
+            <line number="483" hits="1" branch="False" />
+            <line number="484" hits="1" branch="False" />
+            <line number="485" hits="1" branch="False" />
+            <line number="486" hits="1" branch="False" />
+            <line number="487" hits="1" branch="False" />
+            <line number="488" hits="1" branch="False" />
+            <line number="489" hits="1" branch="False" />
+            <line number="490" hits="1" branch="False" />
+            <line number="491" hits="1" branch="False" />
+            <line number="492" hits="1" branch="True" condition-coverage="50% (2/4)">
               <conditions>
-                <condition number="71" type="jump" coverage="0%" />
-                <condition number="83" type="jump" coverage="0%" />
+                <condition number="71" type="jump" coverage="50%" />
+                <condition number="83" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="493" hits="0" branch="False" />
-            <line number="494" hits="0" branch="False" />
-            <line number="495" hits="0" branch="False" />
-            <line number="501" hits="0" branch="False" />
-            <line number="502" hits="0" branch="False" />
-            <line number="503" hits="0" branch="False" />
-            <line number="505" hits="0" branch="False" />
-            <line number="506" hits="0" branch="False" />
-            <line number="507" hits="0" branch="False" />
-            <line number="508" hits="0" branch="False" />
-            <line number="509" hits="0" branch="False" />
-            <line number="510" hits="0" branch="False" />
-            <line number="511" hits="0" branch="False" />
-            <line number="512" hits="0" branch="False" />
-            <line number="513" hits="0" branch="False" />
-            <line number="514" hits="0" branch="False" />
-            <line number="515" hits="0" branch="False" />
-            <line number="516" hits="0" branch="True" condition-coverage="0% (0/4)">
+            <line number="493" hits="1" branch="False" />
+            <line number="494" hits="2" branch="False" />
+            <line number="495" hits="1" branch="False" />
+            <line number="501" hits="1" branch="False" />
+            <line number="502" hits="1" branch="False" />
+            <line number="503" hits="1" branch="False" />
+            <line number="505" hits="1" branch="False" />
+            <line number="506" hits="2" branch="False" />
+            <line number="507" hits="1" branch="False" />
+            <line number="508" hits="1" branch="False" />
+            <line number="509" hits="1" branch="False" />
+            <line number="510" hits="1" branch="False" />
+            <line number="511" hits="1" branch="False" />
+            <line number="512" hits="1" branch="False" />
+            <line number="513" hits="1" branch="False" />
+            <line number="514" hits="1" branch="False" />
+            <line number="515" hits="1" branch="False" />
+            <line number="516" hits="1" branch="True" condition-coverage="50% (2/4)">
               <conditions>
-                <condition number="90" type="jump" coverage="0%" />
-                <condition number="102" type="jump" coverage="0%" />
+                <condition number="90" type="jump" coverage="50%" />
+                <condition number="102" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="517" hits="0" branch="False" />
-            <line number="518" hits="0" branch="False" />
-            <line number="519" hits="0" branch="False" />
-            <line number="8" hits="258" branch="False" />
-            <line number="10" hits="258" branch="False" />
-            <line number="12" hits="258" branch="False" />
-            <line number="13" hits="258" branch="False" />
-            <line number="20" hits="258" branch="False" />
-            <line number="21" hits="258" branch="False" />
-            <line number="22" hits="258" branch="True" condition-coverage="50% (1/2)">
+            <line number="517" hits="1" branch="False" />
+            <line number="518" hits="2" branch="False" />
+            <line number="519" hits="1" branch="False" />
+            <line number="8" hits="272" branch="False" />
+            <line number="10" hits="272" branch="False" />
+            <line number="12" hits="272" branch="False" />
+            <line number="13" hits="272" branch="False" />
+            <line number="20" hits="272" branch="False" />
+            <line number="21" hits="272" branch="False" />
+            <line number="22" hits="272" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="59" type="jump" coverage="50%" />
+                <condition number="59" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="23" hits="258" branch="True" condition-coverage="100% (2/2)">
+            <line number="23" hits="272" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="82" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="24" hits="258" branch="False" />
+            <line number="24" hits="272" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Logging.BaseLog/&lt;DisposeBaseLogAsync&gt;d__14" filename="Logging\BaseLog.cs" line-rate="0" branch-rate="0" complexity="2">
+        <class name="SoftVerify.Logging.BaseLog/&lt;DisposeBaseLogAsync&gt;d__14" filename="Logging\BaseLog.cs" line-rate="1" branch-rate="1" complexity="2">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
+            <method name="MoveNext" signature="()" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="109" hits="0" branch="False" />
-                <line number="110" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="109" hits="2" branch="False" />
+                <line number="110" hits="2" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="23" type="jump" coverage="0%" />
+                    <condition number="23" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="111" hits="0" branch="False" />
-                <line number="112" hits="0" branch="False" />
-                <line number="113" hits="0" branch="False" />
-                <line number="114" hits="0" branch="False" />
-                <line number="115" hits="0" branch="False" />
-                <line number="116" hits="0" branch="False" />
-                <line number="117" hits="0" branch="False" />
+                <line number="111" hits="1" branch="False" />
+                <line number="112" hits="1" branch="False" />
+                <line number="113" hits="1" branch="False" />
+                <line number="114" hits="1" branch="False" />
+                <line number="115" hits="1" branch="False" />
+                <line number="116" hits="1" branch="False" />
+                <line number="117" hits="2" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="109" hits="0" branch="False" />
-            <line number="110" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="109" hits="2" branch="False" />
+            <line number="110" hits="2" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="23" type="jump" coverage="0%" />
+                <condition number="23" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="111" hits="0" branch="False" />
-            <line number="112" hits="0" branch="False" />
-            <line number="113" hits="0" branch="False" />
-            <line number="114" hits="0" branch="False" />
-            <line number="115" hits="0" branch="False" />
-            <line number="116" hits="0" branch="False" />
-            <line number="117" hits="0" branch="False" />
+            <line number="111" hits="1" branch="False" />
+            <line number="112" hits="1" branch="False" />
+            <line number="113" hits="1" branch="False" />
+            <line number="114" hits="1" branch="False" />
+            <line number="115" hits="1" branch="False" />
+            <line number="116" hits="1" branch="False" />
+            <line number="117" hits="2" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Logging.BaseLog/&lt;GenerateBaseLogOutputAsync&gt;d__15" filename="Logging\BaseLog.cs" line-rate="0" branch-rate="0" complexity="2">
+        <class name="SoftVerify.Logging.BaseLog/&lt;GenerateBaseLogOutputAsync&gt;d__15" filename="Logging\BaseLog.cs" line-rate="1" branch-rate="0.5" complexity="2">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
+            <method name="MoveNext" signature="()" line-rate="1" branch-rate="0.5" complexity="2">
               <lines>
-                <line number="123" hits="0" branch="False" />
-                <line number="124" hits="0" branch="False" />
-                <line number="125" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="123" hits="2" branch="False" />
+                <line number="124" hits="2" branch="False" />
+                <line number="125" hits="2" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
-                    <condition number="46" type="jump" coverage="0%" />
+                    <condition number="46" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="126" hits="0" branch="False" />
-                <line number="127" hits="0" branch="False" />
-                <line number="128" hits="0" branch="False" />
-                <line number="133" hits="0" branch="False" />
-                <line number="134" hits="0" branch="False" />
-                <line number="135" hits="0" branch="False" />
-                <line number="137" hits="0" branch="False" />
-                <line number="138" hits="0" branch="False" />
+                <line number="126" hits="2" branch="False" />
+                <line number="127" hits="2" branch="False" />
+                <line number="128" hits="2" branch="False" />
+                <line number="133" hits="2" branch="False" />
+                <line number="134" hits="2" branch="False" />
+                <line number="135" hits="2" branch="False" />
+                <line number="137" hits="2" branch="False" />
+                <line number="138" hits="2" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="123" hits="0" branch="False" />
-            <line number="124" hits="0" branch="False" />
-            <line number="125" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="123" hits="2" branch="False" />
+            <line number="124" hits="2" branch="False" />
+            <line number="125" hits="2" branch="True" condition-coverage="50% (1/2)">
               <conditions>
-                <condition number="46" type="jump" coverage="0%" />
+                <condition number="46" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="126" hits="0" branch="False" />
-            <line number="127" hits="0" branch="False" />
-            <line number="128" hits="0" branch="False" />
-            <line number="133" hits="0" branch="False" />
-            <line number="134" hits="0" branch="False" />
-            <line number="135" hits="0" branch="False" />
-            <line number="137" hits="0" branch="False" />
-            <line number="138" hits="0" branch="False" />
+            <line number="126" hits="2" branch="False" />
+            <line number="127" hits="2" branch="False" />
+            <line number="128" hits="2" branch="False" />
+            <line number="133" hits="2" branch="False" />
+            <line number="134" hits="2" branch="False" />
+            <line number="135" hits="2" branch="False" />
+            <line number="137" hits="2" branch="False" />
+            <line number="138" hits="2" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Logging.BaseLog/&lt;WriteFileWithRetryAsync&gt;d__16" filename="Logging\BaseLog.cs" line-rate="0" branch-rate="0" complexity="2">
+        <class name="SoftVerify.Logging.BaseLog/&lt;WriteFileWithRetryAsync&gt;d__16" filename="Logging\BaseLog.cs" line-rate="0.5832999999999999" branch-rate="0.5" complexity="2">
           <methods>
-            <method name="MoveNext" signature="()" line-rate="0" branch-rate="0" complexity="2">
+            <method name="MoveNext" signature="()" line-rate="0.5832999999999999" branch-rate="0.5" complexity="2">
               <lines>
-                <line number="148" hits="0" branch="False" />
-                <line number="149" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="148" hits="2" branch="False" />
+                <line number="149" hits="4" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
-                    <condition number="410" type="jump" coverage="0%" />
+                    <condition number="410" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="150" hits="0" branch="False" />
-                <line number="152" hits="0" branch="False" />
-                <line number="153" hits="0" branch="False" />
-                <line number="154" hits="0" branch="False" />
+                <line number="150" hits="2" branch="False" />
+                <line number="152" hits="2" branch="False" />
+                <line number="153" hits="2" branch="False" />
+                <line number="154" hits="2" branch="False" />
                 <line number="155" hits="0" branch="False" />
                 <line number="156" hits="0" branch="False" />
                 <line number="161" hits="0" branch="False" />
                 <line number="162" hits="0" branch="False" />
                 <line number="163" hits="0" branch="False" />
-                <line number="164" hits="0" branch="False" />
+                <line number="164" hits="2" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="148" hits="0" branch="False" />
-            <line number="149" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="148" hits="2" branch="False" />
+            <line number="149" hits="4" branch="True" condition-coverage="50% (1/2)">
               <conditions>
-                <condition number="410" type="jump" coverage="0%" />
+                <condition number="410" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="150" hits="0" branch="False" />
-            <line number="152" hits="0" branch="False" />
-            <line number="153" hits="0" branch="False" />
-            <line number="154" hits="0" branch="False" />
+            <line number="150" hits="2" branch="False" />
+            <line number="152" hits="2" branch="False" />
+            <line number="153" hits="2" branch="False" />
+            <line number="154" hits="2" branch="False" />
             <line number="155" hits="0" branch="False" />
             <line number="156" hits="0" branch="False" />
             <line number="161" hits="0" branch="False" />
             <line number="162" hits="0" branch="False" />
             <line number="163" hits="0" branch="False" />
-            <line number="164" hits="0" branch="False" />
+            <line number="164" hits="2" branch="False" />
           </lines>
         </class>
         <class name="SoftVerify.Logging.TestLogs" filename="Logging\TestLogs.cs" line-rate="0.6428" branch-rate="0.5" complexity="9">
           <methods>
             <method name="get_Log" signature="()" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="15" hits="229" branch="True" condition-coverage="100% (2/2)">
+                <line number="15" hits="242" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="13" type="jump" coverage="100%" />
                   </conditions>
@@ -1386,7 +1386,7 @@
             </method>
           </methods>
           <lines>
-            <line number="15" hits="229" branch="True" condition-coverage="100% (2/2)">
+            <line number="15" hits="242" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="13" type="jump" coverage="100%" />
               </conditions>
@@ -1526,139 +1526,139 @@
             <line number="37" hits="24" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Extensions.StringExtensions" filename="Extensions\StringExtensions.cs" line-rate="0" branch-rate="0" complexity="3">
+        <class name="SoftVerify.Extensions.StringExtensions" filename="Extensions\StringExtensions.cs" line-rate="1" branch-rate="1" complexity="3">
           <methods>
-            <method name="IsNullOrEmpty" signature="(System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="IsNullOrEmpty" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="15" hits="0" branch="False" />
-                <line number="16" hits="0" branch="False" />
+                <line number="15" hits="6" branch="False" />
+                <line number="16" hits="6" branch="False" />
               </lines>
             </method>
-            <method name="HasValue" signature="(System.String,System.String,System.StringComparison)" line-rate="0" branch-rate="0" complexity="2">
+            <method name="HasValue" signature="(System.String,System.String,System.StringComparison)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="28" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="28" hits="3" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="6" type="jump" coverage="0%" />
+                    <condition number="6" type="jump" coverage="100%" />
                   </conditions>
                 </line>
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="15" hits="0" branch="False" />
-            <line number="16" hits="0" branch="False" />
-            <line number="28" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="15" hits="6" branch="False" />
+            <line number="16" hits="6" branch="False" />
+            <line number="28" hits="3" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="6" type="jump" coverage="0%" />
+                <condition number="6" type="jump" coverage="100%" />
               </conditions>
             </line>
           </lines>
         </class>
-        <class name="SoftVerify.Exceptions.ErrorMessage" filename="Exceptions\ErrorMessage.cs" line-rate="0.4" branch-rate="0" complexity="6">
+        <class name="SoftVerify.Exceptions.ErrorMessage" filename="Exceptions\ErrorMessage.cs" line-rate="1" branch-rate="1" complexity="6">
           <methods>
             <method name="get_FailureReason" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="11" hits="90" branch="False" />
+                <line number="11" hits="102" branch="False" />
               </lines>
             </method>
             <method name="get_StackTrace" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="16" hits="1" branch="False" />
+                <line number="16" hits="10" branch="False" />
               </lines>
             </method>
-            <method name="ToString" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="ToString" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="54" hits="0" branch="False" />
-                <line number="55" hits="0" branch="False" />
-                <line number="56" hits="0" branch="False" />
-                <line number="57" hits="0" branch="False" />
-                <line number="58" hits="0" branch="False" />
-                <line number="59" hits="0" branch="False" />
-                <line number="60" hits="0" branch="False" />
+                <line number="54" hits="2" branch="False" />
+                <line number="55" hits="2" branch="False" />
+                <line number="56" hits="2" branch="False" />
+                <line number="57" hits="2" branch="False" />
+                <line number="58" hits="2" branch="False" />
+                <line number="59" hits="2" branch="False" />
+                <line number="60" hits="2" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.Exception)" line-rate="0" branch-rate="0" complexity="2">
+            <method name=".ctor" signature="(System.Exception)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="22" hits="0" branch="False" />
-                <line number="23" hits="0" branch="False" />
-                <line number="24" hits="0" branch="False" />
-                <line number="25" hits="0" branch="False" />
-                <line number="26" hits="0" branch="False" />
-                <line number="27" hits="0" branch="False" />
-                <line number="30" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="22" hits="3" branch="False" />
+                <line number="23" hits="3" branch="False" />
+                <line number="24" hits="3" branch="False" />
+                <line number="25" hits="3" branch="False" />
+                <line number="26" hits="3" branch="False" />
+                <line number="27" hits="3" branch="False" />
+                <line number="30" hits="3" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="48" type="jump" coverage="0%" />
+                    <condition number="48" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="31" hits="0" branch="False" />
+                <line number="31" hits="3" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="37" hits="80" branch="False" />
-                <line number="38" hits="80" branch="False" />
-                <line number="39" hits="80" branch="False" />
-                <line number="40" hits="80" branch="False" />
-                <line number="41" hits="80" branch="False" />
-                <line number="42" hits="80" branch="False" />
-                <line number="45" hits="80" branch="False" />
-                <line number="46" hits="80" branch="False" />
+                <line number="37" hits="87" branch="False" />
+                <line number="38" hits="87" branch="False" />
+                <line number="39" hits="87" branch="False" />
+                <line number="40" hits="87" branch="False" />
+                <line number="41" hits="87" branch="False" />
+                <line number="42" hits="87" branch="False" />
+                <line number="45" hits="87" branch="False" />
+                <line number="46" hits="87" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="11" hits="90" branch="False" />
-            <line number="16" hits="1" branch="False" />
-            <line number="54" hits="0" branch="False" />
-            <line number="55" hits="0" branch="False" />
-            <line number="56" hits="0" branch="False" />
-            <line number="57" hits="0" branch="False" />
-            <line number="58" hits="0" branch="False" />
-            <line number="59" hits="0" branch="False" />
-            <line number="60" hits="0" branch="False" />
-            <line number="22" hits="0" branch="False" />
-            <line number="23" hits="0" branch="False" />
-            <line number="24" hits="0" branch="False" />
-            <line number="25" hits="0" branch="False" />
-            <line number="26" hits="0" branch="False" />
-            <line number="27" hits="0" branch="False" />
-            <line number="30" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="11" hits="102" branch="False" />
+            <line number="16" hits="10" branch="False" />
+            <line number="54" hits="2" branch="False" />
+            <line number="55" hits="2" branch="False" />
+            <line number="56" hits="2" branch="False" />
+            <line number="57" hits="2" branch="False" />
+            <line number="58" hits="2" branch="False" />
+            <line number="59" hits="2" branch="False" />
+            <line number="60" hits="2" branch="False" />
+            <line number="22" hits="3" branch="False" />
+            <line number="23" hits="3" branch="False" />
+            <line number="24" hits="3" branch="False" />
+            <line number="25" hits="3" branch="False" />
+            <line number="26" hits="3" branch="False" />
+            <line number="27" hits="3" branch="False" />
+            <line number="30" hits="3" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="48" type="jump" coverage="0%" />
+                <condition number="48" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="31" hits="0" branch="False" />
-            <line number="37" hits="80" branch="False" />
-            <line number="38" hits="80" branch="False" />
-            <line number="39" hits="80" branch="False" />
-            <line number="40" hits="80" branch="False" />
-            <line number="41" hits="80" branch="False" />
-            <line number="42" hits="80" branch="False" />
-            <line number="45" hits="80" branch="False" />
-            <line number="46" hits="80" branch="False" />
+            <line number="31" hits="3" branch="False" />
+            <line number="37" hits="87" branch="False" />
+            <line number="38" hits="87" branch="False" />
+            <line number="39" hits="87" branch="False" />
+            <line number="40" hits="87" branch="False" />
+            <line number="41" hits="87" branch="False" />
+            <line number="42" hits="87" branch="False" />
+            <line number="45" hits="87" branch="False" />
+            <line number="46" hits="87" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Exceptions.InvalidEnumException" filename="Exceptions\InvalidEnumException.cs" line-rate="0" branch-rate="1" complexity="4">
+        <class name="SoftVerify.Exceptions.InvalidEnumException" filename="Exceptions\InvalidEnumException.cs" line-rate="0.75" branch-rate="1" complexity="4">
           <methods>
-            <method name=".ctor" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="12" hits="0" branch="False" />
-                <line number="13" hits="0" branch="False" />
-                <line number="14" hits="0" branch="False" />
+                <line number="12" hits="1" branch="False" />
+                <line number="13" hits="1" branch="False" />
+                <line number="14" hits="1" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="21" hits="0" branch="False" />
-                <line number="22" hits="0" branch="False" />
-                <line number="23" hits="0" branch="False" />
+                <line number="21" hits="1" branch="False" />
+                <line number="22" hits="1" branch="False" />
+                <line number="23" hits="1" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.String,System.Exception)" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="(System.String,System.Exception)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="31" hits="0" branch="False" />
-                <line number="32" hits="0" branch="False" />
-                <line number="33" hits="0" branch="False" />
+                <line number="31" hits="1" branch="False" />
+                <line number="32" hits="1" branch="False" />
+                <line number="33" hits="1" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)" line-rate="0" branch-rate="1" complexity="1">
@@ -1670,72 +1670,72 @@
             </method>
           </methods>
           <lines>
-            <line number="12" hits="0" branch="False" />
-            <line number="13" hits="0" branch="False" />
-            <line number="14" hits="0" branch="False" />
-            <line number="21" hits="0" branch="False" />
-            <line number="22" hits="0" branch="False" />
-            <line number="23" hits="0" branch="False" />
-            <line number="31" hits="0" branch="False" />
-            <line number="32" hits="0" branch="False" />
-            <line number="33" hits="0" branch="False" />
+            <line number="12" hits="1" branch="False" />
+            <line number="13" hits="1" branch="False" />
+            <line number="14" hits="1" branch="False" />
+            <line number="21" hits="1" branch="False" />
+            <line number="22" hits="1" branch="False" />
+            <line number="23" hits="1" branch="False" />
+            <line number="31" hits="1" branch="False" />
+            <line number="32" hits="1" branch="False" />
+            <line number="33" hits="1" branch="False" />
             <line number="43" hits="0" branch="False" />
             <line number="44" hits="0" branch="False" />
             <line number="46" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Exceptions.RetryLimitExceededException" filename="Exceptions\RetryLimitExceededException.cs" line-rate="0" branch-rate="0" complexity="5">
+        <class name="SoftVerify.Exceptions.RetryLimitExceededException" filename="Exceptions\RetryLimitExceededException.cs" line-rate="1" branch-rate="1" complexity="5">
           <methods>
-            <method name=".ctor" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="13" hits="0" branch="False" />
-                <line number="14" hits="0" branch="False" />
-                <line number="15" hits="0" branch="False" />
+                <line number="13" hits="1" branch="False" />
+                <line number="14" hits="1" branch="False" />
+                <line number="15" hits="1" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="21" hits="0" branch="False" />
-                <line number="22" hits="0" branch="False" />
-                <line number="23" hits="0" branch="False" />
+                <line number="21" hits="2" branch="False" />
+                <line number="22" hits="2" branch="False" />
+                <line number="23" hits="2" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.Exception)" line-rate="0" branch-rate="0" complexity="2">
+            <method name=".ctor" signature="(System.Exception)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="30" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="30" hits="2" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="2" type="jump" coverage="0%" />
+                    <condition number="2" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="31" hits="0" branch="False" />
-                <line number="32" hits="0" branch="False" />
+                <line number="31" hits="2" branch="False" />
+                <line number="32" hits="2" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.String,System.Exception)" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="(System.String,System.Exception)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="39" hits="0" branch="False" />
-                <line number="40" hits="0" branch="False" />
-                <line number="41" hits="0" branch="False" />
+                <line number="39" hits="1" branch="False" />
+                <line number="40" hits="1" branch="False" />
+                <line number="41" hits="1" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="13" hits="0" branch="False" />
-            <line number="14" hits="0" branch="False" />
-            <line number="15" hits="0" branch="False" />
-            <line number="21" hits="0" branch="False" />
-            <line number="22" hits="0" branch="False" />
-            <line number="23" hits="0" branch="False" />
-            <line number="30" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="13" hits="1" branch="False" />
+            <line number="14" hits="1" branch="False" />
+            <line number="15" hits="1" branch="False" />
+            <line number="21" hits="2" branch="False" />
+            <line number="22" hits="2" branch="False" />
+            <line number="23" hits="2" branch="False" />
+            <line number="30" hits="2" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="2" type="jump" coverage="0%" />
+                <condition number="2" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="31" hits="0" branch="False" />
-            <line number="32" hits="0" branch="False" />
-            <line number="39" hits="0" branch="False" />
-            <line number="40" hits="0" branch="False" />
-            <line number="41" hits="0" branch="False" />
+            <line number="31" hits="2" branch="False" />
+            <line number="32" hits="2" branch="False" />
+            <line number="39" hits="1" branch="False" />
+            <line number="40" hits="1" branch="False" />
+            <line number="41" hits="1" branch="False" />
           </lines>
         </class>
         <class name="SoftVerify.Exceptions.SoftAssertionException" filename="Exceptions\SoftAssertionException.cs" line-rate="1" branch-rate="0.6666" complexity="8">
@@ -1810,68 +1810,68 @@
             <line number="17" hits="7" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.Exceptions.TestException" filename="Exceptions\TestException.cs" line-rate="0" branch-rate="0" complexity="4">
+        <class name="SoftVerify.Exceptions.TestException" filename="Exceptions\TestException.cs" line-rate="1" branch-rate="1" complexity="4">
           <methods>
-            <method name="FormatMessage" signature="(System.String)" line-rate="0" branch-rate="0" complexity="2">
+            <method name="FormatMessage" signature="(System.String)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="39" hits="0" branch="False" />
-                <line number="40" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="39" hits="4" branch="False" />
+                <line number="40" hits="4" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="9" type="jump" coverage="0%" />
+                    <condition number="9" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="41" hits="0" branch="False" />
-                <line number="42" hits="0" branch="False" />
-                <line number="45" hits="0" branch="False" />
-                <line number="46" hits="0" branch="False" />
-                <line number="47" hits="0" branch="False" />
-                <line number="48" hits="0" branch="False" />
-                <line number="49" hits="0" branch="False" />
-                <line number="50" hits="0" branch="False" />
-                <line number="51" hits="0" branch="False" />
-                <line number="52" hits="0" branch="False" />
-                <line number="53" hits="0" branch="False" />
+                <line number="41" hits="2" branch="False" />
+                <line number="42" hits="2" branch="False" />
+                <line number="45" hits="2" branch="False" />
+                <line number="46" hits="2" branch="False" />
+                <line number="47" hits="2" branch="False" />
+                <line number="48" hits="2" branch="False" />
+                <line number="49" hits="2" branch="False" />
+                <line number="50" hits="2" branch="False" />
+                <line number="51" hits="2" branch="False" />
+                <line number="52" hits="2" branch="False" />
+                <line number="53" hits="4" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="17" hits="0" branch="False" />
-                <line number="18" hits="0" branch="False" />
-                <line number="19" hits="0" branch="False" />
+                <line number="17" hits="3" branch="False" />
+                <line number="18" hits="3" branch="False" />
+                <line number="19" hits="3" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.String,System.Exception)" line-rate="0" branch-rate="1" complexity="1">
+            <method name=".ctor" signature="(System.String,System.Exception)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="28" hits="0" branch="False" />
-                <line number="29" hits="0" branch="False" />
-                <line number="30" hits="0" branch="False" />
+                <line number="28" hits="1" branch="False" />
+                <line number="29" hits="1" branch="False" />
+                <line number="30" hits="1" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="39" hits="0" branch="False" />
-            <line number="40" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="39" hits="4" branch="False" />
+            <line number="40" hits="4" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="9" type="jump" coverage="0%" />
+                <condition number="9" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="41" hits="0" branch="False" />
-            <line number="42" hits="0" branch="False" />
-            <line number="45" hits="0" branch="False" />
-            <line number="46" hits="0" branch="False" />
-            <line number="47" hits="0" branch="False" />
-            <line number="48" hits="0" branch="False" />
-            <line number="49" hits="0" branch="False" />
-            <line number="50" hits="0" branch="False" />
-            <line number="51" hits="0" branch="False" />
-            <line number="52" hits="0" branch="False" />
-            <line number="53" hits="0" branch="False" />
-            <line number="17" hits="0" branch="False" />
-            <line number="18" hits="0" branch="False" />
-            <line number="19" hits="0" branch="False" />
-            <line number="28" hits="0" branch="False" />
-            <line number="29" hits="0" branch="False" />
-            <line number="30" hits="0" branch="False" />
+            <line number="41" hits="2" branch="False" />
+            <line number="42" hits="2" branch="False" />
+            <line number="45" hits="2" branch="False" />
+            <line number="46" hits="2" branch="False" />
+            <line number="47" hits="2" branch="False" />
+            <line number="48" hits="2" branch="False" />
+            <line number="49" hits="2" branch="False" />
+            <line number="50" hits="2" branch="False" />
+            <line number="51" hits="2" branch="False" />
+            <line number="52" hits="2" branch="False" />
+            <line number="53" hits="4" branch="False" />
+            <line number="17" hits="3" branch="False" />
+            <line number="18" hits="3" branch="False" />
+            <line number="19" hits="3" branch="False" />
+            <line number="28" hits="1" branch="False" />
+            <line number="29" hits="1" branch="False" />
+            <line number="30" hits="1" branch="False" />
           </lines>
         </class>
         <class name="SoftVerify.AssertionsHelpers.AssertionsBool" filename="AssertionsHelpers\AssertionsBool.cs" line-rate="1" branch-rate="1" complexity="7">
@@ -2150,11 +2150,11 @@
             <line number="5" hits="12" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.AssertionsHelpers.AssertionsEnumerable`1" filename="AssertionsHelpers\AssertionsEnumerable.cs" line-rate="0.9365000000000001" branch-rate="0.675" complexity="43">
+        <class name="SoftVerify.AssertionsHelpers.AssertionsEnumerable`1" filename="AssertionsHelpers\AssertionsEnumerable.cs" line-rate="1" branch-rate="0.725" complexity="43">
           <methods>
             <method name="get_Logging" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="12" hits="39" branch="False" />
+                <line number="12" hits="43" branch="False" />
               </lines>
             </method>
             <method name="IsNull" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
@@ -2227,29 +2227,29 @@
             </method>
             <method name="Equals" signature="(System.Collections.Generic.IEnumerable`1&lt;T&gt;,System.String,System.Boolean,System.Collections.Generic.IEqualityComparer`1&lt;T&gt;)" line-rate="1" branch-rate="0.75" complexity="8">
               <lines>
-                <line number="48" hits="4" branch="False" />
-                <line number="49" hits="4" branch="False" />
-                <line number="50" hits="4" branch="True" condition-coverage="50% (1/2)">
+                <line number="48" hits="6" branch="False" />
+                <line number="49" hits="6" branch="False" />
+                <line number="50" hits="6" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="20" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="51" hits="4" branch="False" />
-                <line number="52" hits="4" branch="True" condition-coverage="100% (2/2)">
+                <line number="51" hits="6" branch="False" />
+                <line number="52" hits="6" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="42" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="53" hits="4" branch="True" condition-coverage="75% (3/4)">
+                <line number="53" hits="6" branch="True" condition-coverage="75% (3/4)">
                   <conditions>
                     <condition number="52" type="jump" coverage="50%" />
                     <condition number="55" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="54" hits="4" branch="False" />
-                <line number="55" hits="4" branch="False" />
-                <line number="56" hits="4" branch="False" />
-                <line number="57" hits="4" branch="False" />
+                <line number="54" hits="6" branch="False" />
+                <line number="55" hits="6" branch="False" />
+                <line number="56" hits="6" branch="False" />
+                <line number="57" hits="6" branch="False" />
               </lines>
             </method>
             <method name="AllSatisfy" signature="(System.Func`2&lt;T,System.Boolean&gt;,System.String)" line-rate="1" branch-rate="0.5" complexity="4">
@@ -2281,41 +2281,41 @@
                 <line number="72" hits="2" branch="False" />
               </lines>
             </method>
-            <method name="HaveSameElements" signature="(T[],T[],System.Collections.Generic.IEqualityComparer`1&lt;T&gt;)" line-rate="0.7333" branch-rate="0.6666" complexity="6">
+            <method name="HaveSameElements" signature="(T[],T[],System.Collections.Generic.IEqualityComparer`1&lt;T&gt;)" line-rate="1" branch-rate="1" complexity="6">
               <lines>
-                <line number="75" hits="1" branch="False" />
-                <line number="76" hits="1" branch="True" condition-coverage="50% (1/2)">
+                <line number="75" hits="3" branch="False" />
+                <line number="76" hits="3" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="27" type="jump" coverage="50%" />
+                    <condition number="27" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="77" hits="0" branch="False" />
-                <line number="78" hits="0" branch="False" />
-                <line number="81" hits="1" branch="False" />
-                <line number="82" hits="9" branch="True" condition-coverage="100% (2/2)">
+                <line number="77" hits="1" branch="False" />
+                <line number="78" hits="1" branch="False" />
+                <line number="81" hits="2" branch="False" />
+                <line number="82" hits="15" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="141" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="83" hits="3" branch="False" />
-                <line number="84" hits="7" branch="False" />
-                <line number="85" hits="3" branch="True" condition-coverage="50% (1/2)">
+                <line number="83" hits="5" branch="False" />
+                <line number="84" hits="11" branch="False" />
+                <line number="85" hits="5" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="112" type="jump" coverage="50%" />
+                    <condition number="112" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="86" hits="0" branch="False" />
-                <line number="87" hits="0" branch="False" />
-                <line number="90" hits="3" branch="False" />
-                <line number="91" hits="3" branch="False" />
+                <line number="86" hits="1" branch="False" />
+                <line number="87" hits="1" branch="False" />
+                <line number="90" hits="4" branch="False" />
+                <line number="91" hits="4" branch="False" />
                 <line number="93" hits="1" branch="False" />
-                <line number="94" hits="1" branch="False" />
+                <line number="94" hits="3" branch="False" />
               </lines>
             </method>
             <method name="Record" signature="(System.Boolean,System.String,System.String)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="97" hits="22" branch="False" />
-                <line number="98" hits="22" branch="True" condition-coverage="100% (2/2)">
+                <line number="97" hits="24" branch="False" />
+                <line number="98" hits="24" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="4" type="jump" coverage="100%" />
                   </conditions>
@@ -2323,21 +2323,21 @@
                 <line number="99" hits="14" branch="False" />
                 <line number="100" hits="14" branch="False" />
                 <line number="101" hits="14" branch="False" />
-                <line number="102" hits="8" branch="False" />
-                <line number="103" hits="8" branch="False" />
-                <line number="104" hits="8" branch="False" />
-                <line number="105" hits="22" branch="False" />
+                <line number="102" hits="10" branch="False" />
+                <line number="103" hits="10" branch="False" />
+                <line number="104" hits="10" branch="False" />
+                <line number="105" hits="24" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.Collections.Generic.IEnumerable`1&lt;T&gt;,SoftVerify.Logging.BaseLog,System.Boolean)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="7" hits="17" branch="False" />
-                <line number="9" hits="17" branch="False" />
+                <line number="7" hits="19" branch="False" />
+                <line number="9" hits="19" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="12" hits="39" branch="False" />
+            <line number="12" hits="43" branch="False" />
             <line number="15" hits="1" branch="False" />
             <line number="18" hits="3" branch="True" condition-coverage="100% (2/2)">
               <conditions>
@@ -2382,29 +2382,29 @@
             </line>
             <line number="43" hits="1" branch="False" />
             <line number="44" hits="1" branch="False" />
-            <line number="48" hits="4" branch="False" />
-            <line number="49" hits="4" branch="False" />
-            <line number="50" hits="4" branch="True" condition-coverage="50% (1/2)">
+            <line number="48" hits="6" branch="False" />
+            <line number="49" hits="6" branch="False" />
+            <line number="50" hits="6" branch="True" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="20" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="51" hits="4" branch="False" />
-            <line number="52" hits="4" branch="True" condition-coverage="100% (2/2)">
+            <line number="51" hits="6" branch="False" />
+            <line number="52" hits="6" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="42" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="53" hits="4" branch="True" condition-coverage="75% (3/4)">
+            <line number="53" hits="6" branch="True" condition-coverage="75% (3/4)">
               <conditions>
                 <condition number="52" type="jump" coverage="50%" />
                 <condition number="55" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="54" hits="4" branch="False" />
-            <line number="55" hits="4" branch="False" />
-            <line number="56" hits="4" branch="False" />
-            <line number="57" hits="4" branch="False" />
+            <line number="54" hits="6" branch="False" />
+            <line number="55" hits="6" branch="False" />
+            <line number="56" hits="6" branch="False" />
+            <line number="57" hits="6" branch="False" />
             <line number="61" hits="3" branch="False" />
             <line number="62" hits="3" branch="False" />
             <line number="63" hits="3" branch="True" condition-coverage="50% (1/2)">
@@ -2426,35 +2426,35 @@
               </conditions>
             </line>
             <line number="72" hits="2" branch="False" />
-            <line number="75" hits="1" branch="False" />
-            <line number="76" hits="1" branch="True" condition-coverage="50% (1/2)">
+            <line number="75" hits="3" branch="False" />
+            <line number="76" hits="3" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="27" type="jump" coverage="50%" />
+                <condition number="27" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="77" hits="0" branch="False" />
-            <line number="78" hits="0" branch="False" />
-            <line number="81" hits="1" branch="False" />
-            <line number="82" hits="9" branch="True" condition-coverage="100% (2/2)">
+            <line number="77" hits="1" branch="False" />
+            <line number="78" hits="1" branch="False" />
+            <line number="81" hits="2" branch="False" />
+            <line number="82" hits="15" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="141" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="83" hits="3" branch="False" />
-            <line number="84" hits="7" branch="False" />
-            <line number="85" hits="3" branch="True" condition-coverage="50% (1/2)">
+            <line number="83" hits="5" branch="False" />
+            <line number="84" hits="11" branch="False" />
+            <line number="85" hits="5" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="112" type="jump" coverage="50%" />
+                <condition number="112" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="86" hits="0" branch="False" />
-            <line number="87" hits="0" branch="False" />
-            <line number="90" hits="3" branch="False" />
-            <line number="91" hits="3" branch="False" />
+            <line number="86" hits="1" branch="False" />
+            <line number="87" hits="1" branch="False" />
+            <line number="90" hits="4" branch="False" />
+            <line number="91" hits="4" branch="False" />
             <line number="93" hits="1" branch="False" />
-            <line number="94" hits="1" branch="False" />
-            <line number="97" hits="22" branch="False" />
-            <line number="98" hits="22" branch="True" condition-coverage="100% (2/2)">
+            <line number="94" hits="3" branch="False" />
+            <line number="97" hits="24" branch="False" />
+            <line number="98" hits="24" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="4" type="jump" coverage="100%" />
               </conditions>
@@ -2462,12 +2462,12 @@
             <line number="99" hits="14" branch="False" />
             <line number="100" hits="14" branch="False" />
             <line number="101" hits="14" branch="False" />
-            <line number="102" hits="8" branch="False" />
-            <line number="103" hits="8" branch="False" />
-            <line number="104" hits="8" branch="False" />
-            <line number="105" hits="22" branch="False" />
-            <line number="7" hits="17" branch="False" />
-            <line number="9" hits="17" branch="False" />
+            <line number="102" hits="10" branch="False" />
+            <line number="103" hits="10" branch="False" />
+            <line number="104" hits="10" branch="False" />
+            <line number="105" hits="24" branch="False" />
+            <line number="7" hits="19" branch="False" />
+            <line number="9" hits="19" branch="False" />
           </lines>
         </class>
         <class name="SoftVerify.AssertionsHelpers.AssertionsEnums`1" filename="AssertionsHelpers\AssertionsEnums.cs" line-rate="1" branch-rate="1" complexity="8">
@@ -2548,21 +2548,21 @@
             <line number="5" hits="13" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.AssertionsHelpers.AssertionsIntegers" filename="AssertionsHelpers\AssertionsIntegers.cs" line-rate="0.9818000000000001" branch-rate="0.9375" complexity="26">
+        <class name="SoftVerify.AssertionsHelpers.AssertionsIntegers" filename="AssertionsHelpers\AssertionsIntegers.cs" line-rate="1" branch-rate="0.9375" complexity="26">
           <methods>
             <method name="get_Logging" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="11" hits="74" branch="False" />
+                <line number="11" hits="78" branch="False" />
               </lines>
             </method>
             <method name="get_Expected" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="16" hits="39" branch="False" />
+                <line number="16" hits="40" branch="False" />
               </lines>
             </method>
             <method name="get_Actual" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="21" hits="65" branch="False" />
+                <line number="21" hits="68" branch="False" />
               </lines>
             </method>
             <method name="Equals" signature="(System.Int32,System.String)" line-rate="1" branch-rate="1" complexity="1">
@@ -2590,9 +2590,9 @@
                 <line number="44" hits="2" branch="False" />
               </lines>
             </method>
-            <method name="IsLessThanOrEqualTo" signature="(System.Int32,System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="IsLessThanOrEqualTo" signature="(System.Int32,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="47" hits="0" branch="False" />
+                <line number="47" hits="1" branch="False" />
               </lines>
             </method>
             <method name="IsInRange" signature="(System.Int32,System.Int32,System.String)" line-rate="1" branch-rate="0.75" complexity="4">
@@ -2667,43 +2667,43 @@
             </method>
             <method name="RecordComparison" signature="(System.Boolean,System.Int32,System.String,System.String)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="99" hits="9" branch="False" />
-                <line number="100" hits="9" branch="False" />
-                <line number="101" hits="13" branch="False" />
-                <line number="102" hits="9" branch="False" />
-                <line number="103" hits="9" branch="False" />
-                <line number="104" hits="9" branch="False" />
-                <line number="105" hits="9" branch="False" />
-                <line number="107" hits="9" branch="True" condition-coverage="100% (2/2)">
+                <line number="99" hits="10" branch="False" />
+                <line number="100" hits="10" branch="False" />
+                <line number="101" hits="16" branch="False" />
+                <line number="102" hits="10" branch="False" />
+                <line number="103" hits="10" branch="False" />
+                <line number="104" hits="10" branch="False" />
+                <line number="105" hits="10" branch="False" />
+                <line number="107" hits="10" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="230" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="108" hits="6" branch="False" />
-                <line number="109" hits="6" branch="False" />
-                <line number="110" hits="6" branch="False" />
+                <line number="108" hits="7" branch="False" />
+                <line number="109" hits="7" branch="False" />
+                <line number="110" hits="7" branch="False" />
                 <line number="111" hits="3" branch="False" />
                 <line number="112" hits="3" branch="False" />
                 <line number="113" hits="3" branch="False" />
-                <line number="114" hits="9" branch="False" />
+                <line number="114" hits="10" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.Int32,SoftVerify.Logging.BaseLog,System.Boolean)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="6" hits="20" branch="False" />
+                <line number="6" hits="21" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="11" hits="74" branch="False" />
-            <line number="16" hits="39" branch="False" />
-            <line number="21" hits="65" branch="False" />
+            <line number="11" hits="78" branch="False" />
+            <line number="16" hits="40" branch="False" />
+            <line number="21" hits="68" branch="False" />
             <line number="28" hits="7" branch="False" />
             <line number="35" hits="2" branch="False" />
             <line number="38" hits="2" branch="False" />
             <line number="41" hits="1" branch="False" />
             <line number="44" hits="2" branch="False" />
-            <line number="47" hits="0" branch="False" />
+            <line number="47" hits="1" branch="False" />
             <line number="51" hits="4" branch="False" />
             <line number="52" hits="4" branch="True" condition-coverage="100% (2/2)">
               <conditions>
@@ -2762,26 +2762,26 @@
             </line>
             <line number="95" hits="3" branch="False" />
             <line number="96" hits="9" branch="False" />
-            <line number="99" hits="9" branch="False" />
-            <line number="100" hits="9" branch="False" />
-            <line number="101" hits="13" branch="False" />
-            <line number="102" hits="9" branch="False" />
-            <line number="103" hits="9" branch="False" />
-            <line number="104" hits="9" branch="False" />
-            <line number="105" hits="9" branch="False" />
-            <line number="107" hits="9" branch="True" condition-coverage="100% (2/2)">
+            <line number="99" hits="10" branch="False" />
+            <line number="100" hits="10" branch="False" />
+            <line number="101" hits="16" branch="False" />
+            <line number="102" hits="10" branch="False" />
+            <line number="103" hits="10" branch="False" />
+            <line number="104" hits="10" branch="False" />
+            <line number="105" hits="10" branch="False" />
+            <line number="107" hits="10" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="230" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="108" hits="6" branch="False" />
-            <line number="109" hits="6" branch="False" />
-            <line number="110" hits="6" branch="False" />
+            <line number="108" hits="7" branch="False" />
+            <line number="109" hits="7" branch="False" />
+            <line number="110" hits="7" branch="False" />
             <line number="111" hits="3" branch="False" />
             <line number="112" hits="3" branch="False" />
             <line number="113" hits="3" branch="False" />
-            <line number="114" hits="9" branch="False" />
-            <line number="6" hits="20" branch="False" />
+            <line number="114" hits="10" branch="False" />
+            <line number="6" hits="21" branch="False" />
           </lines>
         </class>
         <class name="SoftVerify.AssertionsHelpers.AssertionsLists" filename="AssertionsHelpers\AssertionsLists.cs" line-rate="1" branch-rate="1" complexity="9">
@@ -2894,85 +2894,85 @@
             <line number="6" hits="9" branch="False" />
           </lines>
         </class>
-        <class name="SoftVerify.AssertionsHelpers.AssertionsNumbers`1" filename="AssertionsHelpers\AssertionsNumbers.cs" line-rate="0.5714" branch-rate="0.425" complexity="49">
+        <class name="SoftVerify.AssertionsHelpers.AssertionsNumbers`1" filename="AssertionsHelpers\AssertionsNumbers.cs" line-rate="0.9841" branch-rate="0.725" complexity="49">
           <methods>
             <method name="get_Actual" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="9" hits="19" branch="False" />
+                <line number="9" hits="45" branch="False" />
               </lines>
             </method>
             <method name="get_Logging" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="12" hits="12" branch="False" />
+                <line number="12" hits="27" branch="False" />
               </lines>
             </method>
-            <method name="Equals" signature="(T,System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="Equals" signature="(T,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="15" hits="0" branch="False" />
+                <line number="15" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="DoesNotEqual" signature="(T,System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="DoesNotEqual" signature="(T,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="18" hits="0" branch="False" />
+                <line number="18" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="IsGreaterThan" signature="(T,System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="IsGreaterThan" signature="(T,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="21" hits="0" branch="False" />
+                <line number="21" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="IsGreaterThanOrEqualTo" signature="(T,System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="IsGreaterThanOrEqualTo" signature="(T,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="24" hits="0" branch="False" />
+                <line number="24" hits="1" branch="False" />
               </lines>
             </method>
             <method name="IsLessThan" signature="(T,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="27" hits="1" branch="False" />
+                <line number="27" hits="2" branch="False" />
               </lines>
             </method>
-            <method name="IsLessThanOrEqualTo" signature="(T,System.String)" line-rate="0" branch-rate="1" complexity="1">
+            <method name="IsLessThanOrEqualTo" signature="(T,System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="30" hits="0" branch="False" />
+                <line number="30" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="IsInRange" signature="(T,T,System.String)" line-rate="0" branch-rate="0" complexity="4">
+            <method name="IsInRange" signature="(T,T,System.String)" line-rate="1" branch-rate="0.75" complexity="4">
               <lines>
-                <line number="34" hits="0" branch="False" />
-                <line number="35" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="34" hits="2" branch="False" />
+                <line number="35" hits="2" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="16" type="jump" coverage="0%" />
+                    <condition number="16" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="36" hits="0" branch="False" />
-                <line number="37" hits="0" branch="False" />
-                <line number="40" hits="0" branch="True" condition-coverage="0% (0/2)">
+                <line number="36" hits="1" branch="False" />
+                <line number="37" hits="1" branch="False" />
+                <line number="40" hits="1" branch="True" condition-coverage="50% (1/2)">
                   <conditions>
-                    <condition number="54" type="jump" coverage="0%" />
+                    <condition number="54" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="41" hits="0" branch="False" />
+                <line number="41" hits="1" branch="False" />
               </lines>
             </method>
-            <method name="IsCloseTo" signature="(T,T,System.String)" line-rate="0.7142000000000001" branch-rate="0.5" complexity="2">
+            <method name="IsCloseTo" signature="(T,T,System.String)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="45" hits="5" branch="False" />
-                <line number="46" hits="5" branch="True" condition-coverage="50% (1/2)">
+                <line number="45" hits="9" branch="False" />
+                <line number="46" hits="9" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="26" type="jump" coverage="50%" />
+                    <condition number="26" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="47" hits="0" branch="False" />
-                <line number="48" hits="0" branch="False" />
-                <line number="51" hits="5" branch="False" />
-                <line number="52" hits="5" branch="False" />
-                <line number="53" hits="5" branch="False" />
+                <line number="47" hits="1" branch="False" />
+                <line number="48" hits="1" branch="False" />
+                <line number="51" hits="8" branch="False" />
+                <line number="52" hits="8" branch="False" />
+                <line number="53" hits="8" branch="False" />
               </lines>
             </method>
-            <method name="IsWithinTolerance" signature="(T,T)" line-rate="0.5625" branch-rate="0.4375" complexity="32">
+            <method name="IsWithinTolerance" signature="(T,T)" line-rate="0.9687" branch-rate="0.6875" complexity="32">
               <lines>
-                <line number="56" hits="5" branch="False" />
-                <line number="57" hits="5" branch="True" condition-coverage="100% (2/2)">
+                <line number="56" hits="8" branch="False" />
+                <line number="57" hits="8" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="28" type="jump" coverage="100%" />
                   </conditions>
@@ -2988,49 +2988,49 @@
                     <condition number="90" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="65" hits="3" branch="True" condition-coverage="50% (1/2)">
+                <line number="65" hits="6" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="148" type="jump" coverage="50%" />
+                    <condition number="148" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="66" hits="0" branch="False" />
-                <line number="67" hits="0" branch="False" />
-                <line number="68" hits="0" branch="False" />
-                <line number="69" hits="0" branch="False" />
-                <line number="70" hits="0" branch="True" condition-coverage="0% (0/6)">
+                <line number="66" hits="1" branch="False" />
+                <line number="67" hits="1" branch="False" />
+                <line number="68" hits="1" branch="False" />
+                <line number="69" hits="1" branch="False" />
+                <line number="70" hits="1" branch="True" condition-coverage="50% (3/6)">
                   <conditions>
-                    <condition number="199" type="jump" coverage="0%" />
-                    <condition number="208" type="jump" coverage="0%" />
-                    <condition number="217" type="jump" coverage="0%" />
+                    <condition number="199" type="jump" coverage="50%" />
+                    <condition number="208" type="jump" coverage="50%" />
+                    <condition number="217" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="73" hits="3" branch="True" condition-coverage="50% (1/2)">
+                <line number="73" hits="5" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="278" type="jump" coverage="50%" />
+                    <condition number="278" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="74" hits="0" branch="False" />
-                <line number="75" hits="0" branch="False" />
-                <line number="76" hits="0" branch="False" />
-                <line number="77" hits="0" branch="False" />
-                <line number="78" hits="0" branch="True" condition-coverage="0% (0/6)">
+                <line number="74" hits="1" branch="False" />
+                <line number="75" hits="1" branch="False" />
+                <line number="76" hits="1" branch="False" />
+                <line number="77" hits="1" branch="False" />
+                <line number="78" hits="1" branch="True" condition-coverage="50% (3/6)">
                   <conditions>
-                    <condition number="334" type="jump" coverage="0%" />
-                    <condition number="343" type="jump" coverage="0%" />
-                    <condition number="352" type="jump" coverage="0%" />
+                    <condition number="334" type="jump" coverage="50%" />
+                    <condition number="343" type="jump" coverage="50%" />
+                    <condition number="352" type="jump" coverage="50%" />
                   </conditions>
                 </line>
-                <line number="81" hits="3" branch="True" condition-coverage="100% (2/2)">
+                <line number="81" hits="4" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="417" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="82" hits="2" branch="False" />
-                <line number="84" hits="2" branch="False" />
-                <line number="85" hits="2" branch="False" />
-                <line number="86" hits="0" branch="False" />
-                <line number="87" hits="0" branch="False" />
-                <line number="88" hits="0" branch="False" />
+                <line number="82" hits="3" branch="False" />
+                <line number="84" hits="3" branch="False" />
+                <line number="85" hits="3" branch="False" />
+                <line number="86" hits="1" branch="False" />
+                <line number="87" hits="1" branch="False" />
+                <line number="88" hits="1" branch="False" />
                 <line number="92" hits="1" branch="True" condition-coverage="50% (3/6)">
                   <conditions>
                     <condition number="508" type="jump" coverage="50%" />
@@ -3042,68 +3042,68 @@
                 <line number="94" hits="1" branch="False" />
                 <line number="95" hits="1" branch="False" />
                 <line number="98" hits="0" branch="False" />
-                <line number="99" hits="5" branch="False" />
+                <line number="99" hits="8" branch="False" />
               </lines>
             </method>
             <method name="Record" signature="(System.Boolean,System.String,System.String)" line-rate="1" branch-rate="1" complexity="2">
               <lines>
-                <line number="102" hits="6" branch="False" />
-                <line number="103" hits="6" branch="True" condition-coverage="100% (2/2)">
+                <line number="102" hits="16" branch="False" />
+                <line number="103" hits="16" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="4" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="104" hits="3" branch="False" />
-                <line number="105" hits="3" branch="False" />
-                <line number="106" hits="3" branch="False" />
-                <line number="107" hits="3" branch="False" />
-                <line number="108" hits="3" branch="False" />
-                <line number="109" hits="3" branch="False" />
-                <line number="110" hits="6" branch="False" />
+                <line number="104" hits="12" branch="False" />
+                <line number="105" hits="12" branch="False" />
+                <line number="106" hits="12" branch="False" />
+                <line number="107" hits="4" branch="False" />
+                <line number="108" hits="4" branch="False" />
+                <line number="109" hits="4" branch="False" />
+                <line number="110" hits="16" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(T,SoftVerify.Logging.BaseLog,System.Boolean)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="5" hits="6" branch="False" />
+                <line number="5" hits="11" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="9" hits="19" branch="False" />
-            <line number="12" hits="12" branch="False" />
-            <line number="15" hits="0" branch="False" />
-            <line number="18" hits="0" branch="False" />
-            <line number="21" hits="0" branch="False" />
-            <line number="24" hits="0" branch="False" />
-            <line number="27" hits="1" branch="False" />
-            <line number="30" hits="0" branch="False" />
-            <line number="34" hits="0" branch="False" />
-            <line number="35" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="9" hits="45" branch="False" />
+            <line number="12" hits="27" branch="False" />
+            <line number="15" hits="1" branch="False" />
+            <line number="18" hits="1" branch="False" />
+            <line number="21" hits="1" branch="False" />
+            <line number="24" hits="1" branch="False" />
+            <line number="27" hits="2" branch="False" />
+            <line number="30" hits="1" branch="False" />
+            <line number="34" hits="2" branch="False" />
+            <line number="35" hits="2" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="16" type="jump" coverage="0%" />
+                <condition number="16" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="36" hits="0" branch="False" />
-            <line number="37" hits="0" branch="False" />
-            <line number="40" hits="0" branch="True" condition-coverage="0% (0/2)">
+            <line number="36" hits="1" branch="False" />
+            <line number="37" hits="1" branch="False" />
+            <line number="40" hits="1" branch="True" condition-coverage="50% (1/2)">
               <conditions>
-                <condition number="54" type="jump" coverage="0%" />
+                <condition number="54" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="41" hits="0" branch="False" />
-            <line number="45" hits="5" branch="False" />
-            <line number="46" hits="5" branch="True" condition-coverage="50% (1/2)">
+            <line number="41" hits="1" branch="False" />
+            <line number="45" hits="9" branch="False" />
+            <line number="46" hits="9" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="26" type="jump" coverage="50%" />
+                <condition number="26" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="47" hits="0" branch="False" />
-            <line number="48" hits="0" branch="False" />
-            <line number="51" hits="5" branch="False" />
-            <line number="52" hits="5" branch="False" />
-            <line number="53" hits="5" branch="False" />
-            <line number="56" hits="5" branch="False" />
-            <line number="57" hits="5" branch="True" condition-coverage="100% (2/2)">
+            <line number="47" hits="1" branch="False" />
+            <line number="48" hits="1" branch="False" />
+            <line number="51" hits="8" branch="False" />
+            <line number="52" hits="8" branch="False" />
+            <line number="53" hits="8" branch="False" />
+            <line number="56" hits="8" branch="False" />
+            <line number="57" hits="8" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="28" type="jump" coverage="100%" />
               </conditions>
@@ -3119,49 +3119,49 @@
                 <condition number="90" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="65" hits="3" branch="True" condition-coverage="50% (1/2)">
+            <line number="65" hits="6" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="148" type="jump" coverage="50%" />
+                <condition number="148" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="66" hits="0" branch="False" />
-            <line number="67" hits="0" branch="False" />
-            <line number="68" hits="0" branch="False" />
-            <line number="69" hits="0" branch="False" />
-            <line number="70" hits="0" branch="True" condition-coverage="0% (0/6)">
+            <line number="66" hits="1" branch="False" />
+            <line number="67" hits="1" branch="False" />
+            <line number="68" hits="1" branch="False" />
+            <line number="69" hits="1" branch="False" />
+            <line number="70" hits="1" branch="True" condition-coverage="50% (3/6)">
               <conditions>
-                <condition number="199" type="jump" coverage="0%" />
-                <condition number="208" type="jump" coverage="0%" />
-                <condition number="217" type="jump" coverage="0%" />
+                <condition number="199" type="jump" coverage="50%" />
+                <condition number="208" type="jump" coverage="50%" />
+                <condition number="217" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="73" hits="3" branch="True" condition-coverage="50% (1/2)">
+            <line number="73" hits="5" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="278" type="jump" coverage="50%" />
+                <condition number="278" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="74" hits="0" branch="False" />
-            <line number="75" hits="0" branch="False" />
-            <line number="76" hits="0" branch="False" />
-            <line number="77" hits="0" branch="False" />
-            <line number="78" hits="0" branch="True" condition-coverage="0% (0/6)">
+            <line number="74" hits="1" branch="False" />
+            <line number="75" hits="1" branch="False" />
+            <line number="76" hits="1" branch="False" />
+            <line number="77" hits="1" branch="False" />
+            <line number="78" hits="1" branch="True" condition-coverage="50% (3/6)">
               <conditions>
-                <condition number="334" type="jump" coverage="0%" />
-                <condition number="343" type="jump" coverage="0%" />
-                <condition number="352" type="jump" coverage="0%" />
+                <condition number="334" type="jump" coverage="50%" />
+                <condition number="343" type="jump" coverage="50%" />
+                <condition number="352" type="jump" coverage="50%" />
               </conditions>
             </line>
-            <line number="81" hits="3" branch="True" condition-coverage="100% (2/2)">
+            <line number="81" hits="4" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="417" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="82" hits="2" branch="False" />
-            <line number="84" hits="2" branch="False" />
-            <line number="85" hits="2" branch="False" />
-            <line number="86" hits="0" branch="False" />
-            <line number="87" hits="0" branch="False" />
-            <line number="88" hits="0" branch="False" />
+            <line number="82" hits="3" branch="False" />
+            <line number="84" hits="3" branch="False" />
+            <line number="85" hits="3" branch="False" />
+            <line number="86" hits="1" branch="False" />
+            <line number="87" hits="1" branch="False" />
+            <line number="88" hits="1" branch="False" />
             <line number="92" hits="1" branch="True" condition-coverage="50% (3/6)">
               <conditions>
                 <condition number="508" type="jump" coverage="50%" />
@@ -3173,21 +3173,21 @@
             <line number="94" hits="1" branch="False" />
             <line number="95" hits="1" branch="False" />
             <line number="98" hits="0" branch="False" />
-            <line number="99" hits="5" branch="False" />
-            <line number="102" hits="6" branch="False" />
-            <line number="103" hits="6" branch="True" condition-coverage="100% (2/2)">
+            <line number="99" hits="8" branch="False" />
+            <line number="102" hits="16" branch="False" />
+            <line number="103" hits="16" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="4" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="104" hits="3" branch="False" />
-            <line number="105" hits="3" branch="False" />
-            <line number="106" hits="3" branch="False" />
-            <line number="107" hits="3" branch="False" />
-            <line number="108" hits="3" branch="False" />
-            <line number="109" hits="3" branch="False" />
-            <line number="110" hits="6" branch="False" />
-            <line number="5" hits="6" branch="False" />
+            <line number="104" hits="12" branch="False" />
+            <line number="105" hits="12" branch="False" />
+            <line number="106" hits="12" branch="False" />
+            <line number="107" hits="4" branch="False" />
+            <line number="108" hits="4" branch="False" />
+            <line number="109" hits="4" branch="False" />
+            <line number="110" hits="16" branch="False" />
+            <line number="5" hits="11" branch="False" />
           </lines>
         </class>
         <class name="SoftVerify.AssertionsHelpers.AssertionsObjects" filename="AssertionsHelpers\AssertionsObjects.cs" line-rate="1" branch-rate="0.8332999999999999" complexity="20">
