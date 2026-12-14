@@ -11,7 +11,7 @@ public sealed class AssertionsObjectsTests
         var equivalentLog = new BaseLog(output: TextWriter.Null);
         var actual = new Dictionary<string, object?> { ["name"] = "Value", ["count"] = 2 };
         var expected = new Dictionary<string, object?> { ["count"] = 2, ["name"] = "Value" };
-        Verify(actual, equivalentLog).Equals(expected, "same properties in different order");
+        Verify((object)actual, equivalentLog).Equals(expected, "same properties in different order");
         equivalentLog.ThrowIfFailed();
 
         var differentLog = new BaseLog(output: TextWriter.Null);
