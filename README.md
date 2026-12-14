@@ -8,12 +8,12 @@ The packages target .NET 10.
 
 ## Usage
 
-Use the framework-independent `SoftVerify` package with any test framework. Import the assertion factories with `using static` once per file; no per-test logger setup is needed. Assertions write their result and details to the current console output. Failed assertions are recorded and execution continues by default. In the framework's teardown, call `Assertions.TakeSummary()` and fail the test if its `Failed` count is nonzero. Taking a summary writes the aggregate counts and resets them for the next test. Pass `failHard: true` to a `Verify` overload to throw `SoftAssertionException` immediately when that assertion fails.
+Use the framework-independent `SoftVerify` package with any test framework. Import `SoftVerify.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current console output. Failed assertions are recorded and execution continues by default. In the framework's teardown, call `Assertions.TakeSummary()` and fail the test if its `Failed` count is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SoftVerify;
-using static SoftVerify.Assertions;
+using SoftVerify.Extensions;
 
 [TestClass]
 public sealed class ExampleTests
@@ -21,8 +21,9 @@ public sealed class ExampleTests
 	[TestMethod]
 	public void ValuesAreChecked()
 	{
-		Verify("actual").Equals("expected", "sample value");
-		Verify(42).Equals(42, "sample number");
+		"actual".IsEqualTo("expected", "sample value");
+		42.IsGreaterThan(0, "sample number is positive");
+		new[] { "a", "b" }.ContainsValue("a", "expected item is present");
 	}
 }
 ```
@@ -44,7 +45,7 @@ The MSTest project collects line coverage for the production library and fails t
 
 The framework-independent API includes assertions for strings, objects, integer and generic numeric values, generic sequences, `DateTime`/`DateTimeOffset`, enums, expected exceptions (sync and async), and HTTP status codes. For example, generic sequences support count, emptiness, membership, ordered or unordered equality, and predicate checks; numeric assertions support comparisons, inclusive ranges, and tolerance; object assertions include null, type, and reference-identity checks. `AllSatisfy` follows standard universal-quantification semantics, so an empty sequence passes.
 
-Use `VerifyNumber<T>` for numeric types other than the existing integer-specific `Verify(int)` overload. Exception helpers return the caught exception on success and record a failure if the operation throws the wrong type or no exception.
+The extension API covers strings, numeric values, objects, sequences, dates, enums, HTTP status codes, nullable values, and synchronous/asynchronous exception assertions. Exception extensions return the caught exception on success and record a failure if the operation throws the wrong type or no exception. The `Verify` factories and `Throws` helpers remain available for explicit loggers, fail-hard behavior, and assertion operations that do not have an extension wrapper.
 
 ## Log output
 

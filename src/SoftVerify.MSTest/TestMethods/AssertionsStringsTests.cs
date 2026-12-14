@@ -1,5 +1,3 @@
-using SoftVerify.Extensions;
-
 namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
