@@ -2,9 +2,10 @@ namespace Softly.AssertionsHelpers;
 
 /// <summary>Provides generic numeric assertions.</summary>
 /// <typeparam name="T">A numeric type.</typeparam>
-public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHard = false) : IAssertionsNumbers<T>
+public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsNumbers<T>
     where T : INumber<T>
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>Gets the actual value.</summary>
     public T Actual { get; } = actual;
 
@@ -108,7 +109,7 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
 
         if (passed)
         {
-            Logging.Pass(message, failureReason, true, details);
+            Logging.Pass(message, failureReason, true, details, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);

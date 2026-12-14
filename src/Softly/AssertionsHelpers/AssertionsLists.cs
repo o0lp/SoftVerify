@@ -3,8 +3,9 @@
 /// <summary>
 /// Class for handling assertion logic between two lists of strings.
 /// </summary>
-public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard = false) : IAssertionsLists
+public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsLists
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Gets the logging mechanism used to record assertion results and errors.
     /// </summary>
@@ -57,7 +58,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
 
         if (matches)
         {
-            Logging.Pass(message, $"Lists are equal for '{message}'", true, description.ToString());
+            Logging.Pass(message, $"Lists are equal for '{message}'", true, description.ToString(), _assertionOptions);
         } else
         {
             description.AppendLine("Differences:");

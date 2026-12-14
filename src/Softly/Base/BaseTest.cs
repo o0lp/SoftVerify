@@ -16,7 +16,7 @@ public abstract class BaseTest
     protected BaseLog Logging { get; private set; } = null!;
 
     /// <summary>Gets the assertion output options for each test. Override to customize pass logging.</summary>
-    protected virtual AssertionOptions AssertionLogOptions => Softly.Logging.AssertionOptions.Default;
+    protected virtual AssertionOptions AssertionLogOptions => AssertionOptions.Default;
 
     /// <summary>Starts an isolated assertion log for the current test.</summary>
     [TestInitialize]

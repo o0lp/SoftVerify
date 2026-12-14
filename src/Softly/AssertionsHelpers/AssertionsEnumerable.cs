@@ -4,9 +4,10 @@ namespace Softly.AssertionsHelpers;
 /// Implements soft assertions over any enumerable sequence.
 /// </summary>
 /// <typeparam name="T">The element type.</typeparam>
-public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logging, bool failHard = false) : IAssertionsEnumerable<T>
+public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsEnumerable<T>
 {
     private readonly IEnumerable<T>? _actual = actual;
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
 
     /// <summary>Gets the log used to record assertion results.</summary>
     public BaseLog Logging { get; } = logging;
@@ -112,7 +113,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     {
         if (passed)
         {
-            Logging.Pass(message, failureReason, true, assertionDetails);
+            Logging.Pass(message, failureReason, true, assertionDetails, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, assertionDetails);

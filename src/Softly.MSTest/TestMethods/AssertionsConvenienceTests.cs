@@ -79,7 +79,7 @@ public sealed class AssertionsConvenienceTests
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
 
-        Assertions.Verify(System.Net.HttpStatusCode.Accepted).IsSuccess("ambient status code");
+        Assertions.Verify(HttpStatusCode.Accepted).IsSuccess("ambient status code");
 
         Assert.AreEqual(0, scope.Log.FailCount);
     }

@@ -2,9 +2,10 @@ namespace Softly.AssertionsHelpers;
 
 /// <summary>Provides date/time assertions using the supplied difference calculation.</summary>
 /// <typeparam name="T">The date/time value type.</typeparam>
-public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T, TimeSpan> difference, bool failHard = false) : IAssertionsDateTimes<T>
+public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T, TimeSpan> difference, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsDateTimes<T>
     where T : struct, IComparable<T>
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>Gets the actual value.</summary>
     public T Actual { get; } = actual;
 
@@ -42,7 +43,7 @@ public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T,
 
         if (passed)
         {
-            Logging.Pass(message, failureReason, true, details);
+            Logging.Pass(message, failureReason, true, details, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);

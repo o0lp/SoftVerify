@@ -1,6 +1,6 @@
 namespace Softly.Logging;
 
-/// <summary>Controls which passing assertion output is written for a test log.</summary>
+/// <summary>Controls passing assertion output for a test log or an individual assertion.</summary>
 public sealed record AssertionOptions
 {
     /// <summary>Gets the default options, which write passing assertions with their details.</summary>

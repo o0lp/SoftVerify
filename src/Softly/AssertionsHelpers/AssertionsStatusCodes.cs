@@ -5,8 +5,9 @@
 /// Provides methods to verify expected and actual HTTP status codes
 /// with detailed logging functionality.
 /// </summary>
-public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool failHard = false) : IAssertionsStatusCodes
+public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsStatusCodes
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Property for logging mechanism used to record assertion results.
     /// </summary>
@@ -64,7 +65,7 @@ public class AssertionsStatusCodes(HttpStatusCode actual, BaseLog logging, bool 
 
         if (passed)
         {
-            Logging.Pass(message, failureReason, true, details);
+            Logging.Pass(message, failureReason, true, details, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);

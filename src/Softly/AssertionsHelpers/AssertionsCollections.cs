@@ -3,8 +3,9 @@
 /// <summary>
 /// Provides assertion methods for comparing collections of string lists and logs assertion results.
 /// </summary>
-public class AssertionsCollections(List<List<string>> actual, BaseLog logging, bool failHard = false) : IAssertionsCollections
+public class AssertionsCollections(List<List<string>> actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsCollections
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Gets the logging mechanism used to record assertion results and errors.
     /// </summary>
@@ -47,7 +48,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
 
         if (matches)
         {
-            Logging.Pass(message, $"Collections are equal for '{message}'", true, description.ToString());
+            Logging.Pass(message, $"Collections are equal for '{message}'", true, description.ToString(), _assertionOptions);
         } else
         {
             description.AppendLine("Differences:");

@@ -6,8 +6,9 @@ namespace Softly.AssertionsHelpers;
 /// <summary>
 /// Provides structural assertions for object values.
 /// </summary>
-public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = false) : IAssertionsObjects
+public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsObjects
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Gets the logging mechanism used to record assertion results.
     /// </summary>
@@ -42,7 +43,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
 
         if (matches)
         {
-            Logging.Pass(message, $"Objects are equal for '{message}'", true, description.ToString());
+            Logging.Pass(message, $"Objects are equal for '{message}'", true, description.ToString(), _assertionOptions);
         } else
         {
             var differences = new List<string>();
@@ -68,7 +69,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
 
         if (Actual is null)
         {
-            Logging.Pass(message, $"Value is null for '{message}'", true, description);
+            Logging.Pass(message, $"Value is null for '{message}'", true, description, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage($"Expected value to be null but was '{Actual}'"), true, failHard, description);
@@ -106,7 +107,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
 
         if (passed)
         {
-            Logging.Pass(message, $"Object assertion passed for '{message}'.", true, details);
+            Logging.Pass(message, $"Object assertion passed for '{message}'.", true, details, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);

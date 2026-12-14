@@ -2,9 +2,10 @@ namespace Softly.AssertionsHelpers;
 
 /// <summary>Provides assertions for enum values.</summary>
 /// <typeparam name="TEnum">An enum type.</typeparam>
-public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool failHard = false) : IAssertionsEnums<TEnum>
+public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsEnums<TEnum>
     where TEnum : struct, Enum
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>Gets the actual value.</summary>
     public TEnum Actual { get; } = actual;
 
@@ -35,7 +36,7 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
 
         if (passed)
         {
-            Logging.Pass(message, failureReason, true, details);
+            Logging.Pass(message, failureReason, true, details, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details);

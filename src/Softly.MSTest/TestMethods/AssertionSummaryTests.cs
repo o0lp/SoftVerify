@@ -123,6 +123,32 @@ public sealed class AssertionSummaryTests
     }
 
     [TestMethod]
+    [TestCategory(TestTrait.Exploratory)]
+    public void IndividualAssertionOptionsOverrideScopeDefaults()
+    {
+        var output = new StringWriter(new StringBuilder());
+        var scopeOptions = new AssertionOptions { LogPassingAssertions = false };
+        using var scope = TestLogs.BeginScope(output, scopeOptions);
+
+        true.IsTrue("per-call extension", options: new AssertionOptions
+        {
+            LogPassingAssertions = true,
+            LogDetailedPassingAssertions = false
+        });
+        true.IsTrue("scope suppression");
+        Assertions.Verify(42, options: new AssertionOptions()).Equals(42, "per-call Verify");
+
+        var text = output.ToString();
+        Assert.AreEqual(2, text.Split("[PASS]", StringSplitOptions.None).Length - 1);
+        Assert.IsTrue(text.Contains("Assertion #1: IsTrue", StringComparison.Ordinal));
+        Assert.IsFalse(text.Contains("Expected: True", StringComparison.Ordinal));
+        Assert.IsFalse(text.Contains("Assertion #2", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("Assertion #3: Equals", StringComparison.Ordinal));
+        Assert.IsTrue(text.Contains("Expected: 42", StringComparison.Ordinal));
+        Assert.AreEqual(3, scope.Log.PassCount);
+    }
+
+    [TestMethod]
     [TestCategory(TestTrait.Negative)]
     public void FailureOutputIncludesAssertionMessageAndReason()
     {

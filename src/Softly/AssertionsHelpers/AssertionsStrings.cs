@@ -3,8 +3,9 @@
 /// <summary>
 /// Provides assertion methods for nullable string values.
 /// </summary>
-public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = false) : IAssertionsStrings
+public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsStrings
 {
+    private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Gets the logging mechanism used to record assertion results.
     /// </summary>
@@ -111,7 +112,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
 
         if (passed)
         {
-            Logging.Pass(message, $"Actual string satisfies the assertion for '{message}'", true, description);
+            Logging.Pass(message, $"Actual string satisfies the assertion for '{message}'", true, description, _assertionOptions);
         } else
         {
             Logging.Fail(message, new ErrorMessage($"Expected string to {expectation}, but actual value was '{Actual ?? "<null>"}'"), true, failHard, description);

@@ -9,12 +9,12 @@ public sealed class AssertionsStatusCodesTests
     public void HttpStatusAssertionsCoverStatusClassesAndInclusiveRanges()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        Assertions.Verify(System.Net.HttpStatusCode.Created, log).IsSuccess("created is success");
-        Assertions.Verify(System.Net.HttpStatusCode.MovedPermanently, log).IsRedirection("moved is redirect");
-        Assertions.Verify(System.Net.HttpStatusCode.BadRequest, log).IsClientError("bad request is client error");
-        Assertions.Verify(System.Net.HttpStatusCode.InternalServerError, log).IsServerError("500 is server error");
-        Assertions.Verify(System.Net.HttpStatusCode.Accepted, log).IsInRange(
-            System.Net.HttpStatusCode.OK, System.Net.HttpStatusCode.NoContent, "inclusive status range");
+        Assertions.Verify(HttpStatusCode.Created, log).IsSuccess("created is success");
+        Assertions.Verify(HttpStatusCode.MovedPermanently, log).IsRedirection("moved is redirect");
+        Assertions.Verify(HttpStatusCode.BadRequest, log).IsClientError("bad request is client error");
+        Assertions.Verify(HttpStatusCode.InternalServerError, log).IsServerError("500 is server error");
+        Assertions.Verify(HttpStatusCode.Accepted, log).IsInRange(
+            HttpStatusCode.OK, HttpStatusCode.NoContent, "inclusive status range");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -25,7 +25,7 @@ public sealed class AssertionsStatusCodesTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assertions.Verify(System.Net.HttpStatusCode.Accepted, log).Equals(System.Net.HttpStatusCode.Accepted, "same status");
+        Assertions.Verify(HttpStatusCode.Accepted, log).Equals(HttpStatusCode.Accepted, "same status");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -36,7 +36,7 @@ public sealed class AssertionsStatusCodesTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assertions.Verify(System.Net.HttpStatusCode.OK, log).Equals(System.Net.HttpStatusCode.Created, "different status");
+        Assertions.Verify(HttpStatusCode.OK, log).Equals(HttpStatusCode.Created, "different status");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -47,8 +47,8 @@ public sealed class AssertionsStatusCodesTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assertions.Verify(System.Net.HttpStatusCode.OK, log).IsSuccess("lower success boundary");
-        Assertions.Verify(System.Net.HttpStatusCode.IMUsed, log).IsSuccess("upper success boundary");
+        Assertions.Verify(HttpStatusCode.OK, log).IsSuccess("lower success boundary");
+        Assertions.Verify(HttpStatusCode.IMUsed, log).IsSuccess("upper success boundary");
 
         Assert.AreEqual(0, log.FailCount);
     }
@@ -60,7 +60,7 @@ public sealed class AssertionsStatusCodesTests
         var log = new BaseLog(output: TextWriter.Null);
 
         Assertions.Verify((System.Net.HttpStatusCode)199, log).IsSuccess("below success class");
-        Assertions.Verify(System.Net.HttpStatusCode.MultipleChoices, log).IsSuccess("above success class");
+        Assertions.Verify(HttpStatusCode.MultipleChoices, log).IsSuccess("above success class");
 
         Assert.AreEqual(2, log.FailCount);
     }
@@ -83,7 +83,7 @@ public sealed class AssertionsStatusCodesTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assertions.Verify(System.Net.HttpStatusCode.BadRequest, log).IsServerError("client status is not server error");
+        Assertions.Verify(HttpStatusCode.BadRequest, log).IsServerError("client status is not server error");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -105,7 +105,7 @@ public sealed class AssertionsStatusCodesTests
     {
         var log = new BaseLog(output: TextWriter.Null);
 
-        Assertions.Verify(System.Net.HttpStatusCode.NoContent, log).IsInRange(System.Net.HttpStatusCode.OK, System.Net.HttpStatusCode.Created, "above range");
+        Assertions.Verify(HttpStatusCode.NoContent, log).IsInRange(HttpStatusCode.OK, HttpStatusCode.Created, "above range");
 
         Assert.AreEqual(1, log.FailCount);
     }
@@ -114,8 +114,8 @@ public sealed class AssertionsStatusCodesTests
     [TestCategory(TestTrait.Negative)]
     public void ReversedStatusRangeThrowsArgumentException()
     {
-        var assertion = Assertions.Verify(System.Net.HttpStatusCode.OK, new BaseLog(output: TextWriter.Null));
+        var assertion = Assertions.Verify(HttpStatusCode.OK, new BaseLog(output: TextWriter.Null));
 
-        Assert.ThrowsExactly<ArgumentException>(() => assertion.IsInRange(System.Net.HttpStatusCode.Created, System.Net.HttpStatusCode.OK, "reversed range"));
+        Assert.ThrowsExactly<ArgumentException>(() => assertion.IsInRange(HttpStatusCode.Created, HttpStatusCode.OK, "reversed range"));
     }
 }

@@ -25,7 +25,7 @@ public class BaseLog
         _logEntries = logEntries is null ? [] : [.. logEntries];
         _assertionCount = _logEntries.Count(entry => entry.IsAssertion);
         _output = output ?? Console.Out;
-        AssertionOptions = assertionOptions ?? Softly.Logging.AssertionOptions.Default;
+        AssertionOptions = assertionOptions ?? AssertionOptions.Default;
     }
 
     /// <summary>Gets the options used to render passing assertions for this log.</summary>
@@ -333,15 +333,17 @@ public class BaseLog
     /// <param name="passReason">The reason for passing, retained when structured assertion details are not provided.</param>
     /// <param name="isAssertion">If log is from assertion.</param>
     /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
-    public void Pass(string msg, string passReason, bool isAssertion, string? assertionDetails = null)
+    /// <param name="assertionOptions">Options for controlling the output of passing assertions.</param>
+    public void Pass(string msg, string passReason, bool isAssertion, string? assertionDetails = null, AssertionOptions? assertionOptions = null)
     {
         var assertionLog = isAssertion ? TestLogs.Log : this;
         if (isAssertion)
         {
+            var options = assertionOptions ?? assertionLog.AssertionOptions;
             RecordAssertion(assertionLog,
                 number => new BaseConsoleLog(msg, LogLevel.Pass, assertionDetails ?? passReason, true) { AssertionNumber = number },
-                entry => BaseConsoleLog.FormatPass(entry, assertionLog.AssertionOptions.LogDetailedPassingAssertions),
-                assertionLog.AssertionOptions.LogPassingAssertions);
+                entry => BaseConsoleLog.FormatPass(entry, options.LogDetailedPassingAssertions),
+                options.LogPassingAssertions);
             return;
         }
 
