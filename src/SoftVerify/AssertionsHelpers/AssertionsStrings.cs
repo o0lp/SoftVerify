@@ -1,0 +1,120 @@
+﻿namespace SoftVerify.AssertionsHelpers;
+
+/// <summary>
+/// Provides assertion methods for nullable string values.
+/// </summary>
+public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = false) : IAssertionsStrings
+{
+    /// <summary>
+    /// Gets the logging mechanism used to record assertion results.
+    /// </summary>
+    public BaseLog Logging { get; } = logging;
+
+    /// <summary>
+    /// Gets the expected string value for the most recent assertion.
+    /// </summary>
+    public string? Expected { get; private set; }
+
+    /// <summary>
+    /// Gets the actual string value to be validated.
+    /// </summary>
+    public string? Actual { get; } = actual;
+
+    /// <inheritdoc/>
+    public void Equals(string? expected, string message, bool ignoreCase = false)
+    {
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(string.Equals(Actual, expected, comparison), message, $"equal to '{expected}'");
+    }
+
+    /// <inheritdoc/>
+    public void DoesNotEqual(string? expected, string message, bool ignoreCase = false)
+    {
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(!string.Equals(Actual, expected, comparison), message, $"not equal to '{expected}'");
+    }
+
+    /// <inheritdoc/>
+    public void Contains(string expected, string message, bool ignoreCase = false)
+    {
+        ArgumentNullException.ThrowIfNull(expected);
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(Actual?.Contains(expected, comparison) == true, message, $"contain '{expected}'");
+    }
+
+    /// <inheritdoc/>
+    public void IsNullOrEmpty(string message)
+    {
+        Expected = null;
+        RecordResult(string.IsNullOrEmpty(Actual), message, "be null or empty");
+    }
+
+    /// <inheritdoc/>
+    public void IsNotNullOrEmpty(string message)
+    {
+        Expected = null;
+        RecordResult(!string.IsNullOrEmpty(Actual), message, "not be null or empty");
+    }
+
+    /// <summary>Asserts that the actual string starts with the expected value.</summary>
+    public void StartsWith(string expected, string message, bool ignoreCase = false)
+    {
+        ArgumentNullException.ThrowIfNull(expected);
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(Actual?.StartsWith(expected, comparison) == true, message, $"start with '{expected}'");
+    }
+
+    /// <summary>Asserts that the actual string ends with the expected value.</summary>
+    public void EndsWith(string expected, string message, bool ignoreCase = false)
+    {
+        ArgumentNullException.ThrowIfNull(expected);
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(Actual?.EndsWith(expected, comparison) == true, message, $"end with '{expected}'");
+    }
+
+    /// <summary>Asserts that the actual string does not contain the expected value.</summary>
+    public void DoesNotContain(string expected, string message, bool ignoreCase = false)
+    {
+        ArgumentNullException.ThrowIfNull(expected);
+        Expected = expected;
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        RecordResult(Actual?.Contains(expected, comparison) != true, message, $"not contain '{expected}'");
+    }
+
+    /// <summary>Asserts that the actual string matches the regular expression.</summary>
+    public void Matches(string pattern, string message, RegexOptions options = RegexOptions.None)
+    {
+        ArgumentNullException.ThrowIfNull(pattern);
+        Expected = pattern;
+        var matches = Actual is not null && Regex.IsMatch(Actual, pattern, options, TimeSpan.FromSeconds(1));
+        RecordResult(matches, message, $"match regular expression '{pattern}'");
+    }
+
+    /// <summary>Asserts that the actual string is null, empty, or consists only of whitespace.</summary>
+    public void IsNullOrWhiteSpace(string message) => RecordResult(string.IsNullOrWhiteSpace(Actual), message, "be null, empty, or whitespace");
+
+    /// <summary>Asserts that the actual string contains a non-whitespace character.</summary>
+    public void IsNotNullOrWhiteSpace(string message) => RecordResult(!string.IsNullOrWhiteSpace(Actual), message, "contain a non-whitespace character");
+
+    private void RecordResult(bool passed, string message, string expectation)
+    {
+        var description = new StringBuilder()
+            .AppendLine($"Assertion: String should {expectation}")
+            .AppendLine($"Expected: {Expected ?? "<null>"}")
+            .AppendLine($"Actual: {Actual ?? "<null>"}")
+            .ToString();
+
+        if (passed)
+        {
+            Logging.Pass(message, $"Actual string satisfies the assertion for '{message}'", true);
+        } else
+        {
+            Logging.Fail(message, new ErrorMessage($"Expected string to {expectation}, but actual value was '{Actual ?? "<null>"}'"), true, failHard, description);
+        }
+    }
+}

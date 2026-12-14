@@ -21,8 +21,10 @@ public class ErrorMessage
     /// <param name="e">The exception to extract failure reason and stack trace from.</param>
     public ErrorMessage(Exception e)
     {
-        // Extracts the message from the exception and prepends a new line to it.
-        FailureReason = Environment.NewLine + e.Message;
+        FailureReason = new StringBuilder()
+            .AppendLine()
+            .Append(e.Message)
+            .ToString();
 
         // Retrieves the stack trace from the exception.
         StackTrace = e.StackTrace ?? string.Empty;
@@ -34,8 +36,10 @@ public class ErrorMessage
     /// <param name="msg">The custom failure reason.</param>
     public ErrorMessage(string msg)
     {
-        // Sets the failure reason to the custom message, prepended with a new line.
-        FailureReason = Environment.NewLine + msg;
+        FailureReason = new StringBuilder()
+            .AppendLine()
+            .Append(msg)
+            .ToString();
 
         // Sets stack trace to an empty string, as no exception is provided.
         StackTrace = string.Empty;
@@ -48,18 +52,10 @@ public class ErrorMessage
     /// <returns>A string representation of the error message.</returns>
     public override string ToString()
     {
-        var fullErrorMessage = ""; // Initializes an empty string to build the error message.
-
-        // Appends the failure reason to the full error message.
-        fullErrorMessage += FailureReason;
-
-        // Appends a newline character.
-        fullErrorMessage += "\r\n";
-
-        // Appends the stack trace to the full error message.
-        fullErrorMessage += StackTrace;
-
-        // Returns the complete error message as a single string.
-        return fullErrorMessage;
+        return new StringBuilder()
+            .Append(FailureReason)
+            .AppendLine()
+            .Append(StackTrace)
+            .ToString();
     }
 }

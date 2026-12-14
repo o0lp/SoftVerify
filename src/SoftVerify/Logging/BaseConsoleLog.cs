@@ -96,4 +96,22 @@ public class BaseConsoleLog
         EntryDateTime = DateTime.Now;
         IsAssertion = isAssertion;
     }
+
+    /// <summary>
+    /// Initializes a failure entry with both its error and assertion context.
+    /// </summary>
+    /// <param name="msg">The consumer-provided message.</param>
+    /// <param name="logLevel">The logging level.</param>
+    /// <param name="error">The associated failure reason.</param>
+    /// <param name="isAssertion">Whether the entry is an assertion.</param>
+    /// <param name="additionalInfo">Assertion type and expected/actual details.</param>
+    public BaseConsoleLog(string msg, LogLevel logLevel, ErrorMessage error, bool isAssertion, string additionalInfo)
+    {
+        Message = msg;
+        Error = error;
+        LogLevel = logLevel;
+        AdditionalInfo = additionalInfo;
+        EntryDateTime = DateTime.Now;
+        IsAssertion = isAssertion;
+    }
 }

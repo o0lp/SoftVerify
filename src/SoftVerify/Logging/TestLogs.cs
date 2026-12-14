@@ -17,6 +17,21 @@ public class TestLogs
     }
 
     /// <summary>
+    /// Starts an isolated log scope for a test and makes it the current log until disposed.
+    /// </summary>
+    /// <param name="output">Optional log output writer. Defaults to no console output.</param>
+    /// <returns>A scope that exposes the test log and restores the previous log when disposed.</returns>
+    public static TestLogScope BeginScope(TextWriter? output = null)
+    {
+        var previousLog = CurrentLog.Value;
+        var log = new BaseLog(output: output ?? TextWriter.Null);
+        CurrentLog.Value = log;
+        return new TestLogScope(log, previousLog);
+    }
+
+    internal static void Restore(BaseLog? log) => CurrentLog.Value = log;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="TestLogs"/> class and sets the current context's log.
     /// </summary>
     /// <param name="baseLog">The base log instance to be used.</param>
