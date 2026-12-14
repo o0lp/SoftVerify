@@ -1,4 +1,4 @@
-﻿namespace SoftVerify.Assertions.Interfaces;
+﻿namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Interface for performing assertions on lists to verify equality.

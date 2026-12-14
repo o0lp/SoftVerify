@@ -1,4 +1,4 @@
-namespace SoftVerify.Assertions;
+namespace SoftVerify.AssertionsHelpers;
 
 /// <summary>Provides date/time assertions using the supplied difference calculation.</summary>
 /// <typeparam name="T">The date/time value type.</typeparam>

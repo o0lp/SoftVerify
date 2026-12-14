@@ -1,4 +1,4 @@
-﻿namespace SoftVerify.Assertions.Interfaces;
+﻿namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Interface for performing boolean assertions to verify expected outcomes.

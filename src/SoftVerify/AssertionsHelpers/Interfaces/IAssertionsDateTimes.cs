@@ -1,4 +1,4 @@
-namespace SoftVerify.Assertions.Interfaces;
+namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>Defines date/time comparison assertions.</summary>
 /// <typeparam name="T">The date/time value type.</typeparam>

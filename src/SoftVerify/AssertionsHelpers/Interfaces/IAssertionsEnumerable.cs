@@ -1,4 +1,4 @@
-namespace SoftVerify.Assertions.Interfaces;
+namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Defines soft assertions over a sequence of values.

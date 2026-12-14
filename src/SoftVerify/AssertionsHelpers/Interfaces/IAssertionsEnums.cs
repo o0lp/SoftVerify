@@ -1,4 +1,4 @@
-namespace SoftVerify.Assertions.Interfaces;
+namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>Defines assertions for enum values.</summary>
 /// <typeparam name="TEnum">An enum type.</typeparam>

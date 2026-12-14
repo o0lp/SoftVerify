@@ -1,4 +1,3 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SoftVerify.Exceptions;
 using SoftVerify.Logging;
 

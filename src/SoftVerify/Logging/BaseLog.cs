@@ -311,6 +311,7 @@ public class BaseLog
     /// <param name="msg">The message to log.</param>
     /// <param name="error">The associated error.</param>
     /// <param name="isAssertion">If log is from assertion.</param>
+    /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
         var message = new StringBuilder();

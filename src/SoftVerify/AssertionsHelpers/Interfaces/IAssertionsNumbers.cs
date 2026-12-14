@@ -1,4 +1,4 @@
-namespace SoftVerify.Assertions.Interfaces;
+namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>Defines numeric comparison assertions.</summary>
 /// <typeparam name="T">A numeric type.</typeparam>

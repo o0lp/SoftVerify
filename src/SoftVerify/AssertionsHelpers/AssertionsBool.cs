@@ -1,4 +1,4 @@
-﻿namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.AssertionsHelpers;
 
 /// <summary>
 /// Provides assertion methods for boolean values and logs assertion results.

@@ -1,4 +1,4 @@
-﻿namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.AssertionsHelpers;
 
 /// <summary>
 /// Provides assertion methods for comparing collections of string lists and logs assertion results.

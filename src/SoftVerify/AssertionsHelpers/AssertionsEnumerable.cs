@@ -1,4 +1,4 @@
-namespace SoftVerify.Assertions;
+namespace SoftVerify.AssertionsHelpers;
 
 /// <summary>
 /// Implements soft assertions over any enumerable sequence.

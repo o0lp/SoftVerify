@@ -1,4 +1,4 @@
-﻿namespace SoftVerify.Assertions;
+﻿namespace SoftVerify.AssertionsHelpers;
 
 /// <summary>
 /// Class for handling assertion logic between two lists of strings.

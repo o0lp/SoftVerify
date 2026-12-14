@@ -1,4 +1,4 @@
-﻿namespace SoftVerify.Assertions.Interfaces;
+﻿namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Defines an interface for assertion objects used for comparing expected and actual values.

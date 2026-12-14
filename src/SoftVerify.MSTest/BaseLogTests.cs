@@ -1,6 +1,6 @@
 using SoftVerify.Exceptions;
 using SoftVerify.Logging;
-using SoftAssertions = SoftVerify.Assertions.Assertions;
+using SoftAssertions = SoftVerify.Assertions;
 
 namespace SoftVerify.MSTest;
 

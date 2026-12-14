@@ -1,6 +1,3 @@
-using SoftVerify.Logging;
-using SoftAssertions = SoftVerify.Assertions.Assertions;
-
 namespace SoftVerify.MSTest;
 
 [TestClass]
@@ -11,9 +8,9 @@ public sealed class AssertionsEnumsTests
     public void EnumAssertionsDetectUndefinedUnderlyingValues()
     {
         var log = new BaseLog(output: TextWriter.Null);
-        SoftAssertions.VerifyEnum(DayOfWeek.Monday, log).IsDefined("defined enum value");
-        SoftAssertions.VerifyEnum((DayOfWeek)99, log).IsNotDefined("undefined enum value");
-        SoftAssertions.VerifyEnum((DayOfWeek)99, log).IsDefined("undefined enum fails");
+        VerifyEnum(DayOfWeek.Monday, log).IsDefined("defined enum value");
+        VerifyEnum((DayOfWeek)99, log).IsNotDefined("undefined enum value");
+        VerifyEnum((DayOfWeek)99, log).IsDefined("undefined enum fails");
 
         Assert.AreEqual(1, log.FailCount);
     }

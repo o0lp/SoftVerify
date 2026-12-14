@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json.Linq;
 using Formatting = Newtonsoft.Json.Formatting;
 
-namespace SoftVerify.Assertions;
+namespace SoftVerify.AssertionsHelpers;
 
 /// <summary>
 /// Provides structural assertions for object values.

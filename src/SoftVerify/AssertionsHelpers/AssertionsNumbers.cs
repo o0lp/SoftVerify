@@ -1,4 +1,4 @@
-namespace SoftVerify.Assertions;
+namespace SoftVerify.AssertionsHelpers;
 
 /// <summary>Provides generic numeric assertions.</summary>
 /// <typeparam name="T">A numeric type.</typeparam>

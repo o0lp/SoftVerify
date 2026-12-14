@@ -1,4 +1,4 @@
-﻿global using SoftVerify.Assertions.Interfaces;
+﻿global using SoftVerify.AssertionsHelpers.Interfaces;
 global using SoftVerify.Exceptions;
 global using SoftVerify.Logging;
 global using System.Net;

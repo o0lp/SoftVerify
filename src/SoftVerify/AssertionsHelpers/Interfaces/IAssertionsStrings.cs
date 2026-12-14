@@ -1,4 +1,4 @@
-﻿namespace SoftVerify.Assertions.Interfaces;
+﻿namespace SoftVerify.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Interface for performing assertions on string values to verify expected outcomes.

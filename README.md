@@ -4,40 +4,46 @@ SoftVerify collects assertion failures so a test can report multiple problems in
 ## Packages
 
 - `SoftVerify` contains framework-independent assertions and logging.
-- `SoftVerify.MSTest` provides MSTest integration through `BaseLog.AssertAll()`.
+- `SoftVerify.MSTest` provides MSTest integration through `SoftVerifyTestMethodAttribute`.
 
 Both packages currently target .NET 10.
 
 ## Usage
 
-For MSTest, install both `SoftVerify` and `SoftVerify.MSTest`. Create a separate `BaseLog` per test, run assertions against it, then check the collected results at the end of the test. By default, failed assertions are recorded and execution continues. Pass `failHard: true` to a `Verify` overload to throw `SoftAssertionException` immediately when that assertion fails.
+For MSTest, install both `SoftVerify` and `SoftVerify.MSTest`, then use `[SoftVerifyTestMethod]` on each test to get an isolated log and automatic aggregated failure handling. This does not require inheriting from a SoftVerify base class, so existing test-class base classes remain usable. Import the assertion factories with `using static` once per file; no alias or per-test `BaseLog` setup is needed. By default, failed assertions are recorded and execution continues. Pass `failHard: true` to a `Verify` overload to throw `SoftAssertionException` immediately when that assertion fails.
 
 ```csharp
-using SoftVerify.Assertions;
-using SoftVerify.Logging;
 using SoftVerify.MSTest;
+using static SoftVerify.Assertions.Assertions;
 
 [TestClass]
 public sealed class ExampleTests
 {
-	private BaseLog _log = null!;
-
-	[TestInitialize]
-	public void Initialize() => _log = new BaseLog();
-
-	[TestCleanup]
-	public void AssertSoftFailures() => _log.AssertAll();
-
-	[TestMethod]
+	[SoftVerifyTestMethod]
 	public void ValuesAreChecked()
 	{
-		Assertions.Verify("actual", _log).Equals("expected", "sample value");
-		Assertions.Verify(42, _log).Equals(42, "sample number");
+		Verify("actual").Equals("expected", "sample value");
+		Verify(42).Equals(42, "sample number");
 	}
 }
 ```
 
-For other test frameworks, use `BaseLog.ThrowIfFailed()` in the test's cleanup/teardown phase. It throws `SoftAssertionException` with all failed assertions.
+For other test frameworks, or MSTest tests that need to keep `[TestMethod]`, start an isolated log scope and check it in the framework's cleanup/teardown phase:
+
+```csharp
+using SoftVerify.Logging;
+using static SoftVerify.Assertions.Assertions;
+
+using var scope = TestLogs.BeginScope();
+Verify("actual").Equals("expected", "sample value");
+scope.Log.ThrowIfFailed();
+```
+
+Omitting the `BaseLog` parameter uses the current asynchronous test log. Explicit logs remain supported when a test needs separate assertion groups.
+
+## Test coverage
+
+The MSTest project collects line coverage for the production library and fails test runs below a 91% total line-coverage threshold (strictly above 90%). Coverage is emitted in Cobertura format at Coverlet's default output location. Run the `SoftVerify.MSTest` test project to collect coverage; add or update focused tests when production changes reduce coverage.
 
 ## Assertion coverage
 
