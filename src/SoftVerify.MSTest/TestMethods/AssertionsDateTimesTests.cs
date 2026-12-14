@@ -2,7 +2,7 @@ namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.DateTimes)]
-public sealed class AssertionsDateTimesTests : BaseTest
+public sealed class AssertionsDateTimesTests
 {
     [TestMethod]
     [TestCategory(TestTrait.Negative)]

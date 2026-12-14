@@ -3,13 +3,12 @@ SoftVerify collects assertion failures so a test can report multiple problems in
 
 ## Packages
 
-- `SoftVerify` contains framework-independent assertions and logging.
-- `SoftVerify.MSTest` provides MSTest integration, including the optional `SoftVerifyTestBase` lifecycle helper.
+- `SoftVerify` contains assertions, logging, and the current MSTest integration, including the optional `BaseTest` lifecycle helper.
 The packages target .NET 10.
 
 ## Usage
 
-Use the framework-independent `SoftVerify` package with any test framework. Import `SoftVerify.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Value assertions return the original value, so multiple expectations can be chained against the same actual value. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current console output. Failed assertions are recorded and execution continues by default. In the framework's teardown, call `Assertions.TakeSummary()` and fail the test if its `Failed` count is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
+Use the `SoftVerify` package with MSTest. Import `SoftVerify.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Value assertions return the original value, so multiple expectations can be chained against the same actual value. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current test output when using `BaseTest`; otherwise configure a writer through `TestLogs.BeginScope`. Failed assertions are recorded and execution continues by default. Tests that do not inherit `BaseTest` should fail in their own teardown when `Assertions.TakeSummary().Failed` is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -42,7 +41,7 @@ Taking the summary resets the counts; take it once after each test. The console 
 
 ### Optional MSTest base class
 
-MSTest consumers can inherit from `SoftVerifyTestBase` in the `SoftVerify.MSTest` package to create an isolated ambient log during test initialization, write assertion output to the MSTest test result, and fail cleanup if any soft assertions failed. This is opt-in; consumers can continue managing `TestLogs` and cleanup themselves.
+MSTest consumers can inherit from `BaseTest` to create an isolated ambient log during test initialization, write assertion output to the MSTest test result, and fail cleanup if any soft assertions failed. This is opt-in; consumers can continue managing `TestLogs` and cleanup themselves.
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -51,7 +50,7 @@ using SoftVerify.Extensions;
 using SoftVerify.MSTest;
 
 [TestClass]
-public sealed class ExampleTests : SoftVerifyTestBase
+public sealed class ExampleTests : BaseTest
 {
 	[TestMethod]
 	public void ValuesAreChecked()

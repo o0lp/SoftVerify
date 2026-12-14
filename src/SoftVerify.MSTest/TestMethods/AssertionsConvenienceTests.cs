@@ -2,7 +2,7 @@ namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Verify)]
-public sealed class AssertionsConvenienceTests : BaseTest
+public sealed class AssertionsConvenienceTests
 {
     [TestMethod]
     [TestCategory(TestTrait.Positive)]

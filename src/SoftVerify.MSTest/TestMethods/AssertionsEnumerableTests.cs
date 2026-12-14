@@ -2,7 +2,7 @@ namespace SoftVerify.MSTest.TestMethods;
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Enumerable)]
-public sealed class AssertionsEnumerableTests : BaseTest
+public sealed class AssertionsEnumerableTests
 {
     [TestMethod]
     [TestCategory(TestTrait.Negative)]
