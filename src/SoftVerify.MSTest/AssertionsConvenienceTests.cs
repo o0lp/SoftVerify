@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Verify")]
+[TestCategory(TestTrait.Unit, TestTrait.Verify)]
 public sealed class AssertionsConvenienceTests
 {
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void VerifyUsesTheCurrentTestLogWithoutAnExplicitLogger()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -18,7 +18,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public async Task ExceptionAssertionsUseTheCurrentTestLogWithoutAnExplicitLogger()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -32,7 +32,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void BooleanFactoryUsesAmbientLog()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -43,7 +43,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void GenericNumericFactoryUsesAmbientLog()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -54,7 +54,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void EnumFactoryUsesAmbientLog()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -65,7 +65,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void StatusCodeFactoryUsesAmbientLog()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -76,7 +76,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void SyncExceptionFactoryUsesAmbientLog()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -89,7 +89,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void AmbientVerifyRecordsFailureInCurrentScope()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -100,7 +100,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void ExplicitLoggerOverridesAmbientScope()
     {
         using var scope = TestLogs.BeginScope(TextWriter.Null);
@@ -113,7 +113,7 @@ public sealed class AssertionsConvenienceTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void NestedScopesRestoreThePreviousLogger()
     {
         using var outerScope = TestLogs.BeginScope(TextWriter.Null);

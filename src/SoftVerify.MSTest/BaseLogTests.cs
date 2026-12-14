@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Logging")]
+[TestCategory(TestTrait.Unit, TestTrait.Logging)]
 public sealed class BaseLogTests
 {
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void ThrowIfFailedAggregatesEverySoftAssertionFailure()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -20,7 +20,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void LogEntriesRemainConsistentDuringConcurrentWrites()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -31,7 +31,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void InfoAddsAnEntryAndIncrementsInfoCount()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -43,7 +43,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void WarningIsCountedWithoutChangingOtherLevels()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -56,7 +56,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void ErrorOverloadRecordsErrorDetails()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -68,7 +68,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void PassRecordsPassEntryWithoutFailure()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -80,7 +80,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void FailRecordsEntryBeforeThrowingInHardMode()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -93,7 +93,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void ResultFilePathsAreUniqueWithoutCaseSensitivity()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -104,7 +104,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void ClearingResultFilePathsLeavesLogEntriesUntouched()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -118,7 +118,7 @@ public sealed class BaseLogTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void ReturnedEntryListIsDetachedFromLogSnapshot()
     {
         var log = new BaseLog(output: TextWriter.Null);

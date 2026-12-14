@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.DateTime")]
+[TestCategory(TestTrait.Unit, TestTrait.DateTimes)]
 public sealed class AssertionsDateTimesTests
 {
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void DateTimeAssertionsUseInclusiveToleranceAndUtcInstantSemantics()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -18,7 +18,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void DateTimeEqualityPassesForSameValue()
     {
         var value = new DateTime(2026, 12, 13, 12, 0, 0, DateTimeKind.Utc);
@@ -30,7 +30,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void DateTimeEqualityFailsForDifferentTicks()
     {
         var actual = new DateTime(2026, 12, 13, 12, 0, 0);
@@ -42,7 +42,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void IsBeforePassesForEarlierValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -53,7 +53,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IsBeforeFailsForEqualValues()
     {
         var value = new DateTime(2026, 1, 1);
@@ -65,7 +65,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void IsAfterPassesForLaterValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -76,7 +76,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IsAfterFailsForEqualValues()
     {
         var value = new DateTime(2026, 1, 1);
@@ -88,7 +88,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void IsWithinAcceptsExactToleranceBoundary()
     {
         var expected = new DateTime(2026, 1, 1);
@@ -100,7 +100,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IsWithinFailsBeyondTolerance()
     {
         var expected = new DateTime(2026, 1, 1);
@@ -112,7 +112,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void IsWithinRejectsNegativeTolerance()
     {
         var value = new DateTime(2026, 1, 1);
@@ -122,7 +122,7 @@ public sealed class AssertionsDateTimesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void DateTimeOffsetWithinComparesDifferentInstants()
     {
         var actual = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);

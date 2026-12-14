@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.Enums")]
+[TestCategory(TestTrait.Unit, TestTrait.Enums)]
 public sealed class AssertionsEnumsTests
 {
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void EnumAssertionsDetectUndefinedUnderlyingValues()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -17,7 +17,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void EnumEqualityPassesForSameValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -28,7 +28,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void EnumEqualityFailsForDifferentValues()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -39,7 +39,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void EnumNotDefinedPassesForUndefinedValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -50,7 +50,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void EnumNotDefinedFailsForNamedValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -61,7 +61,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void EnumDefinedFailsForUnnamedValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -72,7 +72,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void EnumDefinedAcceptsZeroWhenZeroIsNamed()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -83,7 +83,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void FlagsCombinationIsNotDefinedUnlessCombinationIsNamed()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -94,7 +94,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void SignedUnderlyingEnumAcceptsMinimumNamedValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -105,7 +105,7 @@ public sealed class AssertionsEnumsTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void SignedUnderlyingEnumRejectsUnlistedIntermediateValue()
     {
         var log = new BaseLog(output: TextWriter.Null);

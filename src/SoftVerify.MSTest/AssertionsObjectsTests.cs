@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.Objects")]
+[TestCategory(TestTrait.Unit, TestTrait.Objects)]
 public sealed class AssertionsObjectsTests
 {
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void ObjectEqualityIsStructuralAndCaseSensitiveForValues()
     {
         var equivalentLog = new BaseLog(output: TextWriter.Null);
@@ -27,7 +27,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void ObjectAssertionsCoverTypeNullAndReferenceIdentity()
     {
         var instance = new List<int> { 1 };
@@ -44,7 +44,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void IsNullPassesForNullReference()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -55,7 +55,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IsNullFailsForNonNullValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -66,7 +66,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IsNotNullFailsForNullReference()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -77,7 +77,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IsInstanceOfFailsForUnrelatedType()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -88,7 +88,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IsNotInstanceOfFailsForAssignableType()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -99,7 +99,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void AreSameFailsForEqualButDistinctReferences()
     {
         var actual = new List<int> { 1, 2 };
@@ -112,7 +112,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void AreNotSameFailsForSameReference()
     {
         var instance = new object();
@@ -124,7 +124,7 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void StructuralObjectEqualityDistinguishesNullAndEmptyObjects()
     {
         var log = new BaseLog(output: TextWriter.Null);

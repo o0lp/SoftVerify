@@ -1,6 +1,3 @@
-using SoftVerify.Exceptions;
-using SoftVerify.Logging;
-
 namespace SoftVerify.MSTest;
 
 /// <summary>

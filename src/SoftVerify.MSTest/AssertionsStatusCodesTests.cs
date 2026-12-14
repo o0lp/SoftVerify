@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.HttpStatus")]
+[TestCategory(TestTrait.Unit, TestTrait.HttpStatus)]
 public sealed class AssertionsStatusCodesTests
 {
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void HttpStatusAssertionsCoverStatusClassesAndInclusiveRanges()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -20,7 +20,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void ExactStatusCodeEqualityPasses()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -31,7 +31,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void ExactStatusCodeEqualityFailsForDifferentStatuses()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -42,7 +42,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void SuccessRangeIncludesBothBoundaryCodes()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -54,7 +54,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void SuccessRangeRejectsCodesOutsideItsClass()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -66,7 +66,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void RedirectAndClientErrorUpperBoundariesAreIncluded()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -78,7 +78,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void ServerErrorAssertionRejectsNonServerStatus()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -89,7 +89,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void CustomStatusCodesAreComparedByNumericValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -100,7 +100,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void StatusRangeRejectsValueAboveMaximum()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -111,7 +111,7 @@ public sealed class AssertionsStatusCodesTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void ReversedStatusRangeThrowsArgumentException()
     {
         var assertion = Verify(System.Net.HttpStatusCode.OK, new BaseLog(output: TextWriter.Null));

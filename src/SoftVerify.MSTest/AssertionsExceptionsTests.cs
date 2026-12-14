@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.Exceptions")]
+[TestCategory(TestTrait.Unit, TestTrait.Exceptions)]
 public sealed class AssertionsExceptionsTests
 {
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public async Task ExceptionAssertionsSupportSyncAsyncAndExactTypes()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -30,7 +30,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void SyncThrowsAcceptsExactExpectedType()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -43,7 +43,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void SyncThrowsRejectsDerivedTypeWhenExactTypeRequested()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -56,7 +56,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void SyncThrowsRejectsUnexpectedExceptionType()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -69,7 +69,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void SyncThrowsFailsWhenActionDoesNotThrow()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -81,7 +81,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void SyncThrowsHonorsFailHard()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -93,7 +93,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public async Task AsyncThrowsAcceptsExactExpectedType()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -106,7 +106,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public async Task AsyncThrowsRejectsUnexpectedExceptionType()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -119,7 +119,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public async Task AsyncThrowsFailsWhenActionCompletesNormally()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -131,7 +131,7 @@ public sealed class AssertionsExceptionsTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void NullSyncActionIsRejectedImmediately()
     {
         var log = new BaseLog(output: TextWriter.Null);

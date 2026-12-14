@@ -1,13 +1,11 @@
-using SoftVerify.Logging;
-
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.Strings")]
+[TestCategory(TestTrait.Unit, TestTrait.Strings)]
 public sealed class AssertionsStringsTests
 {
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void ContainsChecksOnlyWhetherActualContainsExpected()
     {
         var passingLog = new BaseLog(output: TextWriter.Null);
@@ -21,7 +19,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void StringEqualityIsOrdinalAndDoesNotTrimWhitespace()
     {
         var caseInsensitiveLog = new BaseLog(output: TextWriter.Null);
@@ -45,7 +43,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void StringAssertionsCoverPrefixesSuffixesRegexAndWhitespace()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -62,7 +60,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void EqualityAcceptsMatchingNullValues()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -73,7 +71,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void DoesNotEqualPassesForDifferentStrings()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -84,7 +82,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void DoesNotEqualFailsForOrdinalCaseInsensitiveMatch()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -95,7 +93,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void ContainsCanIgnoreCase()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -106,7 +104,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void StartsWithFailsWhenPrefixIsNotAtBeginning()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -117,7 +115,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void EndsWithFailsWhenSuffixDiffers()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -128,7 +126,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void EmptyPrefixAndSuffixMatchNonNullString()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -141,7 +139,7 @@ public sealed class AssertionsStringsTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void NullExpectedSubstringThrowsArgumentNullException()
     {
         var assertion = Verify("content", new BaseLog(output: TextWriter.Null));

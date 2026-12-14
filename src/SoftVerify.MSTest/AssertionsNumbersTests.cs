@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.Numbers")]
+[TestCategory(TestTrait.Unit, TestTrait.Numbers)]
 public sealed class AssertionsNumbersTests
 {
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Exploratory)]
     public void NumericAssertionsSupportBoundsAndTolerance()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -22,7 +22,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void IntegerEqualityAndInequalityUseExpectedValue()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -34,7 +34,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void IntegerComparisonsSupportStrictBounds()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -46,7 +46,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IntegerEqualityFailsForDifferentValues()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -57,7 +57,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IntegerInequalityFailsForEqualValues()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -68,7 +68,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IntegerComparisonFailsAtStrictBoundary()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -80,7 +80,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void IntegerInclusiveRangeAcceptsBothEndpoints()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -92,7 +92,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Exploratory)]
     public void IntegerRangeRejectsReversedBounds()
     {
         var assertion = Verify(2, new BaseLog(output: TextWriter.Null));
@@ -101,7 +101,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void IntegerToleranceRejectsNegativeTolerance()
     {
         var assertion = Verify(2, new BaseLog(output: TextWriter.Null));
@@ -110,7 +110,7 @@ public sealed class AssertionsNumbersTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Exploratory)]
     public void IntegerToleranceHandlesExtremeDifferenceWithoutOverflow()
     {
         var log = new BaseLog(output: TextWriter.Null);

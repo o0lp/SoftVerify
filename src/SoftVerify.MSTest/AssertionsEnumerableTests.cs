@@ -1,11 +1,11 @@
 namespace SoftVerify.MSTest;
 
 [TestClass]
-[TestCategory("Assertions.Enumerable")]
+[TestCategory(TestTrait.Unit, TestTrait.Enumerable)]
 public sealed class AssertionsEnumerableTests
 {
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void GenericCollectionAssertionsHandleNullOrderingDuplicatesAndPredicates()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -27,7 +27,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void NullSequenceCanBeAssertedNull()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -38,7 +38,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void EmptySequencePassesIsEmpty()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -49,7 +49,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void NullSequenceDoesNotPassIsEmpty()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -60,7 +60,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void EmptySequenceFailsIsNotEmpty()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -71,7 +71,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void SequenceCountMatchesExpectedCount()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -82,7 +82,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void SequenceCountMismatchIsRecorded()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -93,7 +93,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void NegativeExpectedCountThrowsArgumentOutOfRangeException()
     {
         var assertion = Verify(new[] { 1 }, new BaseLog(output: TextWriter.Null));
@@ -102,7 +102,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void SequenceEqualityUsesOrderByDefault()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -113,7 +113,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void SequenceEqualityRejectsDifferentOrderByDefault()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -124,7 +124,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Positive")]
+    [TestCategory(TestTrait.Positive)]
     public void StringSequenceMembershipCanUseCustomComparer()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -135,7 +135,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Negative")]
+    [TestCategory(TestTrait.Negative)]
     public void AllSatisfyFailsWhenAnyElementViolatesPredicate()
     {
         var log = new BaseLog(output: TextWriter.Null);
@@ -146,7 +146,7 @@ public sealed class AssertionsEnumerableTests
     }
 
     [TestMethod]
-    [TestCategory("Exploratory")]
+    [TestCategory(TestTrait.Negative)]
     public void AnySatisfyFailsForEmptySequence()
     {
         var log = new BaseLog(output: TextWriter.Null);
