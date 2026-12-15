@@ -1,3 +1,4 @@
+- Added assertions: HTTP status helpers, richer sequence and enum checks, dictionaries (`VerifyDictionary`), `Guid`, `TimeSpan`, `Uri`, `HttpResponseMessage`, `DoesNotThrow`, `ThrowsWithMessage` and `EventuallyAsync` polling; assertion `message` is now optional on every method.
 [[_TOC_]]
 
 ## 0.1.0

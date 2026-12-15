@@ -22,7 +22,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     public object? Actual { get; } = actual;
 
     /// <inheritdoc/>
-    public void Equals(object? expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented)
+    public void Equals(object? expected, string? message = null, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented)
     {
         Expected = expected;
         var expectedJson = SoftlyJson.Serialize(expected, nullValueHandling, formatting);
@@ -55,7 +55,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     }
 
     /// <inheritdoc/>
-    public void IsNull(string message)
+    public void IsNull(string? message = null)
     {
         var description = new StringBuilder()
             .AppendLine("Assertion: IsNull")
@@ -73,27 +73,27 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     }
 
     /// <inheritdoc/>
-    public void IsNotNull(string message) => RecordTypeResult(Actual is not null, message, "IsNotNull", "non-null value", Actual?.ToString() ?? "<null>", "Expected a non-null value.");
+    public void IsNotNull(string? message = null) => RecordTypeResult(Actual is not null, message, "IsNotNull", "non-null value", Actual?.ToString() ?? "<null>", "Expected a non-null value.");
 
     /// <inheritdoc/>
-    public void IsInstanceOf<T>(string message) => RecordTypeResult(Actual is T, message, "IsInstanceOf",
+    public void IsInstanceOf<T>(string? message = null) => RecordTypeResult(Actual is T, message, "IsInstanceOf",
         typeof(T).Name, Actual?.GetType().Name ?? "null", $"Expected a value assignable to '{typeof(T).Name}', but was '{Actual?.GetType().Name ?? "null"}'.");
 
     /// <inheritdoc/>
-    public void IsNotInstanceOf<T>(string message) => RecordTypeResult(Actual is not T, message, "IsNotInstanceOf",
+    public void IsNotInstanceOf<T>(string? message = null) => RecordTypeResult(Actual is not T, message, "IsNotInstanceOf",
         $"not {typeof(T).Name}", Actual?.GetType().Name ?? "null", $"Expected a value not assignable to '{typeof(T).Name}'.");
 
     /// <inheritdoc/>
-    public void AreSame(object? expected, string message) => RecordTypeResult(ReferenceEquals(Actual, expected), message,
+    public void AreSame(object? expected, string? message = null) => RecordTypeResult(ReferenceEquals(Actual, expected), message,
         "AreSame", "same object reference", ReferenceEquals(Actual, expected) ? "same object reference" : "different object reference",
         "Expected actual and expected values to reference the same object.");
 
     /// <inheritdoc/>
-    public void AreNotSame(object? expected, string message) => RecordTypeResult(!ReferenceEquals(Actual, expected), message,
+    public void AreNotSame(object? expected, string? message = null) => RecordTypeResult(!ReferenceEquals(Actual, expected), message,
         "AreNotSame", "different object references", ReferenceEquals(Actual, expected) ? "same object reference" : "different object references",
         "Expected actual and expected values to reference different objects.");
 
-    private void RecordTypeResult(bool passed, string message, string assertion, string expected, string actual, string failureReason)
+    private void RecordTypeResult(bool passed, string? message, string assertion, string expected, string actual, string failureReason)
     {
         var details = new StringBuilder()
             .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")

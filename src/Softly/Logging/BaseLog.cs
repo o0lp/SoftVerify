@@ -294,12 +294,12 @@ public class BaseLog
     /// <param name="isAssertion">If log is from assertion.</param>
     /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
     /// <param name="assertionOptions">Options for controlling the output of passing assertions.</param>
-    public void Pass(string msg, string passReason, bool isAssertion, string? assertionDetails = null, AssertionOptions? assertionOptions = null)
+    public void Pass(string? msg, string passReason, bool isAssertion, string? assertionDetails = null, AssertionOptions? assertionOptions = null)
     {
         if (isAssertion)
         {
             var options = assertionOptions ?? AssertionOptions;
-            msg = LogSanitizer.Apply(msg, options)!;
+            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options)!;
             assertionDetails = LogSanitizer.Apply(assertionDetails, options);
             passReason = LogSanitizer.Apply(passReason, options)!;
             RecordAssertion(
@@ -309,6 +309,7 @@ public class BaseLog
             return;
         }
 
+        msg ??= string.Empty;
         WriteLine($"[PASS] {msg}", false);
         AddEntry(new BaseConsoleLog(msg, LogLevel.Pass, passReason, false));
     }
@@ -320,7 +321,7 @@ public class BaseLog
     /// <param name="error">The associated error.</param>
     /// <param name="isAssertion">If log is from assertion.</param>
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
-    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
+    public void Fail(string? msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
         Fail(msg, error, isAssertion, failHard, assertionDetails: null, assertionOptions: null);
     }
@@ -334,13 +335,14 @@ public class BaseLog
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
     /// <param name="assertionOptions">Optional options overriding the active log defaults.</param>
-    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
+    public void Fail(string? msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
     {
         ArgumentNullException.ThrowIfNull(error);
+        msg ??= string.Empty;
         var options = assertionOptions ?? AssertionOptions;
         if (isAssertion)
         {
-            msg = LogSanitizer.Apply(msg, options)!;
+            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options)!;
             assertionDetails = LogSanitizer.Apply(assertionDetails, options);
             error = new ErrorMessage(LogSanitizer.Apply(error.FailureReason.TrimStart('\r', '\n'), options)!, error.StackTrace);
         }
@@ -536,5 +538,19 @@ public class BaseLog
             {
                 WriteLine($"{BaseConsoleLog.FormatFailure(failEntry)}{Environment.NewLine}", false);
             });
+    }
+
+    private static string DescribeAssertion(string? message, string? assertionDetails)
+    {
+        if (!string.IsNullOrWhiteSpace(message))
+        {
+            return message;
+        }
+
+        const string prefix = "Assertion:";
+        var firstLine = assertionDetails?.TrimStart().Split('\n', 2)[0].Trim();
+        return firstLine is not null && firstLine.StartsWith(prefix, StringComparison.Ordinal)
+            ? firstLine[prefix.Length..].Trim()
+            : "Assertion";
     }
 }

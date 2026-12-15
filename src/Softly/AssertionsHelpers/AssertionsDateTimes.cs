@@ -13,16 +13,16 @@ public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T,
     public BaseLog Logging { get; } = logging;
 
     /// <inheritdoc/>
-    public void Equals(T expected, string message) => Record(Actual.CompareTo(expected) == 0, message, $"Expected '{expected}', actual '{Actual}'.", "Equals", expected, Actual);
+    public void Equals(T expected, string? message = null) => Record(Actual.CompareTo(expected) == 0, message, $"Expected '{expected}', actual '{Actual}'.", "Equals", expected, Actual);
 
     /// <inheritdoc/>
-    public void IsBefore(T expected, string message) => Record(Actual.CompareTo(expected) < 0, message, $"Expected '{Actual}' to be before '{expected}'.", "IsBefore", $"before {expected}", Actual);
+    public void IsBefore(T expected, string? message = null) => Record(Actual.CompareTo(expected) < 0, message, $"Expected '{Actual}' to be before '{expected}'.", "IsBefore", $"before {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsAfter(T expected, string message) => Record(Actual.CompareTo(expected) > 0, message, $"Expected '{Actual}' to be after '{expected}'.", "IsAfter", $"after {expected}", Actual);
+    public void IsAfter(T expected, string? message = null) => Record(Actual.CompareTo(expected) > 0, message, $"Expected '{Actual}' to be after '{expected}'.", "IsAfter", $"after {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsWithin(T expected, TimeSpan tolerance, string message)
+    public void IsWithin(T expected, TimeSpan tolerance, string? message = null)
     {
         if (tolerance < TimeSpan.Zero)
         {
@@ -33,7 +33,7 @@ public sealed class AssertionsDateTimes<T>(T actual, BaseLog logging, Func<T, T,
             $"Expected '{Actual}' to be within '{tolerance}' of '{expected}'.", "IsWithin", $"{expected} ± {tolerance}", Actual);
     }
 
-    private void Record(bool passed, string message, string failureReason, string assertion, object expected, object actual)
+    private void Record(bool passed, string? message, string failureReason, string assertion, object expected, object actual)
     {
         var details = new StringBuilder()
             .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")

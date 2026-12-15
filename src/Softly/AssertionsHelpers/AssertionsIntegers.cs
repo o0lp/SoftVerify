@@ -26,29 +26,29 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     /// </summary>
     /// <param name="expected">The expected value to compare against.</param>
     /// <param name="message">The message to display if the values do not match.</param>
-    public void Equals(int expected, string message) => RecordResult(expected, message, shouldEqual: true);
+    public void Equals(int expected, string? message = null) => RecordResult(expected, message, shouldEqual: true);
 
     /// <summary>
     /// Checks if the actual value does not match the expected value and provides a message if it does.
     /// </summary>
     /// <param name="expected">The expected value to compare against.</param>
     /// <param name="message">The message to display if the values do not match.</param>
-    public void DoesNotEqual(int expected, string message) => RecordResult(expected, message, shouldEqual: false);
+    public void DoesNotEqual(int expected, string? message = null) => RecordResult(expected, message, shouldEqual: false);
 
     /// <inheritdoc/>
-    public void IsGreaterThan(int expected, string message) => RecordComparison(Actual > expected, expected, message, "greater than");
+    public void IsGreaterThan(int expected, string? message = null) => RecordComparison(Actual > expected, expected, message, "greater than");
 
     /// <inheritdoc/>
-    public void IsGreaterThanOrEqualTo(int expected, string message) => RecordComparison(Actual >= expected, expected, message, "greater than or equal to");
+    public void IsGreaterThanOrEqualTo(int expected, string? message = null) => RecordComparison(Actual >= expected, expected, message, "greater than or equal to");
 
     /// <inheritdoc/>
-    public void IsLessThan(int expected, string message) => RecordComparison(Actual < expected, expected, message, "less than");
+    public void IsLessThan(int expected, string? message = null) => RecordComparison(Actual < expected, expected, message, "less than");
 
     /// <inheritdoc/>
-    public void IsLessThanOrEqualTo(int expected, string message) => RecordComparison(Actual <= expected, expected, message, "less than or equal to");
+    public void IsLessThanOrEqualTo(int expected, string? message = null) => RecordComparison(Actual <= expected, expected, message, "less than or equal to");
 
     /// <inheritdoc/>
-    public void IsInRange(int minimum, int maximum, string message)
+    public void IsInRange(int minimum, int maximum, string? message = null)
     {
         if (minimum > maximum)
         {
@@ -59,7 +59,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     }
 
     /// <inheritdoc/>
-    public void IsCloseTo(int expected, int tolerance, string message)
+    public void IsCloseTo(int expected, int tolerance, string? message = null)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(tolerance);
 
@@ -72,7 +72,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     /// <param name="expected">The expected value to compare against.</param>
     /// <param name="message">A descriptive message for the assertion.</param>
     /// <param name="shouldEqual">Whether the values are expected to be equal.</param>
-    private void RecordResult(int expected, string message, bool shouldEqual)
+    private void RecordResult(int expected, string? message, bool shouldEqual)
     {
         Expected = expected;
         var matches = shouldEqual ? Actual == Expected : Actual != Expected;
@@ -91,7 +91,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
         }
     }
 
-    private void RecordComparison(bool passed, int expected, string message, string comparison)
+    private void RecordComparison(bool passed, int expected, string? message, string comparison)
     {
         Expected = expected;
         var description = new StringBuilder()

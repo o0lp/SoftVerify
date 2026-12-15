@@ -27,7 +27,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
     /// <param name="expected">A list of expected values to compare against.</param>
     /// <param name="message">A message describing the assertion failure, if any.</param>
     /// <param name="sortLists">Flag to determine whether to sort the lists before comparison.</param>
-    public void Equals(List<string> expected, string message, bool sortLists = false)
+    public void Equals(List<string> expected, string? message = null, bool sortLists = false)
     {
         Expected = expected;
         AreEqual(message, sortLists);
@@ -38,7 +38,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
     /// </summary>
     /// <param name="message">Message to describe the assertion.</param>
     /// <param name="sortLists">Flag to determine whether to sort the lists before comparison.</param>
-    private void AreEqual(string message, bool sortLists = false)
+    private void AreEqual(string? message, bool sortLists = false)
     {
         var actual = Actual;
         var expected = Expected;

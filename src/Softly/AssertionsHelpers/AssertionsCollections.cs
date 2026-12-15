@@ -26,7 +26,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
     /// </summary>
     /// <param name="expected">The expected 2D list of strings to compare against.</param>
     /// <param name="message">The message to display if the values do not match.</param>
-    public void Equals(List<List<string>> expected, string message)
+    public void Equals(List<List<string>> expected, string? message = null)
     {
         Expected = expected;
         AreEqual(message);
@@ -36,7 +36,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
     /// Checks the nested string values and dimensions for exact equality.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    private void AreEqual(string message)
+    private void AreEqual(string? message)
     {
         var description = new StringBuilder()
             .AppendLine("Assertion: Nested collection equality")

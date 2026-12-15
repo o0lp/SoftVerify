@@ -142,6 +142,18 @@ The framework-independent API includes assertions for strings, objects, integer 
 
 The extension API covers strings, numeric values, objects, sequences, dates, enums, HTTP status codes, nullable values, and synchronous/asynchronous exception assertions. Exception extensions return the caught exception on success and record a failure if the operation throws the wrong type or no exception. The `Verify` factories and `Throws` helpers remain available for explicit loggers, fail-hard behavior, and assertion operations that do not have an extension wrapper.
 
+### More assertions
+
+- **Optional messages:** every assertion's `message` is optional. When omitted, the log describes the assertion itself (for example `Equals`).
+- **HTTP status:** `IsOk`, `IsCreated`, `IsNoContent`, `IsBadRequest`, `IsUnauthorized`, `IsForbidden`, `IsNotFound` alongside the class and range checks.
+- **Sequences:** `IsNotNull`, `ContainsAll`, `HasNoDuplicates`, `IsInOrder`, `IsInDescendingOrder`, `NoneSatisfy`.
+- **Enums:** `DoesNotEqual`, `HasFlag`, `IsOneOf`.
+- **Dictionaries:** `Assertions.VerifyDictionary(map)` with `ContainsKey`, `DoesNotContainKey`, `ContainsValue`, `HasValue`, `ContainsAll`, `HasCount`, `IsEmpty`, `IsNull`.
+- **`Guid`, `TimeSpan`, `Uri`:** `Assertions.Verify(...)` overloads, including `IsCloseTo`/`IsInRange` for durations and `HasScheme`/`HasHost`/`HasPath`/`HasQueryParameter` for URLs.
+- **`HttpResponseMessage`:** `HasStatus`, `IsSuccess`, `HasHeader`, `HasHeaderValue`, `HasContentType`, `ContentContainsAsync`.
+- **Exceptions:** `DoesNotThrow`, `DoesNotThrowAsync`, `ThrowsWithMessage`, `ThrowsWithMessageAsync`.
+- **Polling:** `await Assertions.EventuallyAsync(() => api.IsReady(), TimeSpan.FromSeconds(30), "service becomes ready")` retries until true or the timeout, then records one pass or fail with the attempt count.
+
 ## Log output
 
 Log files are off by default. Enable them with `SOFTLY_ENABLE_OUTPUT_LOGS=true` (or `1`) or `SoftlyLogFiles.Enabled = true`. Each test then writes one human-readable txt report (header with test name and pass/fail summary, timestamped entries with levels, assertion numbers, expected/actual details, and a total line) to `TestResults/Softly` under the current directory, named after the test. Set `SOFTLY_LOG_DIRECTORY` or `SoftlyLogFiles.Directory` to change the folder. The MSTest and NUnit adapters attach the file to the test result; upload that folder to your reporting site. `log.ToReport()` returns the same text in memory, and `SoftlyLogFiles.Formatter` accepts a custom `ILogFormatter` for other formats.

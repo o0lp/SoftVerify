@@ -25,5 +25,5 @@ public interface IAssertionsCollections
     /// </summary>
     /// <param name="expected">The expected 2D list of strings to compare against.</param>
     /// <param name="message">The message to display if the values do not match.</param>
-    void Equals(List<List<string>> expected, string message);
+    void Equals(List<List<string>> expected, string? message = null);
 }

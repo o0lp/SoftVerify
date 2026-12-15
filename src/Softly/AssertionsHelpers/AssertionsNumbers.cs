@@ -13,25 +13,25 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
     public BaseLog Logging { get; } = logging;
 
     /// <inheritdoc/>
-    public void Equals(T expected, string message) => Record(Actual == expected, message, $"Expected '{expected}', actual '{Actual}'.", "Equals", expected, Actual);
+    public void Equals(T expected, string? message = null) => Record(Actual == expected, message, $"Expected '{expected}', actual '{Actual}'.", "Equals", expected, Actual);
 
     /// <inheritdoc/>
-    public void DoesNotEqual(T expected, string message) => Record(Actual != expected, message, $"Expected value to differ from '{expected}', actual '{Actual}'.", "DoesNotEqual", expected, Actual);
+    public void DoesNotEqual(T expected, string? message = null) => Record(Actual != expected, message, $"Expected value to differ from '{expected}', actual '{Actual}'.", "DoesNotEqual", expected, Actual);
 
     /// <inheritdoc/>
-    public void IsGreaterThan(T expected, string message) => Record(Actual > expected, message, $"Expected '{Actual}' to be greater than '{expected}'.", "IsGreaterThan", $"greater than {expected}", Actual);
+    public void IsGreaterThan(T expected, string? message = null) => Record(Actual > expected, message, $"Expected '{Actual}' to be greater than '{expected}'.", "IsGreaterThan", $"greater than {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsGreaterThanOrEqualTo(T expected, string message) => Record(Actual >= expected, message, $"Expected '{Actual}' to be greater than or equal to '{expected}'.", "IsGreaterThanOrEqualTo", $"greater than or equal to {expected}", Actual);
+    public void IsGreaterThanOrEqualTo(T expected, string? message = null) => Record(Actual >= expected, message, $"Expected '{Actual}' to be greater than or equal to '{expected}'.", "IsGreaterThanOrEqualTo", $"greater than or equal to {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsLessThan(T expected, string message) => Record(Actual < expected, message, $"Expected '{Actual}' to be less than '{expected}'.", "IsLessThan", $"less than {expected}", Actual);
+    public void IsLessThan(T expected, string? message = null) => Record(Actual < expected, message, $"Expected '{Actual}' to be less than '{expected}'.", "IsLessThan", $"less than {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsLessThanOrEqualTo(T expected, string message) => Record(Actual <= expected, message, $"Expected '{Actual}' to be less than or equal to '{expected}'.", "IsLessThanOrEqualTo", $"less than or equal to {expected}", Actual);
+    public void IsLessThanOrEqualTo(T expected, string? message = null) => Record(Actual <= expected, message, $"Expected '{Actual}' to be less than or equal to '{expected}'.", "IsLessThanOrEqualTo", $"less than or equal to {expected}", Actual);
 
     /// <inheritdoc/>
-    public void IsInRange(T minimum, T maximum, string message)
+    public void IsInRange(T minimum, T maximum, string? message = null)
     {
         if (minimum > maximum)
         {
@@ -42,7 +42,7 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
     }
 
     /// <inheritdoc/>
-    public void IsCloseTo(T expected, T tolerance, string message)
+    public void IsCloseTo(T expected, T tolerance, string? message = null)
     {
         if (tolerance < T.Zero)
         {
@@ -99,7 +99,7 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
         return T.Abs(Actual - expected) <= tolerance;
     }
 
-    private void Record(bool passed, string message, string failureReason, string assertion, object expected, object actual)
+    private void Record(bool passed, string? message, string failureReason, string assertion, object expected, object actual)
     {
         var details = new StringBuilder()
             .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
