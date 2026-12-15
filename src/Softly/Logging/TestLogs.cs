@@ -30,6 +30,8 @@ public class TestLogs
         return new TestLogScope(log, previousLog);
     }
 
+    internal static BaseLog? Current => CurrentLog.Value;
+
     internal static void Restore(BaseLog? log) => CurrentLog.Value = log;
 
     /// <summary>

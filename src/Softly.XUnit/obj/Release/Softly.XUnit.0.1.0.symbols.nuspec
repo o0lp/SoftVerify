@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Softly.XUnit</id>
+    <version>0.1.0</version>
+    <authors>o0lp</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/o0lp/Softly</projectUrl>
+    <description>xUnit (v2) adapter for Softly: per-test soft assertion logging, test output routing, and a single failure at test disposal.</description>
+    <tags>testing assertions soft-assertions softly xunit</tags>
+    <repository type="git" url="https://github.com/o0lp/Softly" commit="a474840a9231335404ac47ca3ce41cd409dab14c" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="Softly" version="0.1.0" exclude="Build,Analyzers" />
+        <dependency id="xunit.abstractions" version="2.0.3" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="Softly" version="0.1.0" exclude="Build,Analyzers" />
+        <dependency id="xunit.abstractions" version="2.0.3" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Git\copilot-worktrees\Softly\o0lp-ideal-fortnight\src\Softly.XUnit\bin\Release\net10.0\Softly.XUnit.pdb" target="lib\net10.0\Softly.XUnit.pdb" />
+    <file src="C:\Git\copilot-worktrees\Softly\o0lp-ideal-fortnight\src\Softly.XUnit\bin\Release\net8.0\Softly.XUnit.pdb" target="lib\net8.0\Softly.XUnit.pdb" />
+  </files>
+</package>

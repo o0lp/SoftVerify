@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <AssemblyName>Softly.NUnit</AssemblyName>
+    <PackageId>Softly.NUnit</PackageId>
+    <Description>NUnit adapter for Softly: per-test soft assertion logging, log file attachment, and a single failure at test teardown.</Description>
+    <PackageTags>testing;assertions;soft-assertions;softly;nunit</PackageTags>
+    <WarningsAsErrors>$(WarningsAsErrors);1591</WarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Softly\Softly.csproj" />
+    <PackageReference Include="NUnit" />
+  </ItemGroup>
+
+</Project>

@@ -54,6 +54,7 @@ public class BaseConsoleLog
     public BaseConsoleLog(string message)
     {
         Message = message;
+        EntryDateTime = DateTime.Now;
     }
 
     /// <summary>

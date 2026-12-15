@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Softly.MSTest</name>
+    </assembly>
+    <members>
+        <member name="T:Softly.MSTest.BaseLogMSTestExtensions">
+            <summary>
+            Provides MSTest integration for Softly log aggregation.
+            </summary>
+        </member>
+        <member name="M:Softly.MSTest.BaseLogMSTestExtensions.AssertAll(Softly.Logging.BaseLog)">
+            <summary>
+            Fails the current MSTest when the log contains one or more failed soft assertions.
+            </summary>
+            <param name="log">The log containing assertion results.</param>
+        </member>
+        <member name="T:Softly.MSTest.BaseTest">
+            <summary>
+            Provides opt-in per-test Softly logging and fails the MSTest when soft assertions fail.
+            </summary>
+        </member>
+        <member name="P:Softly.MSTest.BaseTest.TestContext">
+            <summary>Gets or sets the MSTest context for the current test.</summary>
+        </member>
+        <member name="P:Softly.MSTest.BaseTest.Logging">
+            <summary>Gets the log shared by ambient extensions and explicit Verify calls.</summary>
+        </member>
+        <member name="P:Softly.MSTest.BaseTest.AssertionLogOptions">
+            <summary>Gets the assertion options for each test. Override to customize output, fail-hard behavior, or case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.MSTest.BaseTest.InitializeSoftly">
+            <summary>Starts an isolated assertion log for the current test.</summary>
+        </member>
+        <member name="M:Softly.MSTest.BaseTest.CleanupSoftly">
+            <summary>Fails the current test if assertions failed, then restores the previous log.</summary>
+        </member>
+        <member name="T:Softly.MSTest.SoftlyTestLifecycle">
+            <summary>Provides reusable MSTest initialization and cleanup for consumers who do not inherit from <see cref="T:Softly.MSTest.BaseTest"/>.</summary>
+        </member>
+        <member name="M:Softly.MSTest.SoftlyTestLifecycle.Initialize(Microsoft.VisualStudio.TestTools.UnitTesting.TestContext,Softly.Logging.AssertionOptions)">
+            <summary>Starts an isolated Softly log and routes assertion output to the MSTest result.</summary>
+            <param name="testContext">The current MSTest context.</param>
+            <param name="assertionOptions">Optional pass-output defaults for this test.</param>
+            <returns>The log associated with the current test.</returns>
+        </member>
+        <member name="M:Softly.MSTest.SoftlyTestLifecycle.Cleanup(Microsoft.VisualStudio.TestTools.UnitTesting.TestContext)">
+            <summary>
+            Fails the MSTest if any soft assertions failed, writes the log file when <see cref="T:Softly.Logging.SoftlyLogFiles"/> is enabled,
+            attaches that file to the MSTest result, then restores the previous log.
+            </summary>
+            <param name="testContext">The current MSTest context, used to name and attach the log file. Optional.</param>
+        </member>
+    </members>
+</doc>

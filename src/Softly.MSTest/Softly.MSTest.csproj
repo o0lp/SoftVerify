@@ -1,25 +1,18 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <AssemblyName>Softly.MSTest</AssemblyName>
     <PackageId>Softly.MSTest</PackageId>
-    <UseVSTest>true</UseVSTest>
-    <CollectCoverage>true</CollectCoverage>
-    <CoverletOutputFormat>cobertura</CoverletOutputFormat>
-    <Threshold>91</Threshold>
-    <ThresholdType>line</ThresholdType>
-    <ThresholdStat>total</ThresholdStat>
+    <Description>MSTest adapter for Softly: per-test soft assertion logging, log file attachment, and a single failure at test cleanup.</Description>
+    <PackageTags>testing;assertions;soft-assertions;softly;mstest</PackageTags>
+    <WarningsAsErrors>$(WarningsAsErrors);1591</WarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Softly\Softly.csproj" />
-	<PackageReference Include="Microsoft.NET.Test.Sdk" />
-	<PackageReference Include="MSTest.TestAdapter" />
-	<PackageReference Include="MSTest.TestFramework" />
-    <PackageReference Include="coverlet.msbuild" PrivateAssets="all" />
+    <PackageReference Include="MSTest.TestFramework" />
   </ItemGroup>
 
 </Project>

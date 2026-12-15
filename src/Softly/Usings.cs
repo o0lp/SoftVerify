@@ -6,5 +6,7 @@ global using System.Text;
 global using Newtonsoft.Json;
 global using Softly.Enums;
 global using Softly.Extensions;
+global using System.Globalization;
 global using System.Numerics;
 global using System.Text.RegularExpressions;
+global using System.Runtime.CompilerServices;

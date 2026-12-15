@@ -1,0 +1,1937 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Softly</name>
+    </assembly>
+    <members>
+        <member name="T:Softly.Assertions">
+            <summary>
+            Provides static assertion methods for verifying different data types.
+            </summary>
+        </member>
+        <member name="M:Softly.Assertions.TakeSummary">
+            <summary>
+            Writes a summary of the current asynchronous execution context's assertions and resets its assertion counts.
+            Consumers can inspect <see cref="P:Softly.AssertionSummary.Failed"/> in their test teardown.
+            </summary>
+            <returns>The passing and failing assertion counts since the previous summary was taken.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.Boolean,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Verifies a boolean value using an assertion.
+            </summary>
+            <param name="value">The boolean value to verify.</param>
+            <param name="logging">The logging instance for assertion reporting. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>An assertion object for boolean values.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.String,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Verifies if two string values are equal using an assertion.
+            </summary>
+            <param name="actual">The actual string value.</param>
+            <param name="logging">The logging instance for assertion reporting. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>An assertion object for string values.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.Int32,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Verifies if two integer values are equal using an assertion.
+            </summary>
+            <param name="actual">The actual integer value.</param>
+            <param name="logging">The logging instance for assertion reporting. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>An assertion object for integer values.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.Collections.Generic.List{System.Collections.Generic.List{System.String}},Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Verifies if two nested list collections are equal using an assertion.
+            </summary>
+            <param name="actual">The actual list collection.</param>
+            <param name="logging">The logging instance for assertion reporting. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>An assertion object for nested list collections.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.Collections.Generic.List{System.String},Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Verifies if two lists of strings are equal using an assertion.
+            </summary>
+            <param name="actual">The actual list of strings.</param>
+            <param name="logging">The logging instance for assertion reporting. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>An assertion object for lists of strings.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.Object,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Verifies if two objects are equal using an assertion.
+            </summary>
+            <param name="actual">The actual dynamic object.</param>
+            <param name="logging">The logging instance for assertion reporting.</param>
+            <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>An assertion object for dynamic objects.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.Net.HttpStatusCode,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Factory method for creating an instance of AssertionsStatusCodes.
+            This method initializes a new AssertionsStatusCodes object using the provided
+            expected and actual HTTP status codes, as well as a logging mechanism.
+            It serves as a convenient way to instantiate the AssertionsStatusCodes class.
+            </summary>
+            <param name="actual">The actual HTTP status code to be verified.</param>
+            <param name="logging">The logging mechanism used to record assertion details. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately when an assertion fails. Defaults to false.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>An instance of IAssertionsStatusCodes initialized with the provided parameters.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify``1(System.Collections.Generic.IEnumerable{``0},Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Creates assertions for any enumerable collection.</summary>
+            <typeparam name="T">The collection element type.</typeparam>
+            <param name="actual">The sequence to verify.</param>
+            <param name="logging">The log used to record assertion results. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>Assertions for the sequence.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify``1(``0,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Creates generic numeric assertions.</summary>
+            <typeparam name="T">The numeric type.</typeparam>
+            <param name="actual">The value to verify.</param>
+            <param name="logging">The log used to record assertion results. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>Numeric assertions.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.DateTime,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Creates assertions for <see cref="T:System.DateTime"/> values.</summary>
+            <param name="actual">The date/time value to verify.</param>
+            <param name="logging">The log used to record assertion results. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+        </member>
+        <member name="M:Softly.Assertions.Verify(System.DateTimeOffset,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Creates assertions for <see cref="T:System.DateTimeOffset"/> values, comparing instants by UTC time.</summary>
+            <param name="actual">The date/time offset value to verify.</param>
+            <param name="logging">The log used to record assertion results. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+        </member>
+        <member name="M:Softly.Assertions.VerifyEnums``1(``0,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Creates assertions for enum values.</summary>
+            <typeparam name="TEnum">An enum type.</typeparam>
+            <param name="actual">The value to verify.</param>
+            <param name="logging">The log used to record assertion results. Defaults to the current test log.</param>
+            <param name="failHard">Whether to throw immediately on an assertion failure.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>Enum assertions.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Throws``1(System.Action,Softly.Logging.BaseLog,System.String,System.Boolean,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Records whether an action throws the requested exception type.</summary>
+            <typeparam name="TException">The expected exception type.</typeparam>
+            <param name="action">The action to invoke.</param>
+            <param name="logging">The log used to record assertion results.</param>
+            <param name="message">A descriptive assertion message.</param>
+            <param name="failHard">Whether a failed assertion throws immediately.</param>
+            <param name="exactType">Whether derived exception types should be rejected.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>The expected exception when thrown; otherwise null.</returns>
+        </member>
+        <member name="M:Softly.Assertions.Throws``1(System.Action,System.String,System.Boolean,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Records whether an action throws the requested exception type using the current test log.</summary>
+            <typeparam name="TException">The expected exception type.</typeparam>
+            <param name="action">The action to invoke.</param>
+            <param name="message">A descriptive assertion message.</param>
+            <param name="failHard">Whether a failed assertion throws immediately.</param>
+            <param name="exactType">Whether derived exception types should be rejected.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+        </member>
+        <member name="M:Softly.Assertions.ThrowsAsync``1(System.Func{System.Threading.Tasks.Task},Softly.Logging.BaseLog,System.String,System.Boolean,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Records whether an asynchronous action throws the requested exception type.</summary>
+            <typeparam name="TException">The expected exception type.</typeparam>
+            <param name="action">The asynchronous action to invoke.</param>
+            <param name="logging">The log used to record assertion results.</param>
+            <param name="message">A descriptive assertion message.</param>
+            <param name="failHard">Whether a failed assertion throws immediately.</param>
+            <param name="exactType">Whether derived exception types should be rejected.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+            <returns>The expected exception when thrown; otherwise null.</returns>
+        </member>
+        <member name="M:Softly.Assertions.ThrowsAsync``1(System.Func{System.Threading.Tasks.Task},System.String,System.Boolean,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Records whether an asynchronous action throws the requested exception type using the current test log.</summary>
+            <typeparam name="TException">The expected exception type.</typeparam>
+            <param name="action">The asynchronous action to invoke.</param>
+            <param name="message">A descriptive assertion message.</param>
+            <param name="failHard">Whether a failed assertion throws immediately.</param>
+            <param name="exactType">Whether derived exception types should be rejected.</param>
+            <param name="options">Passing output options for this assertion; overrides the active log options.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsBool">
+            <summary>
+            Provides assertion methods for boolean values and logs assertion results.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsBool.#ctor(System.Boolean,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Provides assertion methods for boolean values and logs assertion results.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsBool.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsBool.ActualValue">
+            <summary>
+            Gets the actual boolean value being asserted.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsBool.IsTrue(System.String)">
+            <summary>
+            Asserts that the actual boolean value is true.
+            Logs the result and assertion context using the provided message.
+            </summary>
+            <param name="message">A descriptive message for the assertion.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsBool.IsFalse(System.String)">
+            <summary>
+            Asserts that the actual boolean value is false.
+            Logs the result and assertion context using the provided message.
+            </summary>
+            <param name="message">A descriptive message for the assertion.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsCollections">
+            <summary>
+            Provides assertion methods for comparing collections of string lists and logs assertion results.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsCollections.#ctor(System.Collections.Generic.List{System.Collections.Generic.List{System.String}},Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Provides assertion methods for comparing collections of string lists and logs assertion results.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsCollections.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results and errors.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsCollections.Expected">
+            <summary>
+            Gets or sets the expected collection of string lists for assertion comparison.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsCollections.Actual">
+            <summary>
+            Gets the actual collection of string lists for assertion comparison.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsCollections.Equals(System.Collections.Generic.List{System.Collections.Generic.List{System.String}},System.String)">
+            <summary>
+            Verifies if the actual value matches the expected two-dimensional list and provides a message if they do not.
+            </summary>
+            <param name="expected">The expected 2D list of strings to compare against.</param>
+            <param name="message">The message to display if the values do not match.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsCollections.AreEqual(System.String)">
+            <summary>
+            Checks the nested string values and dimensions for exact equality.
+            </summary>
+            <param name="message">A descriptive message for the assertion.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsDateTimes`1">
+            <summary>Provides date/time assertions using the supplied difference calculation.</summary>
+            <typeparam name="T">The date/time value type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsDateTimes`1.#ctor(`0,Softly.Logging.BaseLog,System.Func{`0,`0,System.TimeSpan},System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Provides date/time assertions using the supplied difference calculation.</summary>
+            <typeparam name="T">The date/time value type.</typeparam>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsDateTimes`1.Actual">
+            <summary>Gets the actual value.</summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsDateTimes`1.Logging">
+            <summary>Gets the log used to record assertion results.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsDateTimes`1.Equals(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsDateTimes`1.IsBefore(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsDateTimes`1.IsAfter(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsDateTimes`1.IsWithin(`0,System.TimeSpan,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsEnumerable`1">
+            <summary>
+            Implements soft assertions over any enumerable sequence.
+            </summary>
+            <typeparam name="T">The element type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.#ctor(System.Collections.Generic.IEnumerable{`0},Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Implements soft assertions over any enumerable sequence.
+            </summary>
+            <typeparam name="T">The element type.</typeparam>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsEnumerable`1.Logging">
+            <summary>Gets the log used to record assertion results.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.IsNull(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.IsEmpty(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.IsNotEmpty(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.HasCount(System.Int32,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.Contains(`0,System.String,System.Collections.Generic.IEqualityComparer{`0})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.DoesNotContain(`0,System.String,System.Collections.Generic.IEqualityComparer{`0})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.Equals(System.Collections.Generic.IEnumerable{`0},System.String,System.Boolean,System.Collections.Generic.IEqualityComparer{`0})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.AllSatisfy(System.Func{`0,System.Boolean},System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnumerable`1.AnySatisfy(System.Func{`0,System.Boolean},System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsEnums`1">
+            <summary>Provides assertions for enum values.</summary>
+            <typeparam name="TEnum">An enum type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnums`1.#ctor(`0,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Provides assertions for enum values.</summary>
+            <typeparam name="TEnum">An enum type.</typeparam>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsEnums`1.Actual">
+            <summary>Gets the actual value.</summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsEnums`1.Logging">
+            <summary>Gets the log used to record assertion results.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnums`1.Equals(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnums`1.IsDefined(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsEnums`1.IsNotDefined(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsIntegers">
+            <summary>
+            Provides assertion methods for integer values and logs assertion results.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.#ctor(System.Int32,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Provides assertion methods for integer values and logs assertion results.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsIntegers.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results and errors.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsIntegers.Expected">
+            <summary>
+            Gets or sets the expected integer value for assertion comparison.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsIntegers.Actual">
+            <summary>
+            Gets the actual integer value for assertion comparison.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.Equals(System.Int32,System.String)">
+            <summary>
+            Checks if the actual value matches the expected value and provides a message if it does not.
+            </summary>
+            <param name="expected">The expected value to compare against.</param>
+            <param name="message">The message to display if the values do not match.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.DoesNotEqual(System.Int32,System.String)">
+            <summary>
+            Checks if the actual value does not match the expected value and provides a message if it does.
+            </summary>
+            <param name="expected">The expected value to compare against.</param>
+            <param name="message">The message to display if the values do not match.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.IsGreaterThan(System.Int32,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.IsGreaterThanOrEqualTo(System.Int32,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.IsLessThan(System.Int32,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.IsLessThanOrEqualTo(System.Int32,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.IsInRange(System.Int32,System.Int32,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.IsCloseTo(System.Int32,System.Int32,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsIntegers.RecordResult(System.Int32,System.String,System.Boolean)">
+            <summary>
+            Records whether the actual and expected values satisfy the selected comparison.
+            </summary>
+            <param name="expected">The expected value to compare against.</param>
+            <param name="message">A descriptive message for the assertion.</param>
+            <param name="shouldEqual">Whether the values are expected to be equal.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsLists">
+            <summary>
+            Class for handling assertion logic between two lists of strings.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsLists.#ctor(System.Collections.Generic.List{System.String},Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Class for handling assertion logic between two lists of strings.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsLists.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results and errors.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsLists.Actual">
+            <summary>
+            Gets the actual list of strings for assertion comparison.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsLists.Expected">
+            <summary>
+            Gets or sets the expected list of strings for assertion comparison.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsLists.Equals(System.Collections.Generic.List{System.String},System.String,System.Boolean)">
+            <summary>
+            Verifies that the actual value matches one of the expected values in the provided list.
+            </summary>
+            <param name="expected">A list of expected values to compare against.</param>
+            <param name="message">A message describing the assertion failure, if any.</param>
+            <param name="sortLists">Flag to determine whether to sort the lists before comparison.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsLists.AreEqual(System.String,System.Boolean)">
+            <summary>
+            Compares two lists to verify they are equal, optionally sorting them first.
+            </summary>
+            <param name="message">Message to describe the assertion.</param>
+            <param name="sortLists">Flag to determine whether to sort the lists before comparison.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsNumbers`1">
+            <summary>Provides generic numeric assertions.</summary>
+            <typeparam name="T">A numeric type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.#ctor(`0,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>Provides generic numeric assertions.</summary>
+            <typeparam name="T">A numeric type.</typeparam>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsNumbers`1.Actual">
+            <summary>Gets the actual value.</summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsNumbers`1.Logging">
+            <summary>Gets the log used to record assertion results.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.Equals(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.DoesNotEqual(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.IsGreaterThan(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.IsGreaterThanOrEqualTo(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.IsLessThan(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.IsLessThanOrEqualTo(`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.IsInRange(`0,`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsNumbers`1.IsCloseTo(`0,`0,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsObjects">
+            <summary>
+            Provides structural assertions for object values.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.#ctor(System.Object,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Provides structural assertions for object values.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsObjects.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsObjects.Expected">
+            <summary>
+            Gets the expected value from the most recent equality assertion.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsObjects.Actual">
+            <summary>
+            Gets the actual value to be validated.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.Equals(System.Object,System.String,Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.IsNull(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.IsNotNull(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.IsInstanceOf``1(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.IsNotInstanceOf``1(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.AreSame(System.Object,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsObjects.AreNotSame(System.Object,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsStatusCodes">
+            <summary>
+            Class for asserting HTTP status codes.
+            Provides methods to verify expected and actual HTTP status codes
+            with detailed logging functionality.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStatusCodes.#ctor(System.Net.HttpStatusCode,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Class for asserting HTTP status codes.
+            Provides methods to verify expected and actual HTTP status codes
+            with detailed logging functionality.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsStatusCodes.Logging">
+            <summary>
+            Property for logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsStatusCodes.Actual">
+            <summary>
+            Property for the actual HTTP status code to be verified.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStatusCodes.Equals(System.Net.HttpStatusCode,System.String)">
+            <summary>
+            Verifies that the actual HTTP status code matches the expected status code.
+            Logs assertion details including success or failure information.
+            </summary>
+            <param name="expected">The Expected Status Code</param>
+            <param name="message">A descriptive message for the assertion being performed.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStatusCodes.IsSuccess(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStatusCodes.IsRedirection(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStatusCodes.IsClientError(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStatusCodes.IsServerError(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStatusCodes.IsInRange(System.Net.HttpStatusCode,System.Net.HttpStatusCode,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.AssertionsStrings">
+            <summary>
+            Provides assertion methods for nullable string values.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.#ctor(System.String,Softly.Logging.BaseLog,System.Boolean,Softly.Logging.AssertionOptions)">
+            <summary>
+            Provides assertion methods for nullable string values.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsStrings.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsStrings.Expected">
+            <summary>
+            Gets the expected string value for the most recent assertion.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.AssertionsStrings.Actual">
+            <summary>
+            Gets the actual string value to be validated.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.Equals(System.String,System.String,System.Nullable{System.Boolean})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.DoesNotEqual(System.String,System.String,System.Nullable{System.Boolean})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.Contains(System.String,System.String,System.Nullable{System.Boolean})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.IsNullOrEmpty(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.IsNotNullOrEmpty(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.StartsWith(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>Asserts that the actual string starts with the expected value.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.EndsWith(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>Asserts that the actual string ends with the expected value.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.DoesNotContain(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>Asserts that the actual string does not contain the expected value.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.Matches(System.String,System.String,System.Text.RegularExpressions.RegexOptions)">
+            <summary>Asserts that the actual string matches the regular expression.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.IsNullOrWhiteSpace(System.String)">
+            <summary>Asserts that the actual string is null, empty, or consists only of whitespace.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.AssertionsStrings.IsNotNullOrWhiteSpace(System.String)">
+            <summary>Asserts that the actual string contains a non-whitespace character.</summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsBool">
+            <summary>
+            Interface for performing boolean assertions to verify expected outcomes.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsBool.ActualValue">
+            <summary>
+            Gets the actual boolean value being asserted.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsBool.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsBool.IsTrue(System.String)">
+            <summary>
+            Asserts that the actual boolean value is true.
+            Logs the result and assertion context using the provided message.
+            </summary>
+            <param name="message">A descriptive message for the assertion.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsBool.IsFalse(System.String)">
+            <summary>
+            Asserts that the actual boolean value is false.
+            Logs the result and assertion context using the provided message.
+            </summary>
+            <param name="message">A descriptive message for the assertion.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsCollections">
+            <summary>
+            Interface for performing assertions on collections of lists to verify equality.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsCollections.Expected">
+            <summary>
+            Gets the expected collection of lists, which serves as the benchmark for validation.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsCollections.Actual">
+            <summary>
+            Gets the actual collection of lists that needs to be compared against the expected values.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsCollections.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsCollections.Equals(System.Collections.Generic.List{System.Collections.Generic.List{System.String}},System.String)">
+            <summary>
+            Verifies if the actual value matches the expected two-dimensional list and provides a message if they do not.
+            </summary>
+            <param name="expected">The expected 2D list of strings to compare against.</param>
+            <param name="message">The message to display if the values do not match.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsDateTimes`1">
+            <summary>Defines date/time comparison assertions.</summary>
+            <typeparam name="T">The date/time value type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsDateTimes`1.Equals(`0,System.String)">
+            <summary>Asserts that the values are equal.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsDateTimes`1.IsBefore(`0,System.String)">
+            <summary>Asserts that the actual value precedes expected.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsDateTimes`1.IsAfter(`0,System.String)">
+            <summary>Asserts that the actual value follows expected.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsDateTimes`1.IsWithin(`0,System.TimeSpan,System.String)">
+            <summary>Asserts that the actual value is within the specified non-negative tolerance of expected.</summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1">
+            <summary>
+            Defines soft assertions over a sequence of values.
+            </summary>
+            <typeparam name="T">The element type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.IsNull(System.String)">
+            <summary>Asserts that the sequence is null.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.IsEmpty(System.String)">
+            <summary>Asserts that the sequence contains no elements.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.IsNotEmpty(System.String)">
+            <summary>Asserts that the sequence contains at least one element.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.HasCount(System.Int32,System.String)">
+            <summary>Asserts that the sequence has the specified number of elements.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.Contains(`0,System.String,System.Collections.Generic.IEqualityComparer{`0})">
+            <summary>Asserts that the sequence contains the specified value.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.DoesNotContain(`0,System.String,System.Collections.Generic.IEqualityComparer{`0})">
+            <summary>Asserts that the sequence does not contain the specified value.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.Equals(System.Collections.Generic.IEnumerable{`0},System.String,System.Boolean,System.Collections.Generic.IEqualityComparer{`0})">
+            <summary>Asserts that two sequences contain equal values in the same order, or as equal multisets when ignoreOrder is true.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.AllSatisfy(System.Func{`0,System.Boolean},System.String)">
+            <summary>Asserts that every element satisfies the predicate.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnumerable`1.AnySatisfy(System.Func{`0,System.Boolean},System.String)">
+            <summary>Asserts that at least one element satisfies the predicate.</summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsEnums`1">
+            <summary>Defines assertions for enum values.</summary>
+            <typeparam name="TEnum">An enum type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnums`1.Equals(`0,System.String)">
+            <summary>Asserts that the actual value equals expected.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnums`1.IsDefined(System.String)">
+            <summary>Asserts that the actual value is a defined member of its enum type.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsEnums`1.IsNotDefined(System.String)">
+            <summary>Asserts that the actual value is not a defined member of its enum type.</summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsIntegers">
+            <summary>
+            Interface for performing integer-based assertions to verify equality or inequality.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsIntegers.Expected">
+            <summary>
+            Gets the expected integer value, which serves as the benchmark for validation.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsIntegers.Actual">
+            <summary>
+            Gets the actual integer value that needs to be compared against the expected value.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsIntegers.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsLists">
+            <summary>
+            Interface for performing assertions on lists to verify equality.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsLists.Expected">
+            <summary>
+            Gets the expected list of values.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsLists.Actual">
+            <summary>
+            Gets the actual list of values to be compared against the expected list.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsLists.Equals(System.Collections.Generic.List{System.String},System.String,System.Boolean)">
+            <summary>
+            Verifies that the actual value matches one of the expected values in the provided list.
+            </summary>
+            <param name="expected">A list of expected values to compare against.</param>
+            <param name="message">A message describing the assertion failure, if any.</param>
+            <param name="sortLists">Flag to determine whether to sort the lists before comparison.</param>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1">
+            <summary>Defines numeric comparison assertions.</summary>
+            <typeparam name="T">A numeric type.</typeparam>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.Equals(`0,System.String)">
+            <summary>Asserts numeric equality.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.DoesNotEqual(`0,System.String)">
+            <summary>Asserts numeric inequality.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.IsGreaterThan(`0,System.String)">
+            <summary>Asserts that the actual value is greater than expected.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.IsGreaterThanOrEqualTo(`0,System.String)">
+            <summary>Asserts that the actual value is greater than or equal to expected.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.IsLessThan(`0,System.String)">
+            <summary>Asserts that the actual value is less than expected.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.IsLessThanOrEqualTo(`0,System.String)">
+            <summary>Asserts that the actual value is less than or equal to expected.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.IsInRange(`0,`0,System.String)">
+            <summary>Asserts that the actual value is within the inclusive range.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsNumbers`1.IsCloseTo(`0,`0,System.String)">
+            <summary>Asserts that the actual value is within the non-negative tolerance of expected.</summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects">
+            <summary>
+            Defines an interface for assertion objects used for comparing expected and actual values.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.Logging">
+            <summary>
+            Gets the logging instance used for assertion reporting.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.Expected">
+            <summary>
+            Gets the expected value in the assertion.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.Actual">
+            <summary>
+            Gets the actual value being compared in the assertion.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.Equals(System.Object,System.String,Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)">
+            <summary>
+            Asserts that the expected and actual objects are equal.
+            Performs a comparison between the provided expected object and the actual value.
+            Logs the result of the assertion, including any differences found.
+            </summary>
+            <param name="expected">The expected object to compare against the actual value.</param>
+            <param name="message">A descriptive message for the assertion.</param>
+            <param name="nullValueHandling">Specifies how null values are handled during JSON comparison.</param>
+            <param name="formatting">Specifies the formatting style for JSON output.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.IsNull(System.String)">
+            <summary>
+            Asserts that the provided object is null.
+            Logs the result of the assertion, indicating whether the object is null as expected.
+            </summary>
+            <param name="message">A descriptive message for the assertion.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.IsNotNull(System.String)">
+            <summary>Asserts that the actual value is not null.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.IsInstanceOf``1(System.String)">
+            <summary>Asserts that the actual value is assignable to the requested type.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.IsNotInstanceOf``1(System.String)">
+            <summary>Asserts that the actual value is not assignable to the requested type.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.AreSame(System.Object,System.String)">
+            <summary>Asserts that the actual and expected values are the same object reference.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsObjects.AreNotSame(System.Object,System.String)">
+            <summary>Asserts that the actual and expected values are not the same object reference.</summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes">
+            <summary>
+            Interface for verifying HTTP status code assertions.
+            Provides properties to retrieve the expected and actual status codes
+            and a method to validate their equality with detailed logging.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results and details.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.Actual">
+            <summary>
+            Gets the actual HTTP status code that is being verified.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.Equals(System.Net.HttpStatusCode,System.String)">
+            <summary>
+            Validates that the actual HTTP status code matches the expected status code.
+            Logs the assertion result, including success or failure details, using the provided message.
+            </summary>
+            <param name="expected">The Expected Status Code</param>
+            <param name="message">A descriptive message for the assertion being validated.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.IsSuccess(System.String)">
+            <summary>Asserts that the status is in the 2xx success range.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.IsRedirection(System.String)">
+            <summary>Asserts that the status is in the 3xx redirection range.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.IsClientError(System.String)">
+            <summary>Asserts that the status is in the 4xx client-error range.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.IsServerError(System.String)">
+            <summary>Asserts that the status is in the 5xx server-error range.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStatusCodes.IsInRange(System.Net.HttpStatusCode,System.Net.HttpStatusCode,System.String)">
+            <summary>Asserts that the status is in the inclusive numeric range.</summary>
+        </member>
+        <member name="T:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings">
+            <summary>
+            Interface for performing assertions on string values to verify expected outcomes.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.Expected">
+            <summary>
+            Gets the expected string value, which serves as the benchmark for validation.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.Actual">
+            <summary>
+            Gets the actual string value that needs to be compared against the expected value.
+            </summary>
+        </member>
+        <member name="P:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.Logging">
+            <summary>
+            Gets the logging mechanism used to record assertion results.
+            </summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.Equals(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>
+            Verifies that the actual text matches the expected text.
+            </summary>
+            <param name="expected">The expected text to compare against.</param>
+            <param name="message">A message describing the assertion failure, if any.</param>
+            <param name="ignoreCase">Overrides the configured case sensitivity when supplied.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.DoesNotEqual(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>
+            Verifies that the actual text does not match the expected text.
+            </summary>
+            <param name="expected">The expected text to compare against.</param>
+            <param name="message">A message describing the assertion failure, if any.</param>
+            <param name="ignoreCase">Overrides the configured case sensitivity when supplied.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.Contains(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>
+            Verifies that the actual text contains the expected text.
+            </summary>
+            <param name="expected">The expected text to compare against.</param>
+            <param name="message">A message describing the assertion failure, if any.</param>
+            <param name="ignoreCase">Overrides the configured case sensitivity when supplied.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.IsNullOrEmpty(System.String)">
+            <summary>
+            Checks whether the specified string is null or empty.
+            </summary>
+            <param name="message">A descriptive message for the assertion.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.IsNotNullOrEmpty(System.String)">
+            <summary>
+            Checks whether the specified string is not null or empty.
+            </summary>
+            <param name="message">The string to check.</param>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.StartsWith(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>Asserts that the actual text starts with the expected text.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.EndsWith(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>Asserts that the actual text ends with the expected text.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.DoesNotContain(System.String,System.String,System.Nullable{System.Boolean})">
+            <summary>Asserts that the actual text does not contain the expected text.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.Matches(System.String,System.String,System.Text.RegularExpressions.RegexOptions)">
+            <summary>Asserts that the actual text matches the regular expression pattern.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.IsNullOrWhiteSpace(System.String)">
+            <summary>Asserts that the actual text is null, empty, or whitespace.</summary>
+        </member>
+        <member name="M:Softly.AssertionsHelpers.Interfaces.IAssertionsStrings.IsNotNullOrWhiteSpace(System.String)">
+            <summary>Asserts that the actual text contains a non-whitespace character.</summary>
+        </member>
+        <member name="T:Softly.AssertionSummary">
+            <summary>
+            Contains the number of passed and failed assertions recorded since the previous summary was taken.
+            </summary>
+            <param name="Passed">The number of passing assertions.</param>
+            <param name="Failed">The number of failing assertions.</param>
+        </member>
+        <member name="M:Softly.AssertionSummary.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Contains the number of passed and failed assertions recorded since the previous summary was taken.
+            </summary>
+            <param name="Passed">The number of passing assertions.</param>
+            <param name="Failed">The number of failing assertions.</param>
+        </member>
+        <member name="P:Softly.AssertionSummary.Passed">
+            <summary>The number of passing assertions.</summary>
+        </member>
+        <member name="P:Softly.AssertionSummary.Failed">
+            <summary>The number of failing assertions.</summary>
+        </member>
+        <member name="P:Softly.AssertionSummary.Total">
+            <summary>Gets the total number of recorded assertions.</summary>
+        </member>
+        <member name="T:Softly.Enums.LogLevel">
+            <summary>
+            Defines log levels for automation logging.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.Info">
+            <summary>
+            Informational log entry.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.Warning">
+            <summary>
+            Warning log entry.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.Pass">
+            <summary>
+            Log entry indicating a passing condition.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.Fail">
+            <summary>
+            Log entry indicating a failed condition.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.Error">
+            <summary>
+            Log entry for errors.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.KnownIssue">
+            <summary>
+            Log entry for known issues.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.Bug">
+            <summary>
+            Log entry for bugs.
+            </summary>
+        </member>
+        <member name="F:Softly.Enums.LogLevel.Severe">
+            <summary>
+            Indicates a severe level, typically used to represent critical or fatal conditions.
+            </summary>
+        </member>
+        <member name="T:Softly.Exceptions.ErrorMessage">
+            <summary>
+            Represents an error message containing failure reason and stack trace details.
+            </summary>
+        </member>
+        <member name="P:Softly.Exceptions.ErrorMessage.FailureReason">
+            <summary>
+            The reason for the failure or error.
+            </summary>
+        </member>
+        <member name="P:Softly.Exceptions.ErrorMessage.StackTrace">
+            <summary>
+            The stack trace associated with the error (if available).
+            </summary>
+        </member>
+        <member name="M:Softly.Exceptions.ErrorMessage.#ctor(System.Exception)">
+            <summary>
+            Initializes an ErrorMessage object using an exception.
+            </summary>
+            <param name="e">The exception to extract failure reason and stack trace from.</param>
+        </member>
+        <member name="M:Softly.Exceptions.ErrorMessage.#ctor(System.String)">
+            <summary>
+            Initializes an ErrorMessage object using a custom message.
+            </summary>
+            <param name="msg">The custom failure reason.</param>
+        </member>
+        <member name="M:Softly.Exceptions.ErrorMessage.ToString">
+            <summary>
+            Converts the error message to a full string representation containing
+            failure reason and stack trace (if available).
+            </summary>
+            <returns>A string representation of the error message.</returns>
+        </member>
+        <member name="T:Softly.Exceptions.InvalidEnumException">
+            <summary>
+            Exception thrown when an invalid value is used for an enumeration type.
+            </summary>
+        </member>
+        <member name="M:Softly.Exceptions.InvalidEnumException.#ctor">
+            <summary>
+            Default constructor: Initializes a new instance of the InvalidEnumException class.
+            </summary>
+        </member>
+        <member name="M:Softly.Exceptions.InvalidEnumException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.InvalidEnumException"/> class with a specified error message.
+            </summary>
+            <param name="message">The message that describes the error.</param>
+        </member>
+        <member name="M:Softly.Exceptions.InvalidEnumException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.InvalidEnumException"/> class with a specified error message and a reference to the inner exception that is the cause of this exception.
+            </summary>
+            <param name="message">The error message that explains the reason for the exception.</param>
+            <param name="inner">The exception that is the cause of the current exception.</param>
+        </member>
+        <member name="M:Softly.Exceptions.InvalidEnumException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.InvalidEnumException"/> class with serialized data.
+            </summary>
+            <param name="serializationInfo">The object that holds the serialized object data.</param>
+            <param name="streamingContext">The contextual information about the source or destination.</param>
+            <remarks>
+            This constructor is used during deserialization to reconstruct the exception object from a stream.
+            </remarks>
+        </member>
+        <member name="T:Softly.Exceptions.RetryLimitExceededException">
+            <summary>
+            represents errors that occur when an action exceeds its defined retry limit
+            </summary>
+        </member>
+        <member name="M:Softly.Exceptions.RetryLimitExceededException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.RetryLimitExceededException"/> class with a default error message.
+            </summary>
+        </member>
+        <member name="M:Softly.Exceptions.RetryLimitExceededException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.RetryLimitExceededException"/> class with a specified error message.
+            </summary>
+            <param name="message">The message that describes the error.</param>
+        </member>
+        <member name="M:Softly.Exceptions.RetryLimitExceededException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.RetryLimitExceededException"/> class with a reference to the inner exception
+            that is the cause of this exception.
+            </summary>
+            <param name="innerException">The exception that is the cause of the current exception.</param>
+        </member>
+        <member name="M:Softly.Exceptions.RetryLimitExceededException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.RetryLimitExceededException"/> class with a specified error message and inner exception.
+            </summary>
+            <param name="message">The message that describes the error.</param>
+            <param name="innerException">The exception that is the cause of the current exception.</param>
+        </member>
+        <member name="T:Softly.Exceptions.SoftlyException">
+            <summary>
+            Represents one or more soft assertion failures collected during a test.
+            </summary>
+        </member>
+        <member name="M:Softly.Exceptions.SoftlyException.#ctor(System.Collections.Generic.IReadOnlyCollection{Softly.Logging.BaseConsoleLog})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.SoftlyException"/> class.
+            </summary>
+            <param name="failures">The failed assertion log entries.</param>
+        </member>
+        <member name="P:Softly.Exceptions.SoftlyException.Failures">
+            <summary>
+            Gets the failed assertion entries represented by this exception.
+            </summary>
+        </member>
+        <member name="T:Softly.Exceptions.TestException">
+            <summary>
+            Custom exception class for test-related errors with enhanced formatting and context.
+            Provides formatted error messages with visual separators for better readability in test output.
+            </summary>
+        </member>
+        <member name="M:Softly.Exceptions.TestException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.TestException"/> class with a formatted error message.
+            The message is wrapped with visual separators (###) for better visibility in test logs.
+            </summary>
+            <param name="message">The error message describing the test failure.</param>
+        </member>
+        <member name="M:Softly.Exceptions.TestException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Exceptions.TestException"/> class with a formatted error message and inner exception.
+            Preserves the original exception stack trace while adding custom formatting.
+            </summary>
+            <param name="message">The error message describing the test failure.</param>
+            <param name="innerException">The exception that caused this test failure.</param>
+        </member>
+        <member name="M:Softly.Exceptions.TestException.FormatMessage(System.String)">
+            <summary>
+            Formats the error message with visual separators for enhanced readability in test output.
+            Returns an empty string if the input message is null or empty.
+            </summary>
+            <param name="message">The raw error message.</param>
+            <returns>A formatted error message with visual separators, or empty string if input is null/empty.</returns>
+        </member>
+        <member name="T:Softly.Extensions.AssertionExtensions">
+            <summary>
+            Provides natural-language assertion extensions that delegate to the Verify assertion factories.
+            Value assertions return the original value so multiple expectations can be chained.
+            </summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsTrue(System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a boolean value is true.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsFalse(System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a boolean value is false.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEqualTo(System.String,System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string equals the expected value using ordinal comparison.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEqualTo(System.String,System.String,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string equals the expected value with the selected case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotEqualTo(System.String,System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string does not equal the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotEqualTo(System.String,System.String,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string does not equal the expected value with the selected case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.ContainsText(System.String,System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string contains the expected text.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.ContainsText(System.String,System.String,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string contains the expected text with the selected case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.DoesNotContainText(System.String,System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string does not contain the expected text.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.DoesNotContainText(System.String,System.String,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string does not contain the expected text with the selected case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.StartsWithText(System.String,System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string starts with the expected text.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.StartsWithText(System.String,System.String,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string starts with the expected text with the selected case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.EndsWithText(System.String,System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string ends with the expected text.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.EndsWithText(System.String,System.String,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string ends with the expected text with the selected case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNullOrEmpty(System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string is null or empty.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotNullOrEmpty(System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string is not null or empty.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNullOrWhiteSpace(System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string is null, empty, or whitespace.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotNullOrWhiteSpace(System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string contains at least one non-whitespace character.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.Matches(System.String,System.String,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string matches a regular expression.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.Matches(System.String,System.String,System.Text.RegularExpressions.RegexOptions,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a string matches a regular expression using the specified options.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEqualTo(System.Int32,System.Int32,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an integer equals the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotEqualTo(System.Int32,System.Int32,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an integer does not equal the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEqualTo``1(``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value equals the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotEqualTo``1(``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value does not equal the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsGreaterThan``1(``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value is greater than expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsGreaterThanOrEqualTo``1(``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value is greater than or equal to expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsLessThan``1(``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value is less than expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsLessThanOrEqualTo``1(``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value is less than or equal to expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsInRange``1(``0,``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value is within the inclusive range.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsCloseTo``1(``0,``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a numeric value is within tolerance of expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEquivalentTo(System.Object,System.Object,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is structurally equivalent to the expected object.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEquivalentTo(System.Object,System.Object,Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is structurally equivalent using the selected null handling and JSON formatting.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNull(System.Object,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is null.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotNull(System.Object,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is not null.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsInstanceOf``1(System.Object,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is assignable to the requested type.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotInstanceOf``1(System.Object,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is not assignable to the requested type.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsSameAs(System.Object,System.Object,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is the same object reference as expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotSameAs(System.Object,System.Object,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a value is not the same object reference as expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.SequenceEquals``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that two sequences contain equal values in the same order.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.SequenceEquals``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEqualityComparer{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that two sequences contain equal values in the same order using a comparer.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.HasSameItemsAs``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that two sequences contain the same values regardless of order.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.HasSameItemsAs``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEqualityComparer{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that two sequences contain the same values regardless of order using a comparer.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.ContainsValue``1(System.Collections.Generic.IEnumerable{``0},``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a sequence contains the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.ContainsValue``1(System.Collections.Generic.IEnumerable{``0},``0,System.Collections.Generic.IEqualityComparer{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a sequence contains the expected value using a comparer.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.DoesNotContainValue``1(System.Collections.Generic.IEnumerable{``0},``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a sequence does not contain the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.DoesNotContainValue``1(System.Collections.Generic.IEnumerable{``0},``0,System.Collections.Generic.IEqualityComparer{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a sequence does not contain the expected value using a comparer.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.AreNestedCollectionsEqual(System.Collections.Generic.List{System.Collections.Generic.List{System.String}},System.Collections.Generic.List{System.Collections.Generic.List{System.String}},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that two nested string collections are equal.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.HasCount``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a sequence has the expected number of elements.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEmpty``1(System.Collections.Generic.IEnumerable{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a sequence is empty.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotEmpty``1(System.Collections.Generic.IEnumerable{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a sequence is not empty.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.AllSatisfy``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that every sequence element satisfies the predicate.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.AnySatisfy``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that at least one sequence element satisfies the predicate.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEqualTo(System.DateTime,System.DateTime,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time value equals the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEqualTo(System.DateTimeOffset,System.DateTimeOffset,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time offset equals the expected instant.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsBefore(System.DateTime,System.DateTime,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time value precedes expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsBefore(System.DateTimeOffset,System.DateTimeOffset,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time offset precedes expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsAfter(System.DateTime,System.DateTime,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time value follows expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsAfter(System.DateTimeOffset,System.DateTimeOffset,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time offset follows expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsWithin(System.DateTime,System.DateTime,System.TimeSpan,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time value is within tolerance of expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsWithin(System.DateTimeOffset,System.DateTimeOffset,System.TimeSpan,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a date/time offset is within tolerance of expected.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEnumValue``1(``0,``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an enum value equals the expected value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsDefinedValue``1(``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an enum value is defined by its enum type.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNotDefinedValue``1(``0,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an enum value is not defined by its enum type.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsEqualTo(System.Net.HttpStatusCode,System.Net.HttpStatusCode,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an HTTP status code equals the expected code.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsSuccessStatus(System.Net.HttpStatusCode,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an HTTP status code is successful.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsRedirectionStatus(System.Net.HttpStatusCode,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an HTTP status code is a redirection.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsClientErrorStatus(System.Net.HttpStatusCode,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an HTTP status code is a client error.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsServerErrorStatus(System.Net.HttpStatusCode,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an HTTP status code is a server error.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsStatusInRange(System.Net.HttpStatusCode,System.Net.HttpStatusCode,System.Net.HttpStatusCode,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an HTTP status code is within the inclusive range.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.HasAValue``1(System.Nullable{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a nullable value has a value.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.IsNull``1(System.Nullable{``0},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that a nullable value is null.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.Throws``1(System.Action,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an action throws the expected exception type.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.ThrowsExactly``1(System.Action,System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an action throws exactly the expected exception type.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.ThrowsAsync``1(System.Func{System.Threading.Tasks.Task},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an asynchronous action throws the expected exception type.</summary>
+        </member>
+        <member name="M:Softly.Extensions.AssertionExtensions.ThrowsExactlyAsync``1(System.Func{System.Threading.Tasks.Task},System.String,Softly.Logging.AssertionOptions)">
+            <summary>Asserts that an asynchronous action throws exactly the expected exception type.</summary>
+        </member>
+        <member name="T:Softly.Extensions.IEnumerableTExtensions">
+            <summary>
+            Provides extension methods for querying and enriching enumerable sequences.
+            </summary>
+        </member>
+        <member name="M:Softly.Extensions.IEnumerableTExtensions.IsEmpty``1(System.Collections.Generic.IEnumerable{``0})">
+            <summary>
+            Determines whether the sequence contains no elements.
+            </summary>
+            <typeparam name="T">The type of the elements in the sequence.</typeparam>
+            <param name="self">The sequence to check.</param>
+            <returns><see langword="true"/> if the sequence is empty; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:Softly.Extensions.IEnumerableTExtensions.WithIndex``1(System.Collections.Generic.IEnumerable{``0})">
+            <summary>
+            Adds the zero-based index to each item in a sequence.
+            </summary>
+            <remarks>Returns an empty sequence when <paramref name="self" /> is <see langword="null"
+            />.</remarks>
+            <typeparam name="T">The type of the items in the sequence.</typeparam>
+            <param name="self">The sequence to index.</param>
+            <returns>An enumerable of tuples containing each item and its zero-based index.</returns>
+        </member>
+        <member name="T:Softly.Extensions.ObjectExtensions">
+            <summary>
+            Provides extension methods for object serialization to JSON strings with configurable formatting and null value handling.
+            </summary>
+        </member>
+        <member name="M:Softly.Extensions.ObjectExtensions.GetJsonFromObject(System.Object,Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)">
+            <inheritdoc cref="M:Softly.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.GetJsonFromObject(Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)"/>
+        </member>
+        <member name="M:Softly.Extensions.ObjectExtensions.SerializeObject(System.Object,Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)">
+            <inheritdoc cref="M:Softly.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.SerializeObject(Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)"/>
+        </member>
+        <member name="M:Softly.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.GetJsonFromObject(Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)">
+            <summary>
+            Serializes an object to a JSON string using the specified null value handling and formatting options.
+            </summary>
+            <param name="nullValueHandling">Specifies how null values are handled during serialization. Default is <see cref="F:Newtonsoft.Json.NullValueHandling.Ignore"/>.</param>
+            <param name="formatting">Specifies formatting options for the resulting JSON string. Default is <see cref="F:Newtonsoft.Json.Formatting.Indented"/>.</param>
+            <returns>A JSON string representation of the object.</returns>
+        </member>
+        <member name="M:Softly.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.SerializeObject(Newtonsoft.Json.NullValueHandling,Newtonsoft.Json.Formatting)">
+            <summary>
+            Serializes an object to a JSON string using the specified null value handling and formatting options.
+            </summary>
+            <param name="nullValueHandling">Specifies how null values are handled during serialization. Default is <see cref="F:Newtonsoft.Json.NullValueHandling.Ignore"/>.</param>
+            <param name="formatting">Specifies formatting options for the resulting JSON string. Default is <see cref="F:Newtonsoft.Json.Formatting.Indented"/>.</param>
+            <returns>A JSON string representation of the object, or a message indicating failure if serialization is unsuccessful.</returns>
+        </member>
+        <member name="T:Softly.Extensions.StringExtensions">
+            <summary>
+            Provides extension members for <see cref="T:System.String"/> values.
+            </summary>
+        </member>
+        <member name="M:Softly.Extensions.StringExtensions.IsNullOrEmpty(System.String)">
+            <inheritdoc cref="M:Softly.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsNullOrEmpty"/>
+        </member>
+        <member name="M:Softly.Extensions.StringExtensions.HasValue(System.String,System.String,System.StringComparison)">
+            <inheritdoc cref="M:Softly.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.HasValue(System.String,System.StringComparison)"/>
+        </member>
+        <member name="M:Softly.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsNullOrEmpty">
+            <summary>
+            Determines whether the string is null or empty.
+            </summary>
+            <returns><see langword="true"/> if the string is null or empty; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:Softly.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.HasValue(System.String,System.StringComparison)">
+            <summary>
+            Uses StringComparison to determine if the <paramref name="s"/> string contains
+            an instance of the <paramref name="value"/> string
+            </summary>
+            <param name="value"></param>
+            <param name="comparison"></param>
+            <returns>A <see cref="T:System.Boolean"/> value. (<see langword="true"/> or <see langword="false"/>) value.</returns>
+        </member>
+        <member name="T:Softly.Logging.AssertionOptions">
+            <summary>Controls passing assertion output for a test log or an individual assertion.</summary>
+        </member>
+        <member name="P:Softly.Logging.AssertionOptions.Default">
+            <summary>Gets the default options, which write passing assertions with their details.</summary>
+        </member>
+        <member name="P:Softly.Logging.AssertionOptions.LogPassingAssertions">
+            <summary>Gets whether passing assertion lines are written. Defaults to <see langword="true"/>.</summary>
+        </member>
+        <member name="P:Softly.Logging.AssertionOptions.LogDetailedPassingAssertions">
+            <summary>Gets whether expected and actual details are included with passing assertions. Defaults to <see langword="true"/>.</summary>
+        </member>
+        <member name="P:Softly.Logging.AssertionOptions.FailHard">
+            <summary>Gets whether assertion failures should throw immediately. Defaults to <see langword="false"/>.</summary>
+        </member>
+        <member name="P:Softly.Logging.AssertionOptions.IgnoreCase">
+            <summary>Gets whether string comparisons should ignore case when no per-comparison setting is supplied. Defaults to <see langword="false"/>.</summary>
+        </member>
+        <member name="T:Softly.Logging.BaseConsoleLog">
+            <summary>
+            Represents a console log entry that captures messages, log levels, additional information, error details, assertion status, and timestamps.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseConsoleLog.Message">
+            <summary>
+            Gets or sets the log message associated with this entry.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseConsoleLog.Error">
+            <summary>
+            Gets the error details associated with this log entry (if any).
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseConsoleLog.LogLevel">
+            <summary>
+            Gets the logging level indicating the severity or type of the log entry.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseConsoleLog.AdditionalInfo">
+            <summary>
+            Gets additional information related to the log entry.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseConsoleLog.EntryDateTime">
+            <summary>
+            Gets the date and time when the log entry was created.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseConsoleLog.IsAssertion">
+            <summary>
+            Gets a value indicating whether this log entry is related to an assertion.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseConsoleLog.AssertionNumber">
+            <summary>Gets the one-based position of this assertion within its test log.</summary>
+        </member>
+        <member name="M:Softly.Logging.BaseConsoleLog.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Logging.BaseConsoleLog"/> class with default values.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseConsoleLog.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Logging.BaseConsoleLog"/> class with a log message.
+            Other properties remain uninitialized.
+            </summary>
+            <param name="message">The log message to associate with the entry.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseConsoleLog.#ctor(System.String,Softly.Enums.LogLevel)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Logging.BaseConsoleLog"/> class with a log message and logging level.
+            </summary>
+            <param name="msg">The log message.</param>
+            <param name="logLevel">The logging level indicating the type or severity of the log entry.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseConsoleLog.#ctor(System.String,Softly.Enums.LogLevel,System.String,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Logging.BaseConsoleLog"/> class with a log message, logging level, additional information, and assertion status.
+            </summary>
+            <param name="msg">The log message.</param>
+            <param name="logLevel">The logging level indicating the type or severity of the log entry.</param>
+            <param name="additionalInfo">Additional information related to the log entry.</param>
+            <param name="isAssertion">Determines if the log is from an assertion.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseConsoleLog.#ctor(System.String,Softly.Enums.LogLevel,Softly.Exceptions.ErrorMessage,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Logging.BaseConsoleLog"/> class with a log message, logging level, error details, and assertion status.
+            </summary>
+            <param name="msg">The log message.</param>
+            <param name="logLevel">The logging level indicating the type or severity of the log entry.</param>
+            <param name="error">The error details associated with this log entry.</param>
+            <param name="isAssertion">Determines if the log is from an assertion.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseConsoleLog.#ctor(System.String,Softly.Enums.LogLevel,Softly.Exceptions.ErrorMessage,System.Boolean,System.String)">
+            <summary>
+            Initializes a failure entry with both its error and assertion context.
+            </summary>
+            <param name="msg">The consumer-provided message.</param>
+            <param name="logLevel">The logging level.</param>
+            <param name="error">The associated failure reason.</param>
+            <param name="isAssertion">Whether the entry is an assertion.</param>
+            <param name="additionalInfo">Assertion type and expected/actual details.</param>
+        </member>
+        <member name="T:Softly.Logging.BaseLog">
+            <summary>
+            Provides base logging functionality for automation, including log entry management, output, and reporting.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.#ctor(System.Collections.Generic.IEnumerable{Softly.Logging.BaseConsoleLog},System.IO.TextWriter,Softly.Logging.AssertionOptions)">
+            <summary>
+            Initializes a new log with optional initial entries and output writer.
+            </summary>
+            <param name="logEntries">Initial entries to copy into the log.</param>
+            <param name="output">The writer for console-style log output. Defaults to <see cref="P:System.Console.Out"/>.</param>
+            <param name="assertionOptions">Default options for assertions recorded by this log.</param>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.AssertionOptions">
+            <summary>Gets the default assertion options for this log.</summary>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.LogEntries">
+            <summary>
+            Gets a thread-safe snapshot of the log entries.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.GetLogEntries">
+            <summary>
+            Retrieves the list of log entries.
+            </summary>
+            <returns>List of <see cref="T:Softly.Logging.BaseConsoleLog"/> objects.</returns>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.AddResultFilePath(System.String)">
+            <summary>
+            Registers a result file path for later test result attachment.
+            </summary>
+            <param name="path">The artifact file path to register.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.GetResultFilePaths">
+            <summary>
+            Gets a snapshot of registered result file paths.
+            </summary>
+            <returns>A list of registered result file paths.</returns>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.ClearResultFilePaths">
+            <summary>
+            Clears all registered result file paths.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.DisposeBaseLog(System.Boolean)">
+            <summary>
+            Writes a full text report to a timestamped file in the configured output directory (synchronous).
+            See <see cref="T:Softly.Logging.SoftlyLogFiles"/> for directory configuration.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.DisposeBaseLogAsync(System.Boolean)">
+            <summary>
+            Writes a full text report to a timestamped file in the configured output directory (asynchronous).
+            See <see cref="T:Softly.Logging.SoftlyLogFiles"/> for directory configuration.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.ToReport(System.String)">
+            <summary>
+            Formats the whole log as a human-readable report using <see cref="P:Softly.Logging.SoftlyLogFiles.Formatter"/>.
+            </summary>
+            <param name="testName">The test name to include in the report header.</param>
+            <returns>The report text.</returns>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.DisposeBaseLog(System.String,System.String,System.String)">
+            <summary>
+            Writes specified content to a file at a given path.
+            </summary>
+            <param name="path">The directory path.</param>
+            <param name="fileName">The name of the file.</param>
+            <param name="content">The content to write.</param>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.Count">
+            <summary>
+            Gets the total count of log entries.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.FailCount">
+            <summary>
+            Gets the number of failed assertions in the log.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.PassCount">
+            <summary>
+            Gets the number of passing assertions in the log.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.AssertionFailCount">
+            <summary>
+            Gets the number of failed assertions in the log.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.TakeAssertionSummary">
+            <summary>
+            Returns and writes the assertion summary, then removes assertion entries so the next summary starts fresh.
+            </summary>
+            <returns>The counts of passing and failing assertions.</returns>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.ThrowIfFailed">
+            <summary>
+            Throws a <see cref="T:Softly.Exceptions.SoftlyException"/> containing every recorded failure.
+            Call this once at the end of a test to make accumulated soft failures fail the test.
+            </summary>
+            <exception cref="T:Softly.Exceptions.SoftlyException">The log contains one or more failed assertions.</exception>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.InfoCount">
+            <summary>
+            Gets the count of log entries with the "Info" log level.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.ErrorCount">
+            <summary>
+            Gets the count of log entries with the "Error" log level.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.BaseLog.WarningCount">
+            <summary>
+            Gets the count of log entries with the "Warning" log level.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Write(System.String,System.Boolean)">
+            <summary>
+            Writes a message to the console and optionally adds it to log entries.
+            </summary>
+            <param name="message">The message to write.</param>
+            <param name="addToLogEntries">Whether to add the message to log entries.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.WriteLine(System.String,System.Boolean)">
+            <summary>
+            Writes a message followed by a new line to the console and optionally adds it to log entries.
+            </summary>
+            <param name="message">The message to write.</param>
+            <param name="addToLogEntries">Whether to add the message to log entries.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Info(System.String)">
+            <summary>
+            Logs an informational message.
+            </summary>
+            <param name="msg">The informational message to log.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Warning(System.String)">
+            <summary>
+            Logs a warning message.
+            </summary>
+            <param name="msg">The warning message to log.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Pass(System.String,System.String,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>
+            Writes a pass message and records assertion details in the log entry.
+            </summary>
+            <param name="msg">The message to log.</param>
+            <param name="passReason">The reason for passing, retained when structured assertion details are not provided.</param>
+            <param name="isAssertion">If log is from assertion.</param>
+            <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
+            <param name="assertionOptions">Options for controlling the output of passing assertions.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Fail(System.String,Softly.Exceptions.ErrorMessage,System.Boolean,System.Boolean)">
+            <summary>
+            Logs a "Fail" message with an associated error.
+            </summary>
+            <param name="msg">The message to log.</param>
+            <param name="error">The associated error.</param>
+            <param name="isAssertion">If log is from assertion.</param>
+            <param name="failHard">If the failure should be treated as a hard failure.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Fail(System.String,Softly.Exceptions.ErrorMessage,System.Boolean,System.Boolean,System.String,Softly.Logging.AssertionOptions)">
+            <summary>
+            Logs a structured assertion failure, keeping diagnostic details and the consumer message together.
+            </summary>
+            <param name="msg">The consumer-provided assertion message.</param>
+            <param name="error">The associated failure reason.</param>
+            <param name="isAssertion">If log is from assertion.</param>
+            <param name="failHard">If the failure should be treated as a hard failure.</param>
+            <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
+            <param name="assertionOptions">Optional options overriding the active log defaults.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Error(System.String,Softly.Exceptions.ErrorMessage,System.Boolean)">
+            <summary>
+            Logs an error message with an associated error.
+            </summary>
+            <param name="msg">The error message to log.</param>
+            <param name="error">The associated error details.</param>
+            <param name="isAssertion">If log is from assertion.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Error(Softly.Exceptions.ErrorMessage)">
+            <summary>
+            Logs an error based on an <see cref="T:Softly.Exceptions.ErrorMessage"/> object.
+            </summary>
+            <param name="error">The <see cref="T:Softly.Exceptions.ErrorMessage"/> object to log.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Error(System.String)">
+            <summary>
+            Logs a simple error message.
+            </summary>
+            <param name="msg">The error message to log.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.KnownIssue(System.String)">
+            <summary>
+            Logs a known issue message.
+            </summary>
+            <param name="msg">The known issue message to log.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.Bug(System.String)">
+            <summary>
+            Logs a bug message.
+            </summary>
+            <param name="msg">The bug message to log.</param>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.ToString">
+            <summary>
+            Converts all log entries to a single string with line breaks.
+            </summary>
+            <returns>A concatenated string of log entry messages.</returns>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.OutputErrors">
+            <summary>
+            Outputs all error messages in the log with their failure reasons.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.BaseLog.OutputFailures">
+            <summary>
+            Outputs all failure messages in the log with their failure reasons.
+            </summary>
+        </member>
+        <member name="T:Softly.Logging.ILogFormatter">
+            <summary>Converts a <see cref="T:Softly.Logging.BaseLog"/> into the text that is written to a log file.</summary>
+        </member>
+        <member name="P:Softly.Logging.ILogFormatter.FileExtension">
+            <summary>Gets the file extension, including the leading dot, used for files this formatter produces.</summary>
+        </member>
+        <member name="M:Softly.Logging.ILogFormatter.Format(Softly.Logging.BaseLog,System.String)">
+            <summary>Formats the log.</summary>
+            <param name="log">The log to format.</param>
+            <param name="testName">The name of the test that produced the log, when known.</param>
+            <returns>The complete file contents.</returns>
+        </member>
+        <member name="T:Softly.Logging.SoftlyLogFiles">
+            <summary>
+            Configures and performs writing of Softly log files, so teams can upload one report per test to their reporting sites.
+            Files are written only when enabled via <see cref="P:Softly.Logging.SoftlyLogFiles.Enabled"/> or the <c>SOFTLY_ENABLE_OUTPUT_LOGS</c> environment variable.
+            </summary>
+        </member>
+        <member name="F:Softly.Logging.SoftlyLogFiles.EnabledVariable">
+            <summary>The environment variable that enables log files when set to <c>true</c> or <c>1</c>.</summary>
+        </member>
+        <member name="F:Softly.Logging.SoftlyLogFiles.DirectoryVariable">
+            <summary>The environment variable that overrides the output directory.</summary>
+        </member>
+        <member name="P:Softly.Logging.SoftlyLogFiles.Enabled">
+            <summary>Gets or sets whether log files are written. When <see langword="null"/>, the environment variable decides.</summary>
+        </member>
+        <member name="P:Softly.Logging.SoftlyLogFiles.Directory">
+            <summary>
+            Gets or sets the output directory. When <see langword="null"/>, the environment variable is used,
+            falling back to <c>TestResults/Softly</c> under the current directory.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.SoftlyLogFiles.Formatter">
+            <summary>Gets or sets the formatter used to produce file contents. Defaults to <see cref="T:Softly.Logging.TextLogFormatter"/>.</summary>
+        </member>
+        <member name="P:Softly.Logging.SoftlyLogFiles.IsEnabled">
+            <summary>Gets whether log files are currently enabled.</summary>
+        </member>
+        <member name="M:Softly.Logging.SoftlyLogFiles.ResolveDirectory">
+            <summary>Gets the directory log files are written to.</summary>
+        </member>
+        <member name="M:Softly.Logging.SoftlyLogFiles.WriteIfEnabled(Softly.Logging.BaseLog,System.String)">
+            <summary>Writes the log to a file when log files are enabled.</summary>
+            <param name="log">The log to write.</param>
+            <param name="testName">The test name used to name the file and label the report.</param>
+            <returns>The file path, or <see langword="null"/> when log files are disabled.</returns>
+        </member>
+        <member name="M:Softly.Logging.SoftlyLogFiles.Write(Softly.Logging.BaseLog,System.String)">
+            <summary>Writes the log to a uniquely named file, regardless of whether log files are enabled.</summary>
+            <param name="log">The log to write.</param>
+            <param name="testName">The test name used to name the file and label the report.</param>
+            <returns>The full path of the file that was written.</returns>
+        </member>
+        <member name="M:Softly.Logging.SoftlyLogFiles.WriteAsync(Softly.Logging.BaseLog,System.String)">
+            <summary>Asynchronously writes the log to a uniquely named file, regardless of whether log files are enabled.</summary>
+            <param name="log">The log to write.</param>
+            <param name="testName">The test name used to name the file and label the report.</param>
+            <returns>The full path of the file that was written.</returns>
+        </member>
+        <member name="T:Softly.Logging.TestLogs">
+            <summary>
+            Provides a base log associated with the current asynchronous execution context.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.TestLogs.Log">
+            <summary>
+            Gets or sets the base log associated with the current asynchronous execution context.
+            </summary>
+        </member>
+        <member name="M:Softly.Logging.TestLogs.BeginScope(System.IO.TextWriter,Softly.Logging.AssertionOptions)">
+            <summary>
+            Starts an isolated log scope for a test and makes it the current log until disposed.
+            </summary>
+            <param name="output">Optional log output writer. Defaults to no console output.</param>
+            <param name="assertionOptions">Default assertion options for the scope. Defaults to detailed pass output and soft failures.</param>
+            <returns>A scope that exposes the test log and restores the previous log when disposed.</returns>
+        </member>
+        <member name="M:Softly.Logging.TestLogs.#ctor(Softly.Logging.BaseLog)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Softly.Logging.TestLogs"/> class and sets the current context's log.
+            </summary>
+            <param name="baseLog">The base log instance to be used.</param>
+        </member>
+        <member name="T:Softly.Logging.TestLogScope">
+            <summary>
+            Represents an isolated log scope for a single test execution.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.TestLogScope.Log">
+            <summary>Gets the log associated with this scope.</summary>
+        </member>
+        <member name="M:Softly.Logging.TestLogScope.Dispose">
+            <summary>Restores the log that was active before this scope began.</summary>
+        </member>
+        <member name="T:Softly.Logging.TextLogFormatter">
+            <summary>
+            Formats a <see cref="T:Softly.Logging.BaseLog"/> as a human-readable text report with a result header, every entry in order
+            (with timestamps, assertion numbers and expected/actual details), and a closing summary.
+            </summary>
+        </member>
+        <member name="P:Softly.Logging.TextLogFormatter.FileExtension">
+            <inheritdoc />
+        </member>
+        <member name="M:Softly.Logging.TextLogFormatter.Format(Softly.Logging.BaseLog,System.String)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

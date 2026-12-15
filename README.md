@@ -3,12 +3,38 @@ Softly collects assertion failures so a test can report multiple problems in one
 
 ## Packages
 
-- `Softly` contains assertions, logging, and the optional MSTest lifecycle APIs (`BaseTest` and `SoftlyTestLifecycle`).
-The projects target .NET 10.
+| Package | Purpose |
+|---|---|
+| `Softly` | Framework-independent assertions, logging and txt report/log-file output. |
+| `Softly.MSTest` | MSTest adapter: `BaseTest` and `SoftlyTestLifecycle`. |
+| `Softly.NUnit` | NUnit adapter: `SoftlyNUnitTest` and `SoftlyNUnitLifecycle`. |
+| `Softly.XUnit` | xUnit v2 adapter: `SoftlyXUnitTest`. |
+
+Install `Softly` plus the adapter for your test framework. Packages target .NET 8 and .NET 10.
+
+### NUnit and xUnit
+
+```csharp
+public sealed class ExampleTests : SoftlyNUnitTest   // NUnit: [SetUp]/[TearDown] fail the test once
+{
+	[Test]
+	public void ValuesAreChecked() => "ready".IsEqualTo("ready");
+}
+
+public sealed class ExampleTests : SoftlyXUnitTest    // xUnit: Dispose fails the test once
+{
+	public ExampleTests(ITestOutputHelper output) : base(output) { }
+
+	[Fact]
+	public void ValuesAreChecked() => "ready".IsEqualTo("ready");
+}
+```
+
+Other frameworks can use `TestLogs.BeginScope(writer)` at setup and `log.ThrowIfFailed()` at teardown; the core package has no test-framework dependency.
 
 ## Usage
 
-Use the `Softly` package with MSTest. Import `Softly.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Value assertions return the original value, so multiple expectations can be chained against the same actual value. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current test output when using `BaseTest`; otherwise configure a writer through `TestLogs.BeginScope`. Failed assertions are recorded and execution continues by default. Tests that do not inherit `BaseTest` should fail in their own teardown when `Assertions.TakeSummary().Failed` is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
+Use `Softly` with an adapter. The `message` argument on extensions is optional; when omitted it defaults to the source text of the value under test (for example `response.StatusCode`). Import `Softly.Extensions` to use natural assertion extensions; no per-test logger setup is needed. Value assertions return the original value, so multiple expectations can be chained against the same actual value. Extensions delegate to the `Verify` factories, which remain available when you need an assertion object, an explicit logger, or immediate failure behavior. Assertions write their result and details to the current test output when using `BaseTest`; otherwise configure a writer through `TestLogs.BeginScope`. Failed assertions are recorded and execution continues by default. Tests that do not inherit `BaseTest` should fail in their own teardown when `Assertions.TakeSummary().Failed` is nonzero. Taking a summary writes the aggregate counts and resets them for the next test.
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -82,7 +108,7 @@ public sealed class ExampleTests : BaseTest
 
 ## Test coverage
 
-The MSTest project (`src/Softly.MSTest/Softly.MSTest.csproj`) collects line coverage for the production library and fails test runs below a 91% total line-coverage threshold (strictly above 90%). Coverage is emitted in Cobertura format at Coverlet's default output location. Run the `Softly.MSTest` test project to collect coverage; add or update focused tests when production changes reduce coverage.
+The core test project (`src/Softly.Tests/Softly.Tests.csproj`) collects line coverage for the production library and fails test runs below a 91% total line-coverage threshold (strictly above 90%). Coverage is emitted in Cobertura format (`coverage.cobertura.xml`, git-ignored). Run `dotnet test src/Softly.Tests`; add or update focused tests when production changes reduce coverage. The NUnit and xUnit adapters have their own test projects.
 
 ## Assertion coverage
 
@@ -92,7 +118,9 @@ The extension API covers strings, numeric values, objects, sequences, dates, enu
 
 ## Log output
 
-When output logging is enabled, Softly writes timestamped text logs to `TestResults/Softly` under the current working directory. Set the `SOFTLY_LOG_DIRECTORY` environment variable to use a different directory; Softly creates the directory if needed.
+Log files are off by default. Enable them with `SOFTLY_ENABLE_OUTPUT_LOGS=true` (or `1`) or `SoftlyLogFiles.Enabled = true`. Each test then writes one human-readable txt report (header with test name and pass/fail summary, timestamped entries with levels, assertion numbers, expected/actual details, and a total line) to `TestResults/Softly` under the current directory, named after the test. Set `SOFTLY_LOG_DIRECTORY` or `SoftlyLogFiles.Directory` to change the folder. The MSTest and NUnit adapters attach the file to the test result; upload that folder to your reporting site. `log.ToReport()` returns the same text in memory, and `SoftlyLogFiles.Formatter` accepts a custom `ILogFormatter` for other formats.
+
+An assertion made through an explicit `BaseLog` is recorded on that log, using its options and numbering, and is mirrored into the active test scope so it still fails the test.
 
 Passing assertions include their assertion number and expected/actual details by default. Configure scope defaults without affecting recorded results:
 

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Softly.NUnit</name>
+    </assembly>
+    <members>
+        <member name="T:Softly.NUnit.SoftlyNUnitLifecycle">
+            <summary>Provides reusable NUnit initialization and cleanup for consumers who do not inherit from <see cref="T:Softly.NUnit.SoftlyNUnitTest"/>.</summary>
+        </member>
+        <member name="M:Softly.NUnit.SoftlyNUnitLifecycle.Initialize(Softly.Logging.AssertionOptions)">
+            <summary>Starts an isolated Softly log and routes assertion output to the NUnit test output.</summary>
+            <param name="assertionOptions">Optional pass-output defaults for this test.</param>
+            <returns>The log associated with the current test.</returns>
+        </member>
+        <member name="M:Softly.NUnit.SoftlyNUnitLifecycle.Cleanup">
+            <summary>
+            Fails the NUnit test if any soft assertions failed, writes the log file when <see cref="T:Softly.Logging.SoftlyLogFiles"/> is enabled,
+            attaches that file to the NUnit result, then restores the previous log.
+            </summary>
+        </member>
+        <member name="T:Softly.NUnit.SoftlyNUnitTest">
+            <summary>Provides opt-in per-test Softly logging and fails the NUnit test when soft assertions fail.</summary>
+        </member>
+        <member name="P:Softly.NUnit.SoftlyNUnitTest.Logging">
+            <summary>Gets the log shared by ambient extensions and explicit Verify calls.</summary>
+        </member>
+        <member name="P:Softly.NUnit.SoftlyNUnitTest.AssertionLogOptions">
+            <summary>Gets the assertion options for each test. Override to customize output, fail-hard behavior, or case sensitivity.</summary>
+        </member>
+        <member name="M:Softly.NUnit.SoftlyNUnitTest.InitializeSoftly">
+            <summary>Starts an isolated assertion log for the current test.</summary>
+        </member>
+        <member name="M:Softly.NUnit.SoftlyNUnitTest.CleanupSoftly">
+            <summary>Fails the current test if assertions failed, then restores the previous log.</summary>
+        </member>
+    </members>
+</doc>

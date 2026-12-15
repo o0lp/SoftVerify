@@ -1,0 +1,143 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Softly.MSTest/0.1.0": {
+        "dependencies": {
+          "MSTest.TestFramework": "4.5.3",
+          "Softly": "0.1.0",
+          "MSTest.TestFramework.Extensions": "4.5.3.0"
+        },
+        "runtime": {
+          "Softly.MSTest.dll": {}
+        }
+      },
+      "MSTest.TestFramework/4.5.3": {
+        "runtime": {
+          "lib/net9.0/MSTest.TestFramework.dll": {
+            "assemblyVersion": "4.5.3.0",
+            "fileVersion": "4.500.326.56110",
+            "localPath": "MSTest.TestFramework.dll"
+          }
+        },
+        "resources": {
+          "lib/net9.0/cs/MSTest.TestFramework.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/de/MSTest.TestFramework.resources.dll": {
+            "locale": "de",
+            "localPath": "de/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/es/MSTest.TestFramework.resources.dll": {
+            "locale": "es",
+            "localPath": "es/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/fr/MSTest.TestFramework.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/it/MSTest.TestFramework.resources.dll": {
+            "locale": "it",
+            "localPath": "it/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/ja/MSTest.TestFramework.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/ko/MSTest.TestFramework.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/pl/MSTest.TestFramework.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/pt-BR/MSTest.TestFramework.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/ru/MSTest.TestFramework.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/tr/MSTest.TestFramework.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/zh-Hans/MSTest.TestFramework.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/MSTest.TestFramework.resources.dll"
+          },
+          "lib/net9.0/zh-Hant/MSTest.TestFramework.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/MSTest.TestFramework.resources.dll"
+          }
+        }
+      },
+      "Newtonsoft.Json/13.0.4": {
+        "runtime": {
+          "lib/net6.0/Newtonsoft.Json.dll": {
+            "assemblyVersion": "13.0.0.0",
+            "fileVersion": "13.0.4.30916",
+            "localPath": "Newtonsoft.Json.dll"
+          }
+        }
+      },
+      "Softly/0.1.0": {
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.4"
+        },
+        "runtime": {
+          "Softly.dll": {
+            "assemblyVersion": "0.1.0.0",
+            "fileVersion": "0.1.0.0"
+          }
+        }
+      },
+      "MSTest.TestFramework.Extensions/4.5.3.0": {
+        "runtime": {
+          "MSTest.TestFramework.Extensions.dll": {
+            "assemblyVersion": "4.5.3.0",
+            "fileVersion": "4.500.326.56110"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Softly.MSTest/0.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MSTest.TestFramework/4.5.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-i3Ghn0z+fjW65MJ+7De1j38SxdqiN17IEFZFsLOsxoMsf/TLgMoU1v9WiXJHc0Erwd3Vf/dON6a2ArAEs4P1xQ==",
+      "path": "mstest.testframework/4.5.3",
+      "hashPath": "mstest.testframework.4.5.3.nupkg.sha512"
+    },
+    "Newtonsoft.Json/13.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A==",
+      "path": "newtonsoft.json/13.0.4",
+      "hashPath": "newtonsoft.json.13.0.4.nupkg.sha512"
+    },
+    "Softly/0.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MSTest.TestFramework.Extensions/4.5.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
