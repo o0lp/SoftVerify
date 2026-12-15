@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers;
+namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Provides assertion methods for boolean values and logs assertion results.
@@ -34,9 +34,9 @@ public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false,
     {
         var matches = ActualValue == expected;
         var description = new StringBuilder()
-            .AppendLine($"Assertion: Is{(expected ? "True" : "False")}")
-            .AppendLine($"Expected: {expected}")
-            .AppendLine($"Actual: {ActualValue}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: Is{(expected ? "True" : "False")}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {ActualValue}")
             .ToString();
 
         if (matches)

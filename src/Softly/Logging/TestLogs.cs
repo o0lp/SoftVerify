@@ -1,4 +1,4 @@
-﻿namespace Softly.Logging;
+namespace Softly.Logging;
 
 /// <summary>
 /// Provides a base log associated with the current asynchronous execution context.

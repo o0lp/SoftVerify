@@ -51,8 +51,7 @@ public static class SoftlyNUnitLifecycle
             {
                 Assert.Fail(exception.Message);
             }
-        }
-        finally
+        } finally
         {
             scope.Dispose();
             CurrentScope.Value = null;

@@ -29,9 +29,9 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
     private void Record(bool passed, string message, string failureReason, string assertion, string expected, string actual)
     {
         var details = new StringBuilder()
-            .AppendLine($"Assertion: {assertion}")
-            .AppendLine($"Expected: {expected}")
-            .AppendLine($"Actual: {actual}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {actual}")
             .ToString();
 
         if (passed)
@@ -44,8 +44,8 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
     }
 
     private string CreateFailureReason(string expected, string details) => new StringBuilder()
-        .AppendLine($"Expected: {expected}")
-        .AppendLine($"Actual: '{Actual}'")
-        .Append($"Details: {details}")
+        .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+        .AppendLine(CultureInfo.InvariantCulture, $"Actual: '{Actual}'")
+        .Append(CultureInfo.InvariantCulture, $"Details: {details}")
         .ToString();
 }

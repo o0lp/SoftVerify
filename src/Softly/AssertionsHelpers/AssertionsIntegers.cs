@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers;
+namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Provides assertion methods for integer values and logs assertion results.
@@ -61,10 +61,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     /// <inheritdoc/>
     public void IsCloseTo(int expected, int tolerance, string message)
     {
-        if (tolerance < 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(tolerance));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegative(tolerance);
 
         RecordComparison(Math.Abs((long)Actual - expected) <= tolerance, expected, message, $"within tolerance {tolerance} of");
     }
@@ -80,9 +77,9 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
         Expected = expected;
         var matches = shouldEqual ? Actual == Expected : Actual != Expected;
         var description = new StringBuilder()
-            .AppendLine($"Assertion: {(shouldEqual ? "Equals" : "DoesNotEqual")}")
-            .AppendLine($"Expected: {Expected}")
-            .AppendLine($"Actual: {Actual}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {(shouldEqual ? "Equals" : "DoesNotEqual")}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {Expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {Actual}")
             .ToString();
 
         if (matches)
@@ -99,9 +96,9 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
         Expected = expected;
         var description = new StringBuilder()
             .AppendLine("Assertion: Numeric comparison")
-            .AppendLine($"Expected: {expected}")
-            .AppendLine($"Actual: {Actual}")
-            .AppendLine($"Requirement: {comparison}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {Actual}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Requirement: {comparison}")
             .ToString();
 
         if (passed)

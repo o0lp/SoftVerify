@@ -102,9 +102,9 @@ public sealed class AssertionsNumbers<T>(T actual, BaseLog logging, bool failHar
     private void Record(bool passed, string message, string failureReason, string assertion, object expected, object actual)
     {
         var details = new StringBuilder()
-            .AppendLine($"Assertion: {assertion}")
-            .AppendLine($"Expected: {expected}")
-            .AppendLine($"Actual: {actual}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {actual}")
             .ToString();
 
         if (passed)

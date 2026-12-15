@@ -33,7 +33,7 @@ public sealed class TextLogFormatter : ILogFormatter
 
         report.Append("Generated: ").AppendLine(DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz", CultureInfo.InvariantCulture));
         report.Append("Result: ").Append(result)
-            .Append($" ({passed} passed, {failed} failed of {passed + failed} assertions; {errors} error(s), {warnings} warning(s))")
+            .Append(CultureInfo.InvariantCulture, $" ({passed} passed, {failed} failed of {passed + failed} assertions; {errors} error(s), {warnings} warning(s))")
             .AppendLine();
         report.AppendLine(Separator);
 

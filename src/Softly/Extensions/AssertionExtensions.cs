@@ -1,4 +1,4 @@
-﻿namespace Softly.Extensions;
+namespace Softly.Extensions;
 
 /// <summary>
 /// Provides natural-language assertion extensions that delegate to the Verify assertion factories.

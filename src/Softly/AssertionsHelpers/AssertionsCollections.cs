@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers;
+namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Provides assertion methods for comparing collections of string lists and logs assertion results.
@@ -40,8 +40,8 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
     {
         var description = new StringBuilder()
             .AppendLine("Assertion: Nested collection equality")
-            .AppendLine($"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
-            .AppendLine($"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {Expected.GetJsonFromObject(formatting: Formatting.None)}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
 
         var matches = Actual.Count == Expected.Count &&
                       Actual.Zip(Expected).All(pair => pair.First.SequenceEqual(pair.Second, StringComparer.Ordinal));
@@ -56,13 +56,13 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
             {
                 if (row >= Actual.Count)
                 {
-                    description.AppendLine($"[{row}]: expected {Expected[row].GetJsonFromObject(formatting: Formatting.None)}, actual <missing>");
+                    description.AppendLine(CultureInfo.InvariantCulture, $"[{row}]: expected {Expected[row].GetJsonFromObject(formatting: Formatting.None)}, actual <missing>");
                     continue;
                 }
 
                 if (row >= Expected.Count)
                 {
-                    description.AppendLine($"[{row}]: expected <missing>, actual {Actual[row].GetJsonFromObject(formatting: Formatting.None)}");
+                    description.AppendLine(CultureInfo.InvariantCulture, $"[{row}]: expected <missing>, actual {Actual[row].GetJsonFromObject(formatting: Formatting.None)}");
                     continue;
                 }
 
@@ -74,7 +74,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
                     var expectedValue = column < expectedRow.Count ? $"'{expectedRow[column]}'" : "<missing>";
                     if (!string.Equals(actualValue, expectedValue, StringComparison.Ordinal))
                     {
-                        description.AppendLine($"[{row}][{column}]: expected {expectedValue}, actual {actualValue}");
+                        description.AppendLine(CultureInfo.InvariantCulture, $"[{row}][{column}]: expected {expectedValue}, actual {actualValue}");
                     }
                 }
             }

@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers;
+namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Provides structural assertions for object values.
@@ -60,7 +60,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         var description = new StringBuilder()
             .AppendLine("Assertion: IsNull")
             .AppendLine("Expected: <null>")
-            .AppendLine($"Actual: {Actual ?? "<null>"}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {Actual ?? "<null>"}")
             .ToString();
 
         if (Actual is null)
@@ -96,9 +96,9 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     private void RecordTypeResult(bool passed, string message, string assertion, string expected, string actual, string failureReason)
     {
         var details = new StringBuilder()
-            .AppendLine($"Assertion: {assertion}")
-            .AppendLine($"Expected: {expected}")
-            .AppendLine($"Actual: {actual}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {actual}")
             .ToString();
 
         if (passed)

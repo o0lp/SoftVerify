@@ -1,4 +1,4 @@
-﻿namespace Softly.Extensions;
+namespace Softly.Extensions;
 
 /// <summary>
 /// Provides extension methods for object serialization to JSON strings with configurable formatting and null value handling.

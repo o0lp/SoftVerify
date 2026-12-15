@@ -1,4 +1,4 @@
-﻿namespace Softly.Exceptions;
+namespace Softly.Exceptions;
 
 /// <summary>
 /// Represents an error message containing failure reason and stack trace details.
@@ -21,6 +21,7 @@ public class ErrorMessage
     /// <param name="e">The exception to extract failure reason and stack trace from.</param>
     public ErrorMessage(Exception e)
     {
+        ArgumentNullException.ThrowIfNull(e);
         FailureReason = new StringBuilder()
             .AppendLine()
             .Append(e.Message)

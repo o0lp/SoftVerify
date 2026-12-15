@@ -31,7 +31,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
         var actualItems = _actual?.ToArray();
         Record(actualItems is not null && actualItems.Length == expectedCount, message,
             $"Expected sequence count {expectedCount}, but was {(actualItems is null ? "null" : actualItems.Length)}.",
-            FormatDetails("HasCount", expectedCount.ToString(), actualItems?.Length.ToString() ?? "<null>"));
+            FormatDetails("HasCount", expectedCount.ToString(CultureInfo.InvariantCulture), actualItems?.Length.ToString(CultureInfo.InvariantCulture) ?? "<null>"));
     }
 
     /// <inheritdoc/>
@@ -62,9 +62,9 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
             : actualItems.SequenceEqual(expectedItems, equalityComparer));
         var details = new StringBuilder()
             .AppendLine("Assertion: Sequence equality")
-            .AppendLine($"Order-sensitive: {!ignoreOrder}")
-            .AppendLine($"Expected: {FormatSequence(expectedItems)}")
-            .AppendLine($"Actual: {FormatSequence(actualItems)}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Order-sensitive: {!ignoreOrder}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {FormatSequence(expectedItems)}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {FormatSequence(actualItems)}")
             .ToString();
         Record(matches, message, "Sequences were not equal.", details);
     }
@@ -169,8 +169,8 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     }
 
     private static string FormatDetails(string assertion, string expected, string actual) => new StringBuilder()
-        .AppendLine($"Assertion: {assertion}")
-        .AppendLine($"Expected: {expected}")
-        .AppendLine($"Actual: {actual}")
+        .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+        .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+        .AppendLine(CultureInfo.InvariantCulture, $"Actual: {actual}")
         .ToString();
 }

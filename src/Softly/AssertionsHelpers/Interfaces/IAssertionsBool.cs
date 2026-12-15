@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers.Interfaces;
+namespace Softly.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Interface for performing boolean assertions to verify expected outcomes.

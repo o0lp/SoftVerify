@@ -45,8 +45,7 @@ public abstract class BaseTest
         try
         {
             SoftlyTestLifecycle.Cleanup(TestContext);
-        }
-        finally
+        } finally
         {
             _initialized = false;
         }

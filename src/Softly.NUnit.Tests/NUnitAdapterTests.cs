@@ -16,7 +16,6 @@ public sealed class NUnitAdapterTests : SoftlyNUnitTest
         Assert.That(Logging.PassCount, Is.EqualTo(2));
         Assert.That(Logging.AssertionFailCount, Is.EqualTo(0));
     }
-
 }
 
 public sealed class NUnitLifecycleTests

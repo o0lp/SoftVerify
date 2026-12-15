@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers.Interfaces;
+namespace Softly.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Interface for performing assertions on string values to verify expected outcomes.

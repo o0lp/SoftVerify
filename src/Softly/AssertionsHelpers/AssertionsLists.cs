@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers;
+namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Class for handling assertion logic between two lists of strings.
@@ -53,8 +53,8 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
         var matches = actual.SequenceEqual(expected, StringComparer.Ordinal);
         var description = new StringBuilder()
             .AppendLine("Assertion: List equality")
-            .AppendLine($"Expected: {expected.GetJsonFromObject(formatting: Formatting.None)}")
-            .AppendLine($"Actual: {actual.GetJsonFromObject(formatting: Formatting.None)}");
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected.GetJsonFromObject(formatting: Formatting.None)}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {actual.GetJsonFromObject(formatting: Formatting.None)}");
 
         if (matches)
         {
@@ -68,7 +68,7 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
                 var expectedValue = index < expected.Count ? $"'{expected[index]}'" : "<missing>";
                 if (!string.Equals(actualValue, expectedValue, StringComparison.Ordinal))
                 {
-                    description.AppendLine($"[{index}]: expected {expectedValue}, actual {actualValue}");
+                    description.AppendLine(CultureInfo.InvariantCulture, $"[{index}]: expected {expectedValue}, actual {actualValue}");
                 }
             }
 

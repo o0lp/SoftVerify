@@ -19,6 +19,8 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnablePackageValidation Condition="'$(IsPackable)' != 'false'">true</EnablePackageValidation>
     <!-- After the first release, set to the last published version to block accidental breaking changes. -->
     <!-- <PackageValidationBaselineVersion>0.1.0</PackageValidationBaselineVersion> -->

@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers.Interfaces;
+namespace Softly.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Defines an interface for assertion objects used for comparing expected and actual values.

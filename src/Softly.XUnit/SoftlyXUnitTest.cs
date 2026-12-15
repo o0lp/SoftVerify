@@ -57,8 +57,7 @@ public abstract class SoftlyXUnitTest : IDisposable
             }
 
             _scope.Log.ThrowIfFailed();
-        }
-        finally
+        } finally
         {
             _scope.Dispose();
         }

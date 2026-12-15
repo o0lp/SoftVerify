@@ -1,4 +1,4 @@
-﻿namespace Softly.Logging;
+namespace Softly.Logging;
 
 /// <summary>
 /// Provides base logging functionality for automation, including log entry management, output, and reporting.
@@ -280,7 +280,7 @@ public class BaseLog
     /// <param name="msg">The warning message to log.</param>
     public void Warning(string msg)
     {
-        var message = new StringBuilder().Append($"WARNING: {msg}");
+        var message = new StringBuilder().Append(CultureInfo.InvariantCulture, $"WARNING: {msg}");
         WriteLine(message.ToString(), false);
         var line = new BaseConsoleLog(msg, LogLevel.Warning);
         AddEntry(line);
@@ -336,6 +336,7 @@ public class BaseLog
     /// <param name="assertionOptions">Optional options overriding the active log defaults.</param>
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
     {
+        ArgumentNullException.ThrowIfNull(error);
         var options = assertionOptions ?? AssertionOptions;
         if (isAssertion)
         {
@@ -395,6 +396,7 @@ public class BaseLog
     /// <param name="isAssertion">If log is from assertion.</param>
     public void Error(string msg, ErrorMessage error, bool isAssertion)
     {
+        ArgumentNullException.ThrowIfNull(error);
         var message = new StringBuilder()
             .Append("ERROR:")
             .Append(error.FailureReason);
@@ -419,6 +421,7 @@ public class BaseLog
     /// <param name="error">The <see cref="ErrorMessage"/> object to log.</param>
     public void Error(ErrorMessage error)
     {
+        ArgumentNullException.ThrowIfNull(error);
         var message = new StringBuilder()
             .Append("ERROR:")
             .Append(error.FailureReason);

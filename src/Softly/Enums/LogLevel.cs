@@ -1,4 +1,4 @@
-﻿namespace Softly.Enums;
+namespace Softly.Enums;
 
 /// <summary>
 /// Defines log levels for automation logging.

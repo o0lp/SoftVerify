@@ -1,4 +1,4 @@
-﻿namespace Softly.Extensions;
+namespace Softly.Extensions;
 
 /// <summary>
 /// Provides extension members for <see cref="string"/> values.

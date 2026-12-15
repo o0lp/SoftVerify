@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers;
+namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Provides assertion methods for nullable string values.
@@ -116,9 +116,9 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     private void RecordResult(bool passed, string message, string expectation)
     {
         var description = new StringBuilder()
-            .AppendLine($"Assertion: String should {expectation}")
-            .AppendLine($"Expected: {Expected ?? "<null>"}")
-            .AppendLine($"Actual: {Actual ?? "<null>"}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: String should {expectation}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {Expected ?? "<null>"}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {Actual ?? "<null>"}")
             .ToString();
 
         if (passed)

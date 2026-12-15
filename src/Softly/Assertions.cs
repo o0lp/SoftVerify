@@ -1,4 +1,4 @@
-﻿using Softly.AssertionsHelpers;
+using Softly.AssertionsHelpers;
 
 namespace Softly;
 
@@ -225,8 +225,8 @@ public static class Assertions
         where TException : Exception => ThrowsAsync<TException>(action, TestLogs.Log, message, failHard, exactType, options);
 
     private static string FormatExceptionDetails(Type expected, Exception? actual, bool exactType) => new StringBuilder()
-        .AppendLine($"Assertion: {(exactType ? "ThrowsExactly" : "Throws")}")
-        .AppendLine($"Expected: {expected.Name}")
-        .Append($"Actual: {(actual is null ? "<no exception>" : $"{actual.GetType().Name}: {actual.Message}")}")
+        .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {(exactType ? "ThrowsExactly" : "Throws")}")
+        .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected.Name}")
+        .Append(CultureInfo.InvariantCulture, $"Actual: {(actual is null ? "<no exception>" : $"{actual.GetType().Name}: {actual.Message}")}")
         .ToString();
 }

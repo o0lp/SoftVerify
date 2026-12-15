@@ -45,8 +45,7 @@ public static class SoftlyTestLifecycle
             }
 
             scope.Log.AssertAll();
-        }
-        finally
+        } finally
         {
             scope.Dispose();
             CurrentScope.Value = null;
