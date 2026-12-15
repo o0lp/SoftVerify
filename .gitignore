@@ -7,3 +7,6 @@
 /bin
 
 coverage.cobertura.xml
+
+**/bin/
+**/obj/
