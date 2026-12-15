@@ -1,4 +1,4 @@
-﻿namespace Softly.Logging;
+namespace Softly.Logging;
 
 /// <summary>
 /// Provides base logging functionality for automation, including log entry management, output, and reporting.
@@ -95,14 +95,14 @@ public class BaseLog
     }
 
     /// <summary>
-    /// Writes log entries to a timestamped file in the configured output directory (synchronous).
-    /// The SOFTLY_LOG_DIRECTORY environment variable overrides the default TestResults/Softly directory.
+    /// Writes a full text report to a timestamped file in the configured output directory (synchronous).
+    /// See <see cref="SoftlyLogFiles"/> for directory configuration.
     /// </summary>
     public void DisposeBaseLog(bool enableOutputLogs)
     {
         if (enableOutputLogs)
         {
-            GenerateBaseLogOutputAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+            SoftlyLogFiles.Write(this);
         } else
         {
             Console.WriteLine("Output logs are disabled. ENABLE_OUTPUT_LOGS is false. Ensure ENABLE_OUTPUT_LOGS is set to true in the configuration to enable output logs.");
@@ -110,14 +110,14 @@ public class BaseLog
     }
 
     /// <summary>
-    /// Writes log entries to a timestamped file in the configured output directory (asynchronous).
-    /// The SOFTLY_LOG_DIRECTORY environment variable overrides the default TestResults/Softly directory.
+    /// Writes a full text report to a timestamped file in the configured output directory (asynchronous).
+    /// See <see cref="SoftlyLogFiles"/> for directory configuration.
     /// </summary>
     public async Task DisposeBaseLogAsync(bool enableOutputLogs)
     {
         if (enableOutputLogs)
         {
-            await GenerateBaseLogOutputAsync();
+            await SoftlyLogFiles.WriteAsync(this).ConfigureAwait(false);
         } else
         {
             Console.WriteLine("Output logs are disabled. ENABLE_OUTPUT_LOGS is false. Ensure ENABLE_OUTPUT_LOGS is set to true in the configuration to enable output logs.");
@@ -125,51 +125,11 @@ public class BaseLog
     }
 
     /// <summary>
-    /// Writes log entries to a timestamped file in the configured output directory.
+    /// Formats the whole log as a human-readable report using <see cref="SoftlyLogFiles.Formatter"/>.
     /// </summary>
-    private async Task GenerateBaseLogOutputAsync()
-    {
-        var configuredPath = Environment.GetEnvironmentVariable("SOFTLY_LOG_DIRECTORY");
-        var path = string.IsNullOrWhiteSpace(configuredPath)
-            ? Path.Combine(Environment.CurrentDirectory, "TestResults", "Softly")
-            : configuredPath;
-        Directory.CreateDirectory(path);
-
-        // Generate unique filename: Output{yyyyMMddHHmmssffffff}_{8-char-guid}.txt
-        // Example: Output20260509185257766991_a1b2c3d4.txt
-        // Uses UTC timestamp with femtosecond precision + 8-character GUID suffix for uniqueness
-        var fileName = $"Output{DateTime.UtcNow:yyyyMMddHHmmssffffff}_{Guid.NewGuid().ToString("N")[..8]}.txt";
-        var filePath = Path.Combine(path, fileName);
-        var content = ToString();
-
-        await WriteFileWithRetryAsync(filePath, content);
-    }
-
-    /// <summary>
-    /// Writes content to a file with retry logic to handle transient file locking issues.
-    /// </summary>
-    /// <param name="filePath">The full path to the file.</param>
-    /// <param name="content">The content to write.</param>
-    /// <param name="maxRetries">Maximum number of retry attempts.</param>
-    /// <param name="delayMilliseconds">Initial delay between retries in milliseconds.</param>
-    private static async Task WriteFileWithRetryAsync(string filePath, string content, int maxRetries = 3, int delayMilliseconds = 100)
-    {
-        for (var attempt = 0; attempt <= maxRetries; attempt++)
-        {
-            try
-            {
-                await File.WriteAllTextAsync(filePath, content);
-                return;
-            } catch (IOException) when (attempt < maxRetries)
-            {
-                // Use Task.Delay instead of Thread.Sleep to avoid blocking the thread.
-                // This allows the thread pool to handle other work during the delay,
-                // improving overall throughput especially when multiple tests run in parallel.
-                // Exponential backoff: delays increase with each retry (100ms, 200ms, 300ms).
-                await Task.Delay(delayMilliseconds * (attempt + 1));
-            }
-        }
-    }
+    /// <param name="testName">The test name to include in the report header.</param>
+    /// <returns>The report text.</returns>
+    public string ToReport(string? testName = null) => SoftlyLogFiles.Formatter.Format(this, testName);
 
     /// <summary>
     /// Writes specified content to a file at a given path.
@@ -320,7 +280,7 @@ public class BaseLog
     /// <param name="msg">The warning message to log.</param>
     public void Warning(string msg)
     {
-        var message = new StringBuilder().Append($"WARNING: {msg}");
+        var message = new StringBuilder().Append(CultureInfo.InvariantCulture, $"WARNING: {msg}");
         WriteLine(message.ToString(), false);
         var line = new BaseConsoleLog(msg, LogLevel.Warning);
         AddEntry(line);
@@ -334,20 +294,23 @@ public class BaseLog
     /// <param name="isAssertion">If log is from assertion.</param>
     /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
     /// <param name="assertionOptions">Options for controlling the output of passing assertions.</param>
-    public void Pass(string msg, string passReason, bool isAssertion, string? assertionDetails = null, AssertionOptions? assertionOptions = null)
+    public void Pass(string? msg, string passReason, bool isAssertion, string? assertionDetails = null, AssertionOptions? assertionOptions = null)
     {
-        var assertionLog = isAssertion ? TestLogs.Log : this;
         if (isAssertion)
         {
-            var options = assertionOptions ?? assertionLog.AssertionOptions;
-            RecordAssertion(assertionLog,
+            var options = assertionOptions ?? AssertionOptions;
+            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options)!;
+            assertionDetails = LogSanitizer.Apply(assertionDetails, options);
+            passReason = LogSanitizer.Apply(passReason, options)!;
+            RecordAssertion(
                 number => new BaseConsoleLog(msg, LogLevel.Pass, assertionDetails ?? passReason, true) { AssertionNumber = number },
                 entry => BaseConsoleLog.FormatPass(entry, options.LogDetailedPassingAssertions),
                 options.LogPassingAssertions);
             return;
         }
 
-        assertionLog.WriteLine($"[PASS] {msg}", false);
+        msg ??= string.Empty;
+        WriteLine($"[PASS] {msg}", false);
         AddEntry(new BaseConsoleLog(msg, LogLevel.Pass, passReason, false));
     }
 
@@ -358,7 +321,7 @@ public class BaseLog
     /// <param name="error">The associated error.</param>
     /// <param name="isAssertion">If log is from assertion.</param>
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
-    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard = false)
+    public void Fail(string? msg, ErrorMessage error, bool isAssertion, bool failHard = false)
     {
         Fail(msg, error, isAssertion, failHard, assertionDetails: null, assertionOptions: null);
     }
@@ -372,21 +335,34 @@ public class BaseLog
     /// <param name="failHard">If the failure should be treated as a hard failure.</param>
     /// <param name="assertionDetails">Optional assertion type and expected/actual values.</param>
     /// <param name="assertionOptions">Optional options overriding the active log defaults.</param>
-    public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
+    public void Fail(string? msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
     {
-        var assertionLog = isAssertion ? TestLogs.Log : this;
-        var options = assertionOptions ?? assertionLog.AssertionOptions;
+        ArgumentNullException.ThrowIfNull(error);
+        msg ??= string.Empty;
+        var options = assertionOptions ?? AssertionOptions;
+        if (isAssertion)
+        {
+            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options)!;
+            assertionDetails = LogSanitizer.Apply(assertionDetails, options);
+            error = new ErrorMessage(LogSanitizer.Apply(error.FailureReason.TrimStart('\r', '\n'), options)!, error.StackTrace);
+        }
+
         BaseConsoleLog CreateEntry(int? assertionNumber) => assertionDetails is null
             ? new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion) { AssertionNumber = assertionNumber }
             : new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion, assertionDetails) { AssertionNumber = assertionNumber };
 
         var line = isAssertion
-            ? RecordAssertion(assertionLog, CreateEntry, BaseConsoleLog.FormatFailure)
+            ? RecordAssertion(CreateEntry, BaseConsoleLog.FormatFailure)
             : CreateEntry(null);
         if (!isAssertion)
         {
-            assertionLog.WriteLine(BaseConsoleLog.FormatFailure(line), false);
+            WriteLine(BaseConsoleLog.FormatFailure(line), false);
             AddEntry(line);
+        }
+
+        if (isAssertion && options.OnFailure is { } onFailure)
+        {
+            RunFailureHook(onFailure, line, error, assertionDetails);
         }
 
         if (failHard || (isAssertion && options.FailHard))
@@ -395,23 +371,39 @@ public class BaseLog
         }
     }
 
-    private BaseConsoleLog RecordAssertion(BaseLog assertionLog, Func<int?, BaseConsoleLog> createEntry, Func<BaseConsoleLog, string> formatOutput, bool writeOutput = true)
+    private void RunFailureHook(Action<AssertionFailure> hook, BaseConsoleLog line, ErrorMessage error, string? details)
     {
-        lock (assertionLog._assertionNumberLock)
+        try
         {
-            var entry = createEntry(++assertionLog._assertionCount);
+            hook(new AssertionFailure(line.AssertionNumber, line.Message, error.FailureReason, details, this));
+        } catch (Exception exception)
+        {
+            Warning($"The OnFailure hook threw {exception.GetType().Name}: {exception.Message}");
+        }
+    }
+
+    private BaseConsoleLog RecordAssertion(Func<int?, BaseConsoleLog> createEntry, Func<BaseConsoleLog, string> formatOutput, bool writeOutput = true)
+    {
+        BaseConsoleLog entry;
+        lock (_assertionNumberLock)
+        {
+            entry = createEntry(++_assertionCount);
             if (writeOutput)
             {
-                assertionLog.WriteLine($"{formatOutput(entry)}{Environment.NewLine}", false);
-            }
-            AddEntry(entry);
-            if (!ReferenceEquals(assertionLog, this))
-            {
-                assertionLog.AddEntry(entry);
+                WriteLine($"{formatOutput(entry)}{Environment.NewLine}", false);
             }
 
-            return entry;
+            AddEntry(entry);
         }
+
+        // Mirror into an active test scope so failures recorded on a custom log still fail that test at cleanup.
+        var ambient = TestLogs.Current;
+        if (ambient is not null && !ReferenceEquals(ambient, this))
+        {
+            ambient.AddEntry(entry);
+        }
+
+        return entry;
     }
 
     /// <summary>
@@ -422,6 +414,7 @@ public class BaseLog
     /// <param name="isAssertion">If log is from assertion.</param>
     public void Error(string msg, ErrorMessage error, bool isAssertion)
     {
+        ArgumentNullException.ThrowIfNull(error);
         var message = new StringBuilder()
             .Append("ERROR:")
             .Append(error.FailureReason);
@@ -446,6 +439,7 @@ public class BaseLog
     /// <param name="error">The <see cref="ErrorMessage"/> object to log.</param>
     public void Error(ErrorMessage error)
     {
+        ArgumentNullException.ThrowIfNull(error);
         var message = new StringBuilder()
             .Append("ERROR:")
             .Append(error.FailureReason);
@@ -560,5 +554,19 @@ public class BaseLog
             {
                 WriteLine($"{BaseConsoleLog.FormatFailure(failEntry)}{Environment.NewLine}", false);
             });
+    }
+
+    private static string DescribeAssertion(string? message, string? assertionDetails)
+    {
+        if (!string.IsNullOrWhiteSpace(message))
+        {
+            return message;
+        }
+
+        const string prefix = "Assertion:";
+        var firstLine = assertionDetails?.TrimStart().Split('\n', 2)[0].Trim();
+        return firstLine is not null && firstLine.StartsWith(prefix, StringComparison.Ordinal)
+            ? firstLine[prefix.Length..].Trim()
+            : "Assertion";
     }
 }

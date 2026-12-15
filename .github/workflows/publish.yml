@@ -1,0 +1,83 @@
+name: Publish
+
+# Publishes to nuget.org when a version tag such as v0.1.0 is pushed.
+# The tag must match the <Version> in Directory.Build.props.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+      - name: Verify tag matches project version
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version=$(grep -oPm1 '(?<=<Version>)[^<]+' Directory.Build.props)
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $tag does not match Directory.Build.props version $version"; exit 1
+          fi
+      - run: dotnet build Softly.slnx -c Release
+      - run: dotnet test Softly.slnx -c Release --no-build
+      - run: dotnet pack Softly.slnx -c Release --no-build -o artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/*
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    # Configure this environment with required reviewers for a manual approval gate.
+    environment: nuget
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: artifacts
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: artifacts/*.nupkg
+      - name: Generate SBOMs (CycloneDX)
+        shell: bash
+        run: |
+          dotnet tool install --global CycloneDX
+          mkdir sbom
+          for p in Softly Softly.MSTest Softly.NUnit Softly.XUnit; do
+            dotnet-CycloneDX "src/$p/$p.csproj" -o sbom -fn "$p.sbom.json" -F Json
+          done
+      - name: Push to nuget.org
+        run: >
+          dotnet nuget push "artifacts/*.nupkg"
+          --api-key "${{ secrets.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" artifacts/* sbom/* --repo "$GITHUB_REPOSITORY" --generate-notes

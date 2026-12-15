@@ -26,7 +26,7 @@ public sealed class SoftlyException : Exception
         ArgumentNullException.ThrowIfNull(failures);
 
         var message = new StringBuilder()
-            .AppendLine($"{failures.Count} soft assertion(s) failed.");
+            .AppendLine(CultureInfo.InvariantCulture, $"{failures.Count} soft assertion(s) failed.");
 
         foreach (var failure in failures)
         {

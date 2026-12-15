@@ -1,4 +1,4 @@
-﻿namespace Softly.Logging;
+namespace Softly.Logging;
 
 /// <summary>
 /// Provides a base log associated with the current asynchronous execution context.
@@ -29,6 +29,8 @@ public class TestLogs
         CurrentLog.Value = log;
         return new TestLogScope(log, previousLog);
     }
+
+    internal static BaseLog? Current => CurrentLog.Value;
 
     internal static void Restore(BaseLog? log) => CurrentLog.Value = log;
 

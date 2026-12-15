@@ -1,6 +1,3 @@
-﻿using Newtonsoft.Json.Linq;
-using Formatting = Newtonsoft.Json.Formatting;
-
 namespace Softly.AssertionsHelpers;
 
 /// <summary>
@@ -25,17 +22,31 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     public object? Actual { get; } = actual;
 
     /// <inheritdoc/>
-    public void Equals(object? expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented)
+    public void Equals(object? expected, string? message = null, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented) =>
+        CompareStructure(expected, message, nullValueHandling, formatting, null, "Structural equality");
+
+    /// <inheritdoc/>
+    public void IsEquivalentTo(object? expected, string? message = null, IEnumerable<string>? ignoreMembers = null, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented) =>
+        CompareStructure(expected, message, nullValueHandling, formatting, ignoreMembers is null ? null : new HashSet<string>(ignoreMembers, StringComparer.OrdinalIgnoreCase), "Structural equivalence");
+
+    private void CompareStructure(object? expected, string? message, NullValueHandling nullValueHandling, Formatting formatting, HashSet<string>? ignored, string assertion)
     {
         Expected = expected;
-        var settings = new JsonSerializerSettings { NullValueHandling = nullValueHandling };
-        var expectedJson = JsonConvert.SerializeObject(expected, formatting, settings);
-        var actualJson = JsonConvert.SerializeObject(Actual, formatting, settings);
-        var expectedToken = JToken.Parse(expectedJson);
-        var actualToken = JToken.Parse(actualJson);
-        var matches = JToken.DeepEquals(expectedToken, actualToken);
+        var expectedToken = JsonNode.Parse(SoftlyJson.Serialize(expected, nullValueHandling, formatting));
+        var actualToken = JsonNode.Parse(SoftlyJson.Serialize(Actual, nullValueHandling, formatting));
+        if (ignored is { Count: > 0 })
+        {
+            expectedToken = RemoveMembers(expectedToken, ignored);
+            actualToken = RemoveMembers(actualToken, ignored);
+        }
+
+        var jsonOptions = SoftlyJson.CreateOptions(nullValueHandling, formatting);
+        var expectedJson = expectedToken?.ToJsonString(jsonOptions) ?? "null";
+        var actualJson = actualToken?.ToJsonString(jsonOptions) ?? "null";
+        var matches = JsonNode.DeepEquals(expectedToken, actualToken);
         var description = new StringBuilder()
-            .AppendLine("Assertion: Structural equality")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+            .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.Order(StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
             .AppendLine("Expected:")
             .AppendLine(expectedJson)
             .AppendLine("Actual:")
@@ -59,12 +70,12 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     }
 
     /// <inheritdoc/>
-    public void IsNull(string message)
+    public void IsNull(string? message = null)
     {
         var description = new StringBuilder()
             .AppendLine("Assertion: IsNull")
             .AppendLine("Expected: <null>")
-            .AppendLine($"Actual: {Actual ?? "<null>"}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {Actual ?? "<null>"}")
             .ToString();
 
         if (Actual is null)
@@ -77,32 +88,32 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     }
 
     /// <inheritdoc/>
-    public void IsNotNull(string message) => RecordTypeResult(Actual is not null, message, "IsNotNull", "non-null value", Actual?.ToString() ?? "<null>", "Expected a non-null value.");
+    public void IsNotNull(string? message = null) => RecordTypeResult(Actual is not null, message, "IsNotNull", "non-null value", Actual?.ToString() ?? "<null>", "Expected a non-null value.");
 
     /// <inheritdoc/>
-    public void IsInstanceOf<T>(string message) => RecordTypeResult(Actual is T, message, "IsInstanceOf",
+    public void IsInstanceOf<T>(string? message = null) => RecordTypeResult(Actual is T, message, "IsInstanceOf",
         typeof(T).Name, Actual?.GetType().Name ?? "null", $"Expected a value assignable to '{typeof(T).Name}', but was '{Actual?.GetType().Name ?? "null"}'.");
 
     /// <inheritdoc/>
-    public void IsNotInstanceOf<T>(string message) => RecordTypeResult(Actual is not T, message, "IsNotInstanceOf",
+    public void IsNotInstanceOf<T>(string? message = null) => RecordTypeResult(Actual is not T, message, "IsNotInstanceOf",
         $"not {typeof(T).Name}", Actual?.GetType().Name ?? "null", $"Expected a value not assignable to '{typeof(T).Name}'.");
 
     /// <inheritdoc/>
-    public void AreSame(object? expected, string message) => RecordTypeResult(ReferenceEquals(Actual, expected), message,
+    public void AreSame(object? expected, string? message = null) => RecordTypeResult(ReferenceEquals(Actual, expected), message,
         "AreSame", "same object reference", ReferenceEquals(Actual, expected) ? "same object reference" : "different object reference",
         "Expected actual and expected values to reference the same object.");
 
     /// <inheritdoc/>
-    public void AreNotSame(object? expected, string message) => RecordTypeResult(!ReferenceEquals(Actual, expected), message,
+    public void AreNotSame(object? expected, string? message = null) => RecordTypeResult(!ReferenceEquals(Actual, expected), message,
         "AreNotSame", "different object references", ReferenceEquals(Actual, expected) ? "same object reference" : "different object references",
         "Expected actual and expected values to reference different objects.");
 
-    private void RecordTypeResult(bool passed, string message, string assertion, string expected, string actual, string failureReason)
+    private void RecordTypeResult(bool passed, string? message, string assertion, string expected, string actual, string failureReason)
     {
         var details = new StringBuilder()
-            .AppendLine($"Assertion: {assertion}")
-            .AppendLine($"Expected: {expected}")
-            .AppendLine($"Actual: {actual}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {actual}")
             .ToString();
 
         if (passed)
@@ -114,17 +125,45 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         }
     }
 
-    private static void AddDifferences(JToken? expected, JToken? actual, string path, ICollection<string> differences)
+    private static JsonNode? RemoveMembers(JsonNode? node, HashSet<string> ignored)
     {
-        if (JToken.DeepEquals(expected, actual))
+        switch (node)
+        {
+            case JsonObject obj:
+                foreach (var name in obj.Select(property => property.Key).Where(ignored.Contains).ToList())
+                {
+                    obj.Remove(name);
+                }
+
+                foreach (var property in obj.ToList())
+                {
+                    RemoveMembers(property.Value, ignored);
+                }
+
+                break;
+            case JsonArray array:
+                foreach (var item in array)
+                {
+                    RemoveMembers(item, ignored);
+                }
+
+                break;
+        }
+
+        return node;
+    }
+
+    private static void AddDifferences(JsonNode? expected, JsonNode? actual, string path, ICollection<string> differences)
+    {
+        if (JsonNode.DeepEquals(expected, actual))
         {
             return;
         }
 
-        if (expected is JObject expectedObject && actual is JObject actualObject)
+        if (expected is JsonObject expectedObject && actual is JsonObject actualObject)
         {
-            var propertyNames = expectedObject.Properties().Select(property => property.Name)
-                .Union(actualObject.Properties().Select(property => property.Name), StringComparer.Ordinal)
+            var propertyNames = expectedObject.Select(property => property.Key)
+                .Union(actualObject.Select(property => property.Key), StringComparer.Ordinal)
                 .OrderBy(name => name, StringComparer.Ordinal);
 
             foreach (var propertyName in propertyNames)
@@ -137,7 +176,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             return;
         }
 
-        if (expected is JArray expectedArray && actual is JArray actualArray)
+        if (expected is JsonArray expectedArray && actual is JsonArray actualArray)
         {
             for (var index = 0; index < Math.Max(expectedArray.Count, actualArray.Count); index++)
             {
@@ -152,5 +191,5 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         differences.Add($"{path}: expected {FormatToken(expected)}, actual {FormatToken(actual)}");
     }
 
-    private static string FormatToken(JToken? token) => token?.ToString(Formatting.None) ?? "<missing>";
+    private static string FormatToken(JsonNode? token) => token?.ToJsonString() ?? "null";
 }

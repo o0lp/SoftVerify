@@ -1,4 +1,4 @@
-﻿namespace Softly.Extensions;
+namespace Softly.Extensions;
 
 /// <summary>
 /// Provides extension methods for object serialization to JSON strings with configurable formatting and null value handling.
@@ -30,11 +30,7 @@ public static class ObjectExtensions
             NullValueHandling nullValueHandling = NullValueHandling.Ignore,
             Formatting formatting = Formatting.Indented)
         {
-            return JsonConvert.SerializeObject(value, formatting,
-                new JsonSerializerSettings
-                {
-                    NullValueHandling = nullValueHandling
-                });
+            return SoftlyJson.Serialize(value, nullValueHandling, formatting);
         }
     }
 }

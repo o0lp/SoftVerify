@@ -1,14 +1,30 @@
 # Copilot Instructions
 
-## Project Guidelines
-- Follow the coding style, analyzer severities, and code-quality suggestions configured in the root `.editorconfig`; do not bypass diagnostics just to make a build pass.
-- Resolve all build warnings in the affected project before considering a change complete. Do not suppress, downgrade, or ignore warnings to obtain a clean build unless the suppression is narrowly justified, documented, and approved by repository conventions.
-- Prefer adding project-wide imports to the existing `Usings.cs` global usings file rather than repeating `using` directives across source files. Keep file-specific imports local when they are genuinely needed only in that file.
-- Build multiline messages with `StringBuilder.AppendLine()` instead of concatenating `Environment.NewLine`.
-- When redacting sensitive URL query parameters in logged URLs, handle password, client_secret, and pw parameters.
-- Keep `src/Softly` framework-independent; test-framework dependencies belong in separate adapter packages.
-- Give each test its own `BaseLog` and call `ThrowIfFailed()` or its framework adapter at test teardown so accumulated failures fail the test.
-- Add regression tests for assertion semantics, including empty and unequal collection dimensions, string comparison direction/case/null behavior, and structural object equality.
-- Keep NuGet package metadata and the usage workflow in the root README accurate when changing public APIs or package boundaries.
-- Maintain more than 90% line coverage for the `Softly` production assembly. Add focused unit tests for new and changed behavior, and use the configured coverage threshold/report rather than estimating coverage from test count.
-- Before completing a change, verify the affected project builds without warnings and run the test suite with coverage enabled; fix coverage regressions rather than weakening the threshold or excluding production code.
+## Build, format and test (run before completing any change)
+1. `dotnet format Softly.slnx` to apply `.editorconfig` whitespace, style and analyzer fixes. Review the diff afterwards; revert and hand-fix any file it mangles.
+2. `dotnet format Softly.slnx --verify-no-changes` must report nothing.
+3. `dotnet build Softly.slnx -c Release` must finish with 0 warnings and 0 errors (`TreatWarningsAsErrors` and `EnforceCodeStyleInBuild` are on).
+4. `dotnet test Softly.slnx -c Release` must pass on net8.0, net9.0, net10.0 and net11.0 with coverage above the 91% threshold in `Softly.Tests.csproj`. Use the coverage report; do not estimate it.
+
+## Coding style and diagnostics
+- Follow the root `.editorconfig` (LF endings, UTF-8 without BOM, file-scoped namespaces, braces always, explicit accessibility). Do not bypass diagnostics just to pass the build.
+- Resolve every warning in affected projects. Do not suppress, downgrade or ignore warnings unless the suppression is narrowly justified, documented and approved. The only relaxed rules are the test-project section of `.editorconfig` (`src/*.Tests/**.cs`).
+- Prefer project-wide imports in the existing `Usings.cs` global usings file; keep file-specific imports local.
+- Build multiline messages with `StringBuilder.AppendLine()`, not `Environment.NewLine` concatenation.
+- Use `CultureInfo.InvariantCulture` for formatting numbers and interpolated strings appended to a `StringBuilder` (CA1305), so logs are identical on every machine.
+- Validate public-method reference parameters with `ArgumentNullException.ThrowIfNull` (CA1062).
+- Use `System.Text.Json` only; do not reintroduce Newtonsoft.Json or other third-party runtime dependencies in `src/Softly`.
+
+## Architecture
+- Keep `src/Softly` framework-independent; test-framework dependencies belong in the adapter packages (`Softly.MSTest`, `Softly.NUnit`, `Softly.XUnit`).
+- Assertions must fail softly (record and continue). Failure output must stay copy-paste friendly for bug reports, and assertion names should read fluently.
+- Logged values pass through `LogSanitizer` redaction and truncation. When redacting URL query parameters, handle `password`, `client_secret` and `pw`. Never log secrets unredacted.
+
+## Testing
+- Give each test its own `BaseLog` and call `ThrowIfFailed()` (or the framework adapter's teardown) so accumulated failures fail the test.
+- Add focused tests for new and changed behavior, including regression tests for assertion semantics: empty and unequal collection dimensions, string comparison direction/case/null behavior, and structural object equality.
+- Fix coverage regressions; never weaken the threshold or exclude production code.
+
+## Packaging and docs
+- Keep NuGet metadata, `README.md` (usage workflow) and `changelog.md` accurate when changing public APIs or package boundaries.
+- Bump `<Version>` in `Directory.Build.props` only for releases; the publish workflow requires tag `vX.Y.Z` to match it.

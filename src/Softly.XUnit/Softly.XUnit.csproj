@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <AssemblyName>Softly.XUnit</AssemblyName>
+    <PackageId>Softly.XUnit</PackageId>
+    <Description>xUnit (v2) adapter for Softly: per-test soft assertion logging, test output routing, and a single failure at test disposal.</Description>
+    <PackageTags>testing;assertions;soft-assertions;softly;xunit</PackageTags>
+    <WarningsAsErrors>$(WarningsAsErrors);1591</WarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Softly\Softly.csproj" />
+    <PackageReference Include="xunit.abstractions" />
+  </ItemGroup>
+
+</Project>

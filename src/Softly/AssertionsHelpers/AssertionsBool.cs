@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers;
+namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Provides assertion methods for boolean values and logs assertion results.
@@ -21,22 +21,22 @@ public class AssertionsBool(bool actual, BaseLog logging, bool failHard = false,
     /// Logs the result and assertion context using the provided message.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    public void IsTrue(string message) => RecordAssertion(true, message);
+    public void IsTrue(string? message = null) => RecordAssertion(true, message);
 
     /// <summary>
     /// Asserts that the actual boolean value is false.
     /// Logs the result and assertion context using the provided message.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    public void IsFalse(string message) => RecordAssertion(false, message);
+    public void IsFalse(string? message = null) => RecordAssertion(false, message);
 
-    private void RecordAssertion(bool expected, string message)
+    private void RecordAssertion(bool expected, string? message)
     {
         var matches = ActualValue == expected;
         var description = new StringBuilder()
-            .AppendLine($"Assertion: Is{(expected ? "True" : "False")}")
-            .AppendLine($"Expected: {expected}")
-            .AppendLine($"Actual: {ActualValue}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: Is{(expected ? "True" : "False")}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Expected: {expected}")
+            .AppendLine(CultureInfo.InvariantCulture, $"Actual: {ActualValue}")
             .ToString();
 
         if (matches)

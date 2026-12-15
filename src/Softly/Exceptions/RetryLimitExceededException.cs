@@ -1,4 +1,4 @@
-﻿namespace Softly.Exceptions;
+namespace Softly.Exceptions;
 
 /// <summary>
 /// represents errors that occur when an action exceeds its defined retry limit

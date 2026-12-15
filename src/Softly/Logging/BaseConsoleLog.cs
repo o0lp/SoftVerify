@@ -1,4 +1,4 @@
-﻿namespace Softly.Logging;
+namespace Softly.Logging;
 
 /// <summary>
 /// Represents a console log entry that captures messages, log levels, additional information, error details, assertion status, and timestamps.
@@ -54,6 +54,7 @@ public class BaseConsoleLog
     public BaseConsoleLog(string message)
     {
         Message = message;
+        EntryDateTime = DateTime.Now;
     }
 
     /// <summary>
@@ -158,7 +159,7 @@ public class BaseConsoleLog
             return output.ToString().TrimEnd('\r', '\n');
         }
 
-        return output.Append($"Message: {entry.Message}").ToString();
+        return output.Append(CultureInfo.InvariantCulture, $"Message: {entry.Message}").ToString();
     }
 
     internal static string FormatFailure(BaseConsoleLog entry)
@@ -202,6 +203,6 @@ public class BaseConsoleLog
             output.Append("Reason: ").AppendLine((entry.Error?.FailureReason ?? string.Empty).Trim());
         }
 
-        return output.Append($"Message: {entry.Message}").ToString();
+        return output.Append(CultureInfo.InvariantCulture, $"Message: {entry.Message}").ToString();
     }
 }

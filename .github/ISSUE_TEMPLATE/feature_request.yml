@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an assertion or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to verify?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed fluent usage
+      description: Show how the test would read.
+      render: csharp

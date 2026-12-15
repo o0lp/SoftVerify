@@ -1,4 +1,4 @@
-﻿namespace Softly.Exceptions;
+namespace Softly.Exceptions;
 
 /// <summary>
 /// Exception thrown when an invalid value is used for an enumeration type.

@@ -1,4 +1,4 @@
-﻿namespace Softly.AssertionsHelpers.Interfaces;
+namespace Softly.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Interface for performing boolean assertions to verify expected outcomes.
@@ -20,12 +20,12 @@ public interface IAssertionsBool
     /// Logs the result and assertion context using the provided message.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    void IsTrue(string message);
+    void IsTrue(string? message = null);
 
     /// <summary>
     /// Asserts that the actual boolean value is false.
     /// Logs the result and assertion context using the provided message.
     /// </summary>
     /// <param name="message">A descriptive message for the assertion.</param>
-    void IsFalse(string message);
+    void IsFalse(string? message = null);
 }

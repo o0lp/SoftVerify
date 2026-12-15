@@ -17,4 +17,19 @@ public sealed record AssertionOptions
 
     /// <summary>Gets whether string comparisons should ignore case when no per-comparison setting is supplied. Defaults to <see langword="false"/>.</summary>
     public bool IgnoreCase { get; init; }
+
+    /// <summary>Gets whether common secrets (password, client_secret, pw, token, api_key and similar) in URL query strings and JSON properties are masked in logs. Defaults to <see langword="true"/>.</summary>
+    public bool RedactSensitiveValues { get; init; } = true;
+
+    /// <summary>Gets an optional callback that rewrites log text, for example to mask organisation-specific secrets, before it is written or stored.</summary>
+    public Func<string, string>? Redact { get; init; }
+
+    /// <summary>
+    /// Gets an optional callback invoked after each failed assertion is recorded, for example to capture a screenshot or response body and
+    /// attach it with <see cref="BaseLog.AddResultFilePath(string)"/>. Exceptions thrown by the callback are logged as warnings and never fail the test.
+    /// </summary>
+    public Action<AssertionFailure>? OnFailure { get; init; }
+
+    /// <summary>Gets the maximum length of the message, details and failure reason written for one assertion; longer text is truncated. <see langword="null"/> means unlimited.</summary>
+    public int? MaxDetailLength { get; init; }
 }

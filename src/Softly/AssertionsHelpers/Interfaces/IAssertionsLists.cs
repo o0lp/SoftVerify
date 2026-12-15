@@ -1,9 +1,9 @@
-﻿namespace Softly.AssertionsHelpers.Interfaces;
+namespace Softly.AssertionsHelpers.Interfaces;
 
 /// <summary>
 /// Interface for performing assertions on lists to verify equality.
 /// </summary>
-public interface IAssertionsLists
+public interface IAssertionsLists : IAssertionsEnumerable<string>
 {
     /// <summary>
     /// Gets the expected list of values.
@@ -21,5 +21,5 @@ public interface IAssertionsLists
     /// <param name="expected">A list of expected values to compare against.</param>
     /// <param name="message">A message describing the assertion failure, if any.</param>
     /// <param name="sortLists">Flag to determine whether to sort the lists before comparison.</param>
-    void Equals(List<string> expected, string message, bool sortLists = false);
+    void Equals(List<string> expected, string? message = null, bool sortLists = false);
 }
