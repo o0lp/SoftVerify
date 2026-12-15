@@ -10,7 +10,33 @@ Softly collects assertion failures so a test can report multiple problems in one
 | `Softly.NUnit` | NUnit adapter: `SoftlyNUnitTest` and `SoftlyNUnitLifecycle`. |
 | `Softly.XUnit` | xUnit v2 adapter: `SoftlyXUnitTest`. |
 
-Install `Softly` plus the adapter for your test framework. Packages target .NET 8 and .NET 10.
+Install `Softly` plus the adapter for your test framework. Packages target .NET 8 and .NET 10. `Softly` has no third-party dependencies (JSON uses `System.Text.Json`). It uses generic math (`INumber<T>`), so .NET Standard / .NET Framework are not supported.
+
+## Why Softly
+| | Softly | Typical hard-fail `Assert` | Assertion-library scopes |
+|---|---|---|---|
+| Records every failure in one run | Yes, by default | No, stops at the first | Opt-in (`using` scope / `Assert.Multiple`) |
+| Copy-paste bug report log | Built in (console + txt files) | No | Limited |
+| Reads as a sentence | `order.Total.IsEqualTo(10, "order total")` | `Assert.AreEqual(10, order.Total)` | Yes |
+| Secret masking in logs | Built in | No | No |
+
+## Support, versioning and sponsorship
+- Versioning follows [SemVer](https://semver.org); breaking changes only in major versions once 1.0 ships. Each release is recorded in `changelog.md`.
+- Latest minor version receives fixes; security reports go through [SECURITY.md](SECURITY.md).
+- Softly is free and MIT licensed. If your team relies on it, please consider [sponsoring the project](https://github.com/sponsors/o0lp). Company sponsors help fund maintenance, faster issue response and new adapters.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) to get involved.
+
+## Protecting sensitive data in logs
+Logs are designed to be pasted into bug reports, so Softly masks `password`, `passwd`, `pwd`, `pw`, `client_secret`, `secret`, `token`, `access_token`, `refresh_token`, `api_key` and `apikey` values in URL query strings and JSON properties by default. Add your own rules or cap output size with `AssertionOptions`:
+
+```csharp
+new AssertionOptions
+{
+    Redact = text => text.Replace(accountNumber, "<account>"),
+    MaxDetailLength = 4000,          // longer details are truncated
+    RedactSensitiveValues = true     // default
+};
+```
 
 ### NUnit and xUnit
 

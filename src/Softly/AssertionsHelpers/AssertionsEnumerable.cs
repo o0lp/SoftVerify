@@ -151,7 +151,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
         var value = (object)item;
         if (value is string text)
         {
-            return JsonConvert.SerializeObject(text);
+            return SoftlyJson.Serialize(text, NullValueHandling.Include, Formatting.None);
         }
 
         if (value is Enum enumValue)

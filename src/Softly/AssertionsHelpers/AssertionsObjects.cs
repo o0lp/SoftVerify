@@ -1,7 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
-using Formatting = Newtonsoft.Json.Formatting;
-
-namespace Softly.AssertionsHelpers;
+﻿namespace Softly.AssertionsHelpers;
 
 /// <summary>
 /// Provides structural assertions for object values.
@@ -28,12 +25,11 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     public void Equals(object? expected, string message, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented)
     {
         Expected = expected;
-        var settings = new JsonSerializerSettings { NullValueHandling = nullValueHandling };
-        var expectedJson = JsonConvert.SerializeObject(expected, formatting, settings);
-        var actualJson = JsonConvert.SerializeObject(Actual, formatting, settings);
-        var expectedToken = JToken.Parse(expectedJson);
-        var actualToken = JToken.Parse(actualJson);
-        var matches = JToken.DeepEquals(expectedToken, actualToken);
+        var expectedJson = SoftlyJson.Serialize(expected, nullValueHandling, formatting);
+        var actualJson = SoftlyJson.Serialize(Actual, nullValueHandling, formatting);
+        var expectedToken = JsonNode.Parse(expectedJson);
+        var actualToken = JsonNode.Parse(actualJson);
+        var matches = JsonNode.DeepEquals(expectedToken, actualToken);
         var description = new StringBuilder()
             .AppendLine("Assertion: Structural equality")
             .AppendLine("Expected:")
@@ -114,17 +110,17 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         }
     }
 
-    private static void AddDifferences(JToken? expected, JToken? actual, string path, ICollection<string> differences)
+    private static void AddDifferences(JsonNode? expected, JsonNode? actual, string path, ICollection<string> differences)
     {
-        if (JToken.DeepEquals(expected, actual))
+        if (JsonNode.DeepEquals(expected, actual))
         {
             return;
         }
 
-        if (expected is JObject expectedObject && actual is JObject actualObject)
+        if (expected is JsonObject expectedObject && actual is JsonObject actualObject)
         {
-            var propertyNames = expectedObject.Properties().Select(property => property.Name)
-                .Union(actualObject.Properties().Select(property => property.Name), StringComparer.Ordinal)
+            var propertyNames = expectedObject.Select(property => property.Key)
+                .Union(actualObject.Select(property => property.Key), StringComparer.Ordinal)
                 .OrderBy(name => name, StringComparer.Ordinal);
 
             foreach (var propertyName in propertyNames)
@@ -137,7 +133,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             return;
         }
 
-        if (expected is JArray expectedArray && actual is JArray actualArray)
+        if (expected is JsonArray expectedArray && actual is JsonArray actualArray)
         {
             for (var index = 0; index < Math.Max(expectedArray.Count, actualArray.Count); index++)
             {
@@ -152,5 +148,5 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         differences.Add($"{path}: expected {FormatToken(expected)}, actual {FormatToken(actual)}");
     }
 
-    private static string FormatToken(JToken? token) => token?.ToString(Formatting.None) ?? "<missing>";
+    private static string FormatToken(JsonNode? token) => token?.ToJsonString() ?? "null";
 }

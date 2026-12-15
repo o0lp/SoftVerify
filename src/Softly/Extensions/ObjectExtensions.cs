@@ -30,11 +30,7 @@ public static class ObjectExtensions
             NullValueHandling nullValueHandling = NullValueHandling.Ignore,
             Formatting formatting = Formatting.Indented)
         {
-            return JsonConvert.SerializeObject(value, formatting,
-                new JsonSerializerSettings
-                {
-                    NullValueHandling = nullValueHandling
-                });
+            return SoftlyJson.Serialize(value, nullValueHandling, formatting);
         }
     }
 }

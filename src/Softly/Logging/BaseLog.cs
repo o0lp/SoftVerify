@@ -299,6 +299,9 @@ public class BaseLog
         if (isAssertion)
         {
             var options = assertionOptions ?? AssertionOptions;
+            msg = LogSanitizer.Apply(msg, options)!;
+            assertionDetails = LogSanitizer.Apply(assertionDetails, options);
+            passReason = LogSanitizer.Apply(passReason, options)!;
             RecordAssertion(
                 number => new BaseConsoleLog(msg, LogLevel.Pass, assertionDetails ?? passReason, true) { AssertionNumber = number },
                 entry => BaseConsoleLog.FormatPass(entry, options.LogDetailedPassingAssertions),
@@ -334,6 +337,13 @@ public class BaseLog
     public void Fail(string msg, ErrorMessage error, bool isAssertion, bool failHard, string? assertionDetails, AssertionOptions? assertionOptions = null)
     {
         var options = assertionOptions ?? AssertionOptions;
+        if (isAssertion)
+        {
+            msg = LogSanitizer.Apply(msg, options)!;
+            assertionDetails = LogSanitizer.Apply(assertionDetails, options);
+            error = new ErrorMessage(LogSanitizer.Apply(error.FailureReason.TrimStart('\r', '\n'), options)!, error.StackTrace);
+        }
+
         BaseConsoleLog CreateEntry(int? assertionNumber) => assertionDetails is null
             ? new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion) { AssertionNumber = assertionNumber }
             : new BaseConsoleLog(msg, LogLevel.Fail, error, isAssertion, assertionDetails) { AssertionNumber = assertionNumber };

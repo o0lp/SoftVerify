@@ -13,7 +13,7 @@ public class ErrorMessage
     /// <summary>
     /// The stack trace associated with the error (if available).
     /// </summary>
-    public string StackTrace { get; }
+    public string StackTrace { get; private set; }
 
     /// <summary>
     /// Initializes an ErrorMessage object using an exception.
@@ -43,6 +43,16 @@ public class ErrorMessage
 
         // Sets stack trace to an empty string, as no exception is provided.
         StackTrace = string.Empty;
+    }
+
+    /// <summary>
+    /// Initializes an ErrorMessage object using a failure reason and an existing stack trace.
+    /// </summary>
+    /// <param name="msg">The failure reason.</param>
+    /// <param name="stackTrace">The stack trace to retain.</param>
+    internal ErrorMessage(string msg, string stackTrace) : this(msg)
+    {
+        StackTrace = stackTrace;
     }
 
     /// <summary>
