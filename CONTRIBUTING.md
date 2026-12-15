@@ -3,7 +3,7 @@
 Thanks for helping improve Softly.
 
 ## Getting started
-1. Install the .NET 8 and .NET 10 SDKs.
+1. Install the .NET 11 SDK (it builds net8.0, net9.0, net10.0 and net11.0; install the matching runtimes to run all tests).
 2. `dotnet build Softly.slnx -c Release` — must finish with **zero warnings** (warnings are errors).
 3. `dotnet test Softly.slnx -c Release` — must pass and keep **line coverage above the 91% gate**.
 

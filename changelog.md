@@ -11,7 +11,8 @@
 - Added a txt report formatter and per-test log files (`SoftlyLogFiles`, `ILogFormatter`, `BaseLog.ToReport`).
 - Explicit `BaseLog` assertions now record on that log and mirror into the active scope.
 - Extension `message` arguments are optional and default to the caller expression.
-- Multi-targeted net8.0 and net10.0; added shared build/package metadata and CI.
+- Test suites for MSTest, NUnit and xUnit now each run about 8,000 data-driven scenarios from one shared catalog (`src/Softly.TestCases`) plus framework-specific behavior tests.
+- Multi-targeted net8.0, net9.0, net10.0 and net11.0; added shared build/package metadata and CI.
 - Replaced Newtonsoft.Json with System.Text.Json; `Softly` now has no third-party dependencies. `NullValueHandling` and `Formatting` are now Softly's own enums (`Softly` namespace).
 - Added `AssertionOptions.RedactSensitiveValues`, `Redact` and `MaxDetailLength` to mask secrets and cap log size.
 - Added PR validation (Windows + Linux), tag-driven NuGet publishing with build provenance attestations and CycloneDX SBOMs, CodeQL, Dependabot, and package validation.

@@ -32,7 +32,9 @@ jobs:
         with:
           dotnet-version: |
             8.0.x
+            9.0.x
             10.0.x
+            11.0.x
       - run: dotnet restore Softly.slnx
       - run: dotnet format Softly.slnx --verify-no-changes --no-restore
       - run: dotnet build Softly.slnx -c Release --no-restore
@@ -57,7 +59,9 @@ jobs:
         with:
           dotnet-version: |
             8.0.x
+            9.0.x
             10.0.x
+            11.0.x
       - run: dotnet pack Softly.slnx -c Release -o artifacts
       - name: Fail on vulnerable or deprecated dependencies
         shell: bash

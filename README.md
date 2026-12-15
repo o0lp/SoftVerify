@@ -10,7 +10,7 @@ Softly collects assertion failures so a test can report multiple problems in one
 | `Softly.NUnit` | NUnit adapter: `SoftlyNUnitTest` and `SoftlyNUnitLifecycle`. |
 | `Softly.XUnit` | xUnit v2 adapter: `SoftlyXUnitTest`. |
 
-Install `Softly` plus the adapter for your test framework. Packages target .NET 8 and .NET 10. `Softly` has no third-party dependencies (JSON uses `System.Text.Json`). It uses generic math (`INumber<T>`), so .NET Standard / .NET Framework are not supported.
+Install `Softly` plus the adapter for your test framework. Packages target .NET 8, 9, 10 and 11. `Softly` has no third-party dependencies (JSON uses `System.Text.Json`). It uses generic math (`INumber<T>`), so .NET Standard / .NET Framework are not supported.
 
 ## Why Softly
 | | Softly | Typical hard-fail `Assert` | Assertion-library scopes |
