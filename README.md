@@ -153,6 +153,11 @@ The extension API covers strings, numeric values, objects, sequences, dates, enu
 - **`HttpResponseMessage`:** `HasStatus`, `IsSuccess`, `HasHeader`, `HasHeaderValue`, `HasContentType`, `ContentContainsAsync`.
 - **Exceptions:** `DoesNotThrow`, `DoesNotThrowAsync`, `ThrowsWithMessage`, `ThrowsWithMessageAsync`.
 - **Polling:** `await Assertions.EventuallyAsync(() => api.IsReady(), TimeSpan.FromSeconds(30), "service becomes ready")` retries until true or the timeout, then records one pass or fail with the attempt count.
+- **Structural comparison:** `Verify(obj).IsEquivalentTo(expected, "message", ignoreMembers: ["Id", "CreatedAt"])` ignores volatile members at any depth.
+- **Lists:** `Verify(List<string>)` supports every sequence assertion as well as `Equals(..., sortLists)`.
+- **Step blocks:** `Assertions.Soft(() => { ... }, "checkout step")` (and `SoftAsync`) records every failure and unexpected exception inside the block, then fails once at the end so later steps do not run on a bad state.
+- **Assumptions:** `SoftlyAssume.That(condition, "reason")` in `Softly.MSTest` and `Softly.NUnit` ends the test as inconclusive instead of failed. xUnit v2 has no runtime skip, so it is not offered there.
+- **Failure hooks:** `new AssertionOptions { OnFailure = failure => { var path = Screenshot(); failure.Log.AddResultFilePath(path); } }` runs after each failed assertion to attach screenshots, response bodies or traces. Exceptions from the hook are logged as warnings.
 
 ## Log output
 

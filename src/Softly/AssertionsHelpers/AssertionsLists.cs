@@ -5,6 +5,8 @@ namespace Softly.AssertionsHelpers;
 /// </summary>
 public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsLists
 {
+    private readonly AssertionsEnumerable<string> _items = new(actual, logging, failHard, assertionOptions);
+
     private readonly AssertionOptions? _assertionOptions = assertionOptions;
     /// <summary>
     /// Gets the logging mechanism used to record assertion results and errors.
@@ -32,6 +34,51 @@ public class AssertionsLists(List<string> actual, BaseLog logging, bool failHard
         Expected = expected;
         AreEqual(message, sortLists);
     }
+
+    /// <inheritdoc/>
+    public void IsNull(string? message = null) => _items.IsNull(message);
+
+    /// <inheritdoc/>
+    public void IsNotNull(string? message = null) => _items.IsNotNull(message);
+
+    /// <inheritdoc/>
+    public void IsEmpty(string? message = null) => _items.IsEmpty(message);
+
+    /// <inheritdoc/>
+    public void IsNotEmpty(string? message = null) => _items.IsNotEmpty(message);
+
+    /// <inheritdoc/>
+    public void HasCount(int expectedCount, string? message = null) => _items.HasCount(expectedCount, message);
+
+    /// <inheritdoc/>
+    public void Contains(string expected, string? message = null, IEqualityComparer<string>? comparer = null) => _items.Contains(expected, message, comparer);
+
+    /// <inheritdoc/>
+    public void DoesNotContain(string expected, string? message = null, IEqualityComparer<string>? comparer = null) => _items.DoesNotContain(expected, message, comparer);
+
+    /// <inheritdoc/>
+    public void Equals(IEnumerable<string> expected, string? message = null, bool ignoreOrder = false, IEqualityComparer<string>? comparer = null) => _items.Equals(expected, message, ignoreOrder, comparer);
+
+    /// <inheritdoc/>
+    public void AllSatisfy(Func<string, bool> predicate, string? message = null) => _items.AllSatisfy(predicate, message);
+
+    /// <inheritdoc/>
+    public void AnySatisfy(Func<string, bool> predicate, string? message = null) => _items.AnySatisfy(predicate, message);
+
+    /// <inheritdoc/>
+    public void NoneSatisfy(Func<string, bool> predicate, string? message = null) => _items.NoneSatisfy(predicate, message);
+
+    /// <inheritdoc/>
+    public void ContainsAll(IEnumerable<string> expected, string? message = null, IEqualityComparer<string>? comparer = null) => _items.ContainsAll(expected, message, comparer);
+
+    /// <inheritdoc/>
+    public void HasNoDuplicates(string? message = null, IEqualityComparer<string>? comparer = null) => _items.HasNoDuplicates(message, comparer);
+
+    /// <inheritdoc/>
+    public void IsInOrder(string? message = null, IComparer<string>? comparer = null) => _items.IsInOrder(message, comparer);
+
+    /// <inheritdoc/>
+    public void IsInDescendingOrder(string? message = null, IComparer<string>? comparer = null) => _items.IsInDescendingOrder(message, comparer);
 
     /// <summary>
     /// Compares two lists to verify they are equal, optionally sorting them first.

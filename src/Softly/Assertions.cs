@@ -421,6 +421,60 @@ public static class Assertions
         return EventuallyAsync(() => Task.FromResult(condition()), timeout, message, pollInterval, logging, failHard, options, cancellationToken);
     }
 
+    /// <summary>
+    /// Runs a block of steps and records every failure inside it, including unexpected exceptions, then fails once at the end of the block
+    /// if anything failed. Use it to group assertions for one step so later steps do not run against a bad state.
+    /// </summary>
+    /// <param name="block">The steps to run.</param>
+    /// <param name="name">A name shown in the log for the block.</param>
+    /// <param name="logging">The log used to record results. Defaults to the current test log.</param>
+    /// <exception cref="SoftlyException">Thrown after the block when one or more failures were recorded inside it.</exception>
+    public static void Soft(Action block, string? name = null, BaseLog? logging = null)
+    {
+        ArgumentNullException.ThrowIfNull(block);
+        var log = logging ?? TestLogs.Log;
+        var start = log.Count;
+        try
+        {
+            block();
+        } catch (Exception exception) when (exception is not SoftlyException)
+        {
+            log.Fail(name, new ErrorMessage(exception), false);
+        }
+
+        ThrowIfBlockFailed(log, start);
+    }
+
+    /// <summary>Asynchronous version of <see cref="Soft(Action, string?, BaseLog?)"/>.</summary>
+    /// <param name="block">The asynchronous steps to run.</param>
+    /// <param name="name">A name shown in the log for the block.</param>
+    /// <param name="logging">The log used to record results. Defaults to the current test log.</param>
+    /// <exception cref="SoftlyException">Thrown after the block when one or more failures were recorded inside it.</exception>
+    public static async Task SoftAsync(Func<Task> block, string? name = null, BaseLog? logging = null)
+    {
+        ArgumentNullException.ThrowIfNull(block);
+        var log = logging ?? TestLogs.Log;
+        var start = log.Count;
+        try
+        {
+            await block().ConfigureAwait(false);
+        } catch (Exception exception) when (exception is not SoftlyException)
+        {
+            log.Fail(name, new ErrorMessage(exception), false);
+        }
+
+        ThrowIfBlockFailed(log, start);
+    }
+
+    private static void ThrowIfBlockFailed(BaseLog log, int start)
+    {
+        var failures = log.LogEntries.Skip(start).Where(entry => entry.LogLevel == LogLevel.Fail).ToList();
+        if (failures.Count > 0)
+        {
+            throw new SoftlyException(failures);
+        }
+    }
+
     private static void RecordDoesNotThrow(Exception? thrown, string? message, BaseLog? logging, bool failHard, AssertionOptions? options)
     {
         var log = logging ?? TestLogs.Log;

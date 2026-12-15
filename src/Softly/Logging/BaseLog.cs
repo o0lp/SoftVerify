@@ -360,9 +360,25 @@ public class BaseLog
             AddEntry(line);
         }
 
+        if (isAssertion && options.OnFailure is { } onFailure)
+        {
+            RunFailureHook(onFailure, line, error, assertionDetails);
+        }
+
         if (failHard || (isAssertion && options.FailHard))
         {
             throw new SoftlyException([line]);
+        }
+    }
+
+    private void RunFailureHook(Action<AssertionFailure> hook, BaseConsoleLog line, ErrorMessage error, string? details)
+    {
+        try
+        {
+            hook(new AssertionFailure(line.AssertionNumber, line.Message, error.FailureReason, details, this));
+        } catch (Exception exception)
+        {
+            Warning($"The OnFailure hook threw {exception.GetType().Name}: {exception.Message}");
         }
     }
 

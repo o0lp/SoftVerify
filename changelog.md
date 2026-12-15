@@ -1,4 +1,5 @@
 - Added assertions: HTTP status helpers, richer sequence and enum checks, dictionaries (`VerifyDictionary`), `Guid`, `TimeSpan`, `Uri`, `HttpResponseMessage`, `DoesNotThrow`, `ThrowsWithMessage` and `EventuallyAsync` polling; assertion `message` is now optional on every method.
+- Added `IsEquivalentTo` (ignored members), sequence assertions on string lists, `Assertions.Soft`/`SoftAsync` step blocks, `SoftlyAssume` for MSTest and NUnit, and `AssertionOptions.OnFailure` hooks for attaching evidence.
 [[_TOC_]]
 
 ## 0.1.0

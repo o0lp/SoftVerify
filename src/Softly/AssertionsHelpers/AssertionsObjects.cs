@@ -22,16 +22,31 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     public object? Actual { get; } = actual;
 
     /// <inheritdoc/>
-    public void Equals(object? expected, string? message = null, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented)
+    public void Equals(object? expected, string? message = null, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented) =>
+        CompareStructure(expected, message, nullValueHandling, formatting, null, "Structural equality");
+
+    /// <inheritdoc/>
+    public void IsEquivalentTo(object? expected, string? message = null, IEnumerable<string>? ignoreMembers = null, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented) =>
+        CompareStructure(expected, message, nullValueHandling, formatting, ignoreMembers is null ? null : new HashSet<string>(ignoreMembers, StringComparer.OrdinalIgnoreCase), "Structural equivalence");
+
+    private void CompareStructure(object? expected, string? message, NullValueHandling nullValueHandling, Formatting formatting, HashSet<string>? ignored, string assertion)
     {
         Expected = expected;
-        var expectedJson = SoftlyJson.Serialize(expected, nullValueHandling, formatting);
-        var actualJson = SoftlyJson.Serialize(Actual, nullValueHandling, formatting);
-        var expectedToken = JsonNode.Parse(expectedJson);
-        var actualToken = JsonNode.Parse(actualJson);
+        var expectedToken = JsonNode.Parse(SoftlyJson.Serialize(expected, nullValueHandling, formatting));
+        var actualToken = JsonNode.Parse(SoftlyJson.Serialize(Actual, nullValueHandling, formatting));
+        if (ignored is { Count: > 0 })
+        {
+            expectedToken = RemoveMembers(expectedToken, ignored);
+            actualToken = RemoveMembers(actualToken, ignored);
+        }
+
+        var jsonOptions = SoftlyJson.CreateOptions(nullValueHandling, formatting);
+        var expectedJson = expectedToken?.ToJsonString(jsonOptions) ?? "null";
+        var actualJson = actualToken?.ToJsonString(jsonOptions) ?? "null";
         var matches = JsonNode.DeepEquals(expectedToken, actualToken);
         var description = new StringBuilder()
-            .AppendLine("Assertion: Structural equality")
+            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+            .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.Order(StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
             .AppendLine("Expected:")
             .AppendLine(expectedJson)
             .AppendLine("Actual:")
@@ -108,6 +123,34 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         {
             Logging.Fail(message, new ErrorMessage(failureReason), true, failHard, details, _assertionOptions);
         }
+    }
+
+    private static JsonNode? RemoveMembers(JsonNode? node, HashSet<string> ignored)
+    {
+        switch (node)
+        {
+            case JsonObject obj:
+                foreach (var name in obj.Select(property => property.Key).Where(ignored.Contains).ToList())
+                {
+                    obj.Remove(name);
+                }
+
+                foreach (var property in obj.ToList())
+                {
+                    RemoveMembers(property.Value, ignored);
+                }
+
+                break;
+            case JsonArray array:
+                foreach (var item in array)
+                {
+                    RemoveMembers(item, ignored);
+                }
+
+                break;
+        }
+
+        return node;
     }
 
     private static void AddDifferences(JsonNode? expected, JsonNode? actual, string path, ICollection<string> differences)

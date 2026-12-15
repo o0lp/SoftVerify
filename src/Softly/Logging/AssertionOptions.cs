@@ -24,6 +24,12 @@ public sealed record AssertionOptions
     /// <summary>Gets an optional callback that rewrites log text, for example to mask organisation-specific secrets, before it is written or stored.</summary>
     public Func<string, string>? Redact { get; init; }
 
+    /// <summary>
+    /// Gets an optional callback invoked after each failed assertion is recorded, for example to capture a screenshot or response body and
+    /// attach it with <see cref="BaseLog.AddResultFilePath(string)"/>. Exceptions thrown by the callback are logged as warnings and never fail the test.
+    /// </summary>
+    public Action<AssertionFailure>? OnFailure { get; init; }
+
     /// <summary>Gets the maximum length of the message, details and failure reason written for one assertion; longer text is truncated. <see langword="null"/> means unlimited.</summary>
     public int? MaxDetailLength { get; init; }
 }

@@ -3,7 +3,7 @@ namespace Softly.AssertionsHelpers.Interfaces;
 /// <summary>
 /// Interface for performing assertions on lists to verify equality.
 /// </summary>
-public interface IAssertionsLists
+public interface IAssertionsLists : IAssertionsEnumerable<string>
 {
     /// <summary>
     /// Gets the expected list of values.

@@ -6,6 +6,16 @@ namespace Softly.AssertionsHelpers.Interfaces;
 public interface IAssertionsObjects
 {
     /// <summary>
+    /// Verifies that the actual and expected objects are structurally equal after removing the named members (at any depth, case-insensitive),
+    /// for example generated ids or timestamps.
+    /// </summary>
+    /// <param name="expected">The expected object.</param>
+    /// <param name="message">A descriptive assertion message.</param>
+    /// <param name="ignoreMembers">Member names to exclude from the comparison.</param>
+    /// <param name="nullValueHandling">Whether null members are compared.</param>
+    /// <param name="formatting">The JSON layout used in the log.</param>
+    void IsEquivalentTo(object? expected, string? message = null, IEnumerable<string>? ignoreMembers = null, NullValueHandling nullValueHandling = NullValueHandling.Ignore, Formatting formatting = Formatting.Indented);
+    /// <summary>
     /// Gets the logging instance used for assertion reporting.
     /// </summary>
     BaseLog Logging { get; }
