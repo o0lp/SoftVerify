@@ -34,6 +34,7 @@ jobs:
             8.0.x
             10.0.x
       - run: dotnet restore Softly.slnx
+      - run: dotnet format Softly.slnx --verify-no-changes --no-restore
       - run: dotnet build Softly.slnx -c Release --no-restore
       - name: Test (enforces the 91% line-coverage threshold)
         run: dotnet test Softly.slnx -c Release --no-build --logger "trx;LogFileName=results.trx" --results-directory TestResults
