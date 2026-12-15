@@ -10,3 +10,7 @@ coverage.cobertura.xml
 
 **/bin/
 **/obj/
+
+coverage.*.cobertura.xml
+TestResults/
+artifacts/
