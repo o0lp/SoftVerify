@@ -5,8 +5,12 @@
 [![CI](https://github.com/o0lp/Softly/actions/workflows/ci.yml/badge.svg)](https://github.com/o0lp/Softly/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/Softly.svg)](https://www.nuget.org/packages/Softly)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/o0lp/Softly/blob/main/LICENSE)
+[![Sponsor](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/o0lp)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/greggismonb)
 
 Soft assertions for .NET test automation. Softly records every assertion failure instead of stopping at the first one, writes one copy-paste-friendly log, and fails the test once at the end with the complete list.
+
+> **Support Softly.** Softly is free and MIT licensed. If it saves your team time, please consider [sponsoring on GitHub](https://github.com/sponsors/o0lp) or [buying me a coffee](https://buymeacoffee.com/greggismonb). Sponsorship funds maintenance, new assertions and faster issue response.
 
 ```csharp
 using Softly.Extensions;
