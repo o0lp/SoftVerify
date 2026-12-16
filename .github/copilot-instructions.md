@@ -27,4 +27,4 @@
 
 ## Packaging and docs
 - Keep NuGet metadata, `README.md` (usage workflow) and `changelog.md` accurate when changing public APIs or package boundaries.
-- Bump `<Version>` in `Directory.Build.props` only for releases; the publish workflow requires tag `vX.Y.Z` to match it.
+- Any change to shipped `src/Softly*` package code (including bug fixes) needs a `changelog.md` entry and a `<Version>` bump in `Directory.Build.props` (SemVer: patch for fixes, minor for features); the publish workflow requires tag `vX.Y.Z` to match it. Skip both for CI, docs, test-only and other non-shipping changes.
