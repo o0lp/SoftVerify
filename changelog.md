@@ -4,6 +4,11 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Fixed
+- `LogSanitizer` no longer throws `RegexMatchTimeoutException` when redaction stalls on a loaded machine: the timeout is 5 seconds and a timeout masks the whole text instead of failing the assertion.
+
 ## [0.1.0]
 
 First public release.
