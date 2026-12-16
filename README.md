@@ -22,7 +22,7 @@ If the first line fails, the other three still run, and the test reports all fai
 | Package | Purpose |
 |---|---|
 | `Softly` | Framework-independent assertions, logging, redaction and txt report/log-file output. |
-| `Softly.MSTest` | MSTest adapter: `BaseTest`, `SoftlyTestLifecycle` and `SoftlyAssume`. |
+| `Softly.MSTest` | MSTest adapter: `SoftlyMSTestTest`, `SoftlyMSTestLifecycle` and `SoftlyAssume`. |
 | `Softly.NUnit` | NUnit adapter: `SoftlyNUnitTest`, `SoftlyNUnitLifecycle` and `SoftlyAssume`. |
 | `Softly.XUnit` | xUnit v2 adapter: `SoftlyXUnitTest`. |
 
@@ -47,7 +47,7 @@ Packages target .NET 8, 9, 10 and 11. `Softly` has no third-party dependencies (
 
 ### MSTest
 
-Inherit from `BaseTest`. It creates an isolated log per test, writes output to the MSTest result and fails cleanup if any soft assertion failed.
+Inherit from `SoftlyMSTestTest`. It creates an isolated log per test, writes output to the MSTest result and fails cleanup if any soft assertion failed.
 
 ```csharp
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -56,7 +56,7 @@ using Softly.Extensions;
 using Softly.MSTest;
 
 [TestClass]
-public sealed class ExampleTests : BaseTest
+public sealed class ExampleTests : SoftlyMSTestTest
 {
     [TestMethod]
     public void ValuesAreChecked()
@@ -71,7 +71,7 @@ public sealed class ExampleTests : BaseTest
 }
 ```
 
-To keep your own base class, call `SoftlyTestLifecycle` from your hooks instead:
+To keep your own base class, call `SoftlyMSTestLifecycle` from your hooks instead:
 
 ```csharp
 [TestClass]
@@ -80,10 +80,10 @@ public sealed class ExampleTests
     public TestContext TestContext { get; set; } = null!;
 
     [TestInitialize]
-    public void InitializeSoftly() => SoftlyTestLifecycle.Initialize(TestContext);
+    public void InitializeSoftly() => SoftlyMSTestLifecycle.Initialize(TestContext);
 
     [TestCleanup]
-    public void CleanupSoftly() => SoftlyTestLifecycle.Cleanup();
+    public void CleanupSoftly() => SoftlyMSTestLifecycle.Cleanup();
 }
 ```
 
@@ -179,7 +179,7 @@ using var scope = TestLogs.BeginScope(output,
 - `LogPassingAssertions = false` suppresses passing output entirely; pass entries and numbering are still retained.
 - `FailHard` throws immediately on an assertion failure.
 - `IgnoreCase` sets the default for string comparisons. An explicit `ignoreCase` argument takes precedence.
-- With MSTest `BaseTest`, override `AssertionLogOptions` to apply options to every test.
+- With MSTest `SoftlyMSTestTest`, override `AssertionLogOptions` to apply options to every test.
 
 An individual assertion can replace the scope defaults for that assertion only:
 

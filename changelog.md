@@ -21,7 +21,7 @@ First public release.
 
 ### Changed
 - Test-framework code moved out of `Softly` into `Softly.MSTest`.
-- The MSTest lifecycle class is now `SoftlyTestLifecycle`, so it no longer collides with the `Softly` namespace.
+- The MSTest adapter types are named `SoftlyMSTestTest` and `SoftlyMSTestLifecycle`, matching the NUnit and xUnit adapters (`SoftlyNUnitTest`, `SoftlyXUnitTest`).
 - Explicit `BaseLog` assertions record on that log and mirror into the active scope.
 - Assertion `message` arguments are optional on every method and default to the caller expression.
 - Replaced Newtonsoft.Json with System.Text.Json; `Softly` has no third-party dependencies. `NullValueHandling` and `Formatting` are now Softly's own enums in the `Softly` namespace.

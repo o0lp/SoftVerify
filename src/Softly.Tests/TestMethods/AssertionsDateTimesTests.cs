@@ -7,10 +7,10 @@ public sealed class AssertionsDateTimesTests
     public TestContext TestContext { get; set; } = null!;
 
     [TestInitialize]
-    public void InitializeSoftly() => SoftlyTestLifecycle.Initialize(TestContext);
+    public void InitializeSoftly() => SoftlyMSTestLifecycle.Initialize(TestContext);
 
     [TestCleanup]
-    public void CleanupSoftly() => SoftlyTestLifecycle.Cleanup();
+    public void CleanupSoftly() => SoftlyMSTestLifecycle.Cleanup();
 
     [TestMethod]
     [TestCategory(TestTrait.Negative)]

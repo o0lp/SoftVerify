@@ -5,7 +5,7 @@ namespace Softly.MSTest;
 /// </summary>
 
 [TestClass]
-public abstract class BaseTest
+public abstract class SoftlyMSTestTest
 {
     private bool _initialized;
 
@@ -29,7 +29,7 @@ public abstract class BaseTest
             throw new InvalidOperationException("The Softly test log has already been initialized.");
         }
 
-        Logging = SoftlyTestLifecycle.Initialize(TestContext, AssertionLogOptions);
+        Logging = SoftlyMSTestLifecycle.Initialize(TestContext, AssertionLogOptions);
         _initialized = true;
     }
 
@@ -44,7 +44,7 @@ public abstract class BaseTest
 
         try
         {
-            SoftlyTestLifecycle.Cleanup(TestContext);
+            SoftlyMSTestLifecycle.Cleanup(TestContext);
         } finally
         {
             _initialized = false;
