@@ -1,19 +1,32 @@
-- Added assertions: HTTP status helpers, richer sequence and enum checks, dictionaries (`VerifyDictionary`), `Guid`, `TimeSpan`, `Uri`, `HttpResponseMessage`, `DoesNotThrow`, `ThrowsWithMessage` and `EventuallyAsync` polling; assertion `message` is now optional on every method.
-- Added `IsEquivalentTo` (ignored members), sequence assertions on string lists, `Assertions.Soft`/`SoftAsync` step blocks, `SoftlyAssume` for MSTest and NUnit, and `AssertionOptions.OnFailure` hooks for attaching evidence.
-[[_TOC_]]
+# Changelog
 
-## 0.1.0
+All notable changes to Softly are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-### Updates
-- Initial commit
-- Split test-framework code out of `Softly` into `Softly.MSTest`; added `Softly.NUnit` and `Softly.XUnit`.
-- Renamed the MSTest lifecycle class to `SoftlyTestLifecycle` (no longer collides with the `Softly` namespace).
-- Added a txt report formatter and per-test log files (`SoftlyLogFiles`, `ILogFormatter`, `BaseLog.ToReport`).
-- Explicit `BaseLog` assertions now record on that log and mirror into the active scope.
-- Extension `message` arguments are optional and default to the caller expression.
-- Test suites for MSTest, NUnit and xUnit now each run about 8,000 data-driven scenarios from one shared catalog (`src/Softly.TestCases`) plus framework-specific behavior tests.
-- Multi-targeted net8.0, net9.0, net10.0 and net11.0; added shared build/package metadata and CI.
-- Replaced Newtonsoft.Json with System.Text.Json; `Softly` now has no third-party dependencies. `NullValueHandling` and `Formatting` are now Softly's own enums (`Softly` namespace).
-- Added `AssertionOptions.RedactSensitiveValues`, `Redact` and `MaxDetailLength` to mask secrets and cap log size.
-- Added PR validation (Windows + Linux), tag-driven NuGet publishing with build provenance attestations and CycloneDX SBOMs, CodeQL, Dependabot, and package validation.
-- Added SECURITY, CONTRIBUTING, Code of Conduct, issue/PR templates and third-party notices.
+## [Unreleased]
+
+## [0.1.0]
+
+First public release.
+
+### Added
+- Packages: `Softly` (core), `Softly.MSTest`, `Softly.NUnit` and `Softly.XUnit`, multi-targeting net8.0, net9.0, net10.0 and net11.0.
+- Assertions: HTTP status helpers, richer sequence and enum checks, dictionaries (`VerifyDictionary`), `Guid`, `TimeSpan`, `Uri`, `HttpResponseMessage`, `DoesNotThrow`, `ThrowsWithMessage` and `EventuallyAsync` polling.
+- `IsEquivalentTo` structural comparison with ignored members, sequence assertions on string lists, and `Assertions.Soft`/`SoftAsync` step blocks.
+- `SoftlyAssume` for MSTest and NUnit, and `AssertionOptions.OnFailure` hooks for attaching evidence.
+- Txt report formatter and per-test log files (`SoftlyLogFiles`, `ILogFormatter`, `BaseLog.ToReport`).
+- `AssertionOptions.RedactSensitiveValues`, `Redact` and `MaxDetailLength` to mask secrets and cap log size.
+- Test suites for MSTest, NUnit and xUnit, each running about 8,000 data-driven scenarios from one shared catalog (`src/Softly.TestCases`) plus framework-specific behavior tests.
+- PR validation, tag-driven NuGet publishing with build provenance attestations and CycloneDX SBOMs, CodeQL, Dependabot and package validation.
+- SECURITY, CONTRIBUTING, Code of Conduct, issue and PR templates, and third-party notices.
+
+### Changed
+- Test-framework code moved out of `Softly` into `Softly.MSTest`.
+- The MSTest adapter types are named `SoftlyMSTestTest` and `SoftlyMSTestLifecycle`, matching the NUnit and xUnit adapters (`SoftlyNUnitTest`, `SoftlyXUnitTest`).
+- Explicit `BaseLog` assertions record on that log and mirror into the active scope.
+- Assertion `message` arguments are optional on every method and default to the caller expression.
+- Replaced Newtonsoft.Json with System.Text.Json; `Softly` has no third-party dependencies. `NullValueHandling` and `Formatting` are now Softly's own enums in the `Softly` namespace.
+- Log file names replace Windows-reserved characters on every OS, so names are identical across platforms.
+- JSON serializer options are cached and reused, which speeds up object and equivalence assertions.
+
+[Unreleased]: https://github.com/o0lp/Softly/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/o0lp/Softly/releases/tag/v0.1.0
