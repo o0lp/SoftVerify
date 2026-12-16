@@ -60,7 +60,7 @@ jobs:
         with:
           dotnet-version: 11.0.x
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: artifacts/*.nupkg
       - name: Generate SBOMs (CycloneDX)
