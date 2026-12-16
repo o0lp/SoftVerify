@@ -10,6 +10,8 @@
   <PropertyGroup>
     <Version>0.1.0</Version>
     <Authors>o0lp</Authors>
+    <Copyright>Copyright (c) o0lp</Copyright>
+    <PackageReleaseNotes>https://github.com/o0lp/Softly/blob/main/changelog.md</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/o0lp/Softly</PackageProjectUrl>
