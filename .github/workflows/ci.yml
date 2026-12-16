@@ -66,9 +66,15 @@ jobs:
       - name: Fail on vulnerable or deprecated dependencies
         shell: bash
         run: |
-          out=$(dotnet list Softly.slnx package --vulnerable --deprecated --include-transitive 2>&1)
-          echo "$out"
-          if echo "$out" | grep -qE "has the following (vulnerable|deprecated)"; then exit 1; fi
+          vulnerable=$(dotnet list Softly.slnx package --vulnerable --include-transitive 2>&1)
+          echo "$vulnerable"
+          if echo "$vulnerable" | grep -qE "has the following vulnerable|^error|Options '"; then exit 1; fi
+          # Deprecation is only enforced for shipped packages; test-only dependencies are exempt.
+          for project in src/Softly src/Softly.MSTest src/Softly.NUnit src/Softly.XUnit; do
+            deprecated=$(dotnet list "$project" package --deprecated --include-transitive 2>&1)
+            echo "$deprecated"
+            if echo "$deprecated" | grep -qE "has the following deprecated|^error|Options '"; then exit 1; fi
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: packages
