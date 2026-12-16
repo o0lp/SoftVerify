@@ -118,6 +118,8 @@ public static class SoftlyLogFiles
         return (Path.Combine(directory, fileName), formatter.Format(log, testName));
     }
 
+    private const string ReservedCharacters = "<>:\"/\\|?*";
+
     private static string SanitizeFileName(string? name)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -125,8 +127,9 @@ public static class SoftlyLogFiles
             return string.Empty;
         }
 
+        // Windows-reserved characters are always replaced so file names match on every OS.
         var invalid = Path.GetInvalidFileNameChars();
-        var cleaned = new string([.. name.Trim().Select(character => invalid.Contains(character) || char.IsWhiteSpace(character) ? '_' : character)]);
+        var cleaned = new string([.. name.Trim().Select(character => invalid.Contains(character) || ReservedCharacters.Contains(character) || char.IsWhiteSpace(character) ? '_' : character)]);
         return cleaned.Length > MaxFileNamePrefixLength ? cleaned[..MaxFileNamePrefixLength] : cleaned;
     }
 }
