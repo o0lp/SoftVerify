@@ -1,5 +1,7 @@
 # Softly
 
+<img src="https://raw.githubusercontent.com/o0lp/Softly/main/icon.png" alt="Softly" width="96" align="right" />
+
 [![CI](https://github.com/o0lp/Softly/actions/workflows/ci.yml/badge.svg)](https://github.com/o0lp/Softly/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/Softly.svg)](https://www.nuget.org/packages/Softly)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/o0lp/Softly/blob/main/LICENSE)
