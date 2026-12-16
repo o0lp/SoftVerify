@@ -207,5 +207,5 @@ new AssertionOptions
 
 - Versioning follows [SemVer](https://semver.org). Breaking changes only happen in major versions once 1.0 ships. Each release is recorded in the [changelog](https://github.com/o0lp/Softly/blob/main/changelog.md).
 - The latest minor version receives fixes. Report security issues through the [security policy](https://github.com/o0lp/Softly/blob/main/SECURITY.md).
-- Softly is free and MIT licensed. If your team relies on it, please consider [sponsoring the project](https://github.com/sponsors/o0lp). Company sponsors help fund maintenance, faster issue response and new adapters.
+- Softly is free and MIT licensed. If your team relies on it, please consider [sponsoring the project](https://github.com/sponsors/o0lp). Company sponsors help fund maintenance, faster issue response and new adapters. One-off support is also welcome through [Buy Me a Coffee](https://buymeacoffee.com/greggismonb).
 - See [CONTRIBUTING](https://github.com/o0lp/Softly/blob/main/CONTRIBUTING.md) to get involved. Third-party license information is in the [notices](https://github.com/o0lp/Softly/blob/main/THIRD-PARTY-NOTICES.md).
