@@ -45,7 +45,7 @@ jobs:
       - run: dotnet build Softly.slnx -c Release --no-restore
       - name: Test (enforces the 91% line-coverage threshold)
         run: dotnet test Softly.slnx -c Release --no-build --logger trx --results-directory TestResults
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results-${{ matrix.os }}
@@ -84,7 +84,7 @@ jobs:
             echo "$deprecated"
             if echo "$deprecated" | grep -qE "has the following deprecated|^error|Options '"; then exit 1; fi
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages
           path: artifacts/*
