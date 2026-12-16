@@ -1,7 +1,7 @@
 namespace Softly.MSTest;
 
-/// <summary>Provides reusable MSTest initialization and cleanup for consumers who do not inherit from <see cref="BaseTest"/>.</summary>
-public static class SoftlyTestLifecycle
+/// <summary>Provides reusable MSTest initialization and cleanup for consumers who do not inherit from <see cref="SoftlyMSTestTest"/>.</summary>
+public static class SoftlyMSTestLifecycle
 {
     private static readonly AsyncLocal<TestLogScope?> CurrentScope = new();
 

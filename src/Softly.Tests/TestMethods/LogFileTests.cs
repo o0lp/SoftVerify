@@ -195,9 +195,9 @@ public sealed class LogFileTests
         try
         {
             SoftlyLogFiles.Enabled = true;
-            SoftlyTestLifecycle.Initialize(TestContext);
+            SoftlyMSTestLifecycle.Initialize(TestContext);
             true.IsTrue("adapter writes the file");
-            SoftlyTestLifecycle.Cleanup(TestContext);
+            SoftlyMSTestLifecycle.Cleanup(TestContext);
 
             var file = Directory.GetFiles(temp.Path, "*.txt").Single();
             StringAssert.Contains(File.ReadAllText(file), "Message: adapter writes the file");

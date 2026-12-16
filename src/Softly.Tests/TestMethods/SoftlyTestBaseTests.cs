@@ -55,7 +55,7 @@ public sealed class SoftlyTestBaseTests
         fixture.CleanupSoftly();
     }
 
-    private sealed class Fixture : BaseTest
+    private sealed class Fixture : SoftlyMSTestTest
     {
         private readonly AssertionOptions _assertionOptions;
 
@@ -78,10 +78,10 @@ public sealed class ConsumerManagedSoftlyLifecycleIntegrationTests
     public TestContext TestContext { get; set; } = null!;
 
     [TestInitialize]
-    public void InitializeSoftly() => SoftlyTestLifecycle.Initialize(TestContext);
+    public void InitializeSoftly() => SoftlyMSTestLifecycle.Initialize(TestContext);
 
     [TestCleanup]
-    public void CleanupSoftly() => SoftlyTestLifecycle.Cleanup();
+    public void CleanupSoftly() => SoftlyMSTestLifecycle.Cleanup();
 
     [TestMethod]
     [TestCategory(TestTrait.Positive)]
@@ -95,7 +95,7 @@ public sealed class ConsumerManagedSoftlyLifecycleIntegrationTests
 
 [TestClass]
 [TestCategory(TestTrait.Unit, TestTrait.Logging)]
-public sealed class SoftlyTestBaseLifecycleIntegrationTests : BaseTest
+public sealed class SoftlyTestBaseLifecycleIntegrationTests : SoftlyMSTestTest
 {
     [TestMethod]
     [TestCategory(TestTrait.Positive)]

@@ -28,13 +28,18 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             8.0.x
             9.0.x
             10.0.x
             11.0.x
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
+          restore-keys: nuget-${{ runner.os }}-
       - run: dotnet restore Softly.slnx
       - run: dotnet format Softly.slnx --verify-no-changes --no-restore
       - run: dotnet build Softly.slnx -c Release --no-restore
@@ -52,16 +57,20 @@ jobs:
   package:
     name: Pack & validate
     runs-on: ubuntu-latest
-    needs: build-test
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             8.0.x
             9.0.x
             10.0.x
             11.0.x
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props') }}
+          restore-keys: nuget-${{ runner.os }}-
       - run: dotnet pack Softly.slnx -c Release -o artifacts
       - name: Fail on vulnerable or deprecated dependencies
         shell: bash
