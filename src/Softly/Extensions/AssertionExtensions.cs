@@ -72,11 +72,11 @@ public static class AssertionExtensions
     /// <summary>Asserts that an integer does not equal the expected value.</summary>
     public static int IsNotEqualTo(this int actual, int expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) => Record(actual, () => Assertions.Verify(actual, options: options).DoesNotEqual(expected, message));
 
-    /// <summary>Asserts that a numeric value equals the expected value.</summary>
-    public static T IsEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).Equals(expected, message));
+    /// <summary>Asserts that a value equals the expected value. Works for numbers, booleans, enums, structs and any other type with value equality.</summary>
+    public static T IsEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) => Record(actual, () => new Softly.AssertionsHelpers.AssertionsEquality<T>(actual, TestLogs.Log, options).Equals(expected, message));
 
-    /// <summary>Asserts that a numeric value does not equal the expected value.</summary>
-    public static T IsNotEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).DoesNotEqual(expected, message));
+    /// <summary>Asserts that a value does not equal the expected value. Works for numbers, booleans, enums, structs and any other type with value equality.</summary>
+    public static T IsNotEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) => Record(actual, () => new Softly.AssertionsHelpers.AssertionsEquality<T>(actual, TestLogs.Log, options).DoesNotEqual(expected, message));
 
     /// <summary>Asserts that a numeric value is greater than expected.</summary>
     public static T IsGreaterThan<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsGreaterThan(expected, message));

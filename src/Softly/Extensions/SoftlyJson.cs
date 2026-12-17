@@ -20,6 +20,7 @@ internal static class SoftlyJson
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
             DefaultIgnoreCondition = key.Item1 == NullValueHandling.Ignore
                 ? JsonIgnoreCondition.WhenWritingNull
-                : JsonIgnoreCondition.Never
+                : JsonIgnoreCondition.Never,
+            Converters = { new JsonStringEnumConverter() }
         });
 }

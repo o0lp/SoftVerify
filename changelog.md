@@ -4,6 +4,14 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- `IsEqualTo`/`IsNotEqualTo` now accept any type (bool, enums, structs, records), not only numbers.
+
+### Changed
+
+- Generic equality failures and structural (`IsEquivalentTo`) failures show enum names instead of numbers.
+
 ## [0.2.1]
 
 ### Fixed
