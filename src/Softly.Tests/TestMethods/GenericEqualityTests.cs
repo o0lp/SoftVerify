@@ -14,6 +14,18 @@ public sealed class GenericEqualityTests
         public override string ToString() => "circular";
     }
 
+    private sealed class SingleReadValue
+    {
+        private int _reads;
+        public int Value => ++_reads == 1 ? 42 : throw new InvalidOperationException();
+    }
+
+    private sealed class UnformattableValue
+    {
+        public double Value => double.NaN;
+        public override string ToString() => throw new InvalidOperationException();
+    }
+
     public TestContext TestContext { get; set; } = null!;
 
     [TestInitialize]
@@ -114,6 +126,30 @@ public sealed class GenericEqualityTests
         Assert.AreEqual(2, scope.Log.AssertionFailCount);
         var exception = Assert.ThrowsExactly<SoftlyException>(scope.Log.ThrowIfFailed);
         StringAssert.Contains(exception.Message, "Actual: circular");
+        StringAssert.Contains(exception.Message, "subsequent assertion");
+    }
+
+    [TestMethod]
+    public void EqualityFormatsEachOperandOnce()
+    {
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        new SingleReadValue().IsEqualTo(new SingleReadValue(), "single read");
+        var exception = Assert.ThrowsExactly<SoftlyException>(scope.Log.ThrowIfFailed);
+        StringAssert.Contains(exception.Message, "Expected: {\"Value\":42}");
+        StringAssert.Contains(exception.Message, "Actual: {\"Value\":42}");
+    }
+
+    [TestMethod]
+    public void UnformattableValuesDoNotInterruptSoftAssertions()
+    {
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        var value = new UnformattableValue();
+        value.IsEqualTo(value, "same value");
+        value.IsNotEqualTo(value, "same value differs");
+        1.IsEqualTo(2, "subsequent assertion");
+        Assert.AreEqual(2, scope.Log.AssertionFailCount);
+        var exception = Assert.ThrowsExactly<SoftlyException>(scope.Log.ThrowIfFailed);
+        StringAssert.Contains(exception.Message, "<unavailable>");
         StringAssert.Contains(exception.Message, "subsequent assertion");
     }
 }
