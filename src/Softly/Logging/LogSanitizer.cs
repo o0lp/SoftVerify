@@ -11,7 +11,7 @@ internal static class LogSanitizer
 
     public const string Mask = "***";
 
-    public static string? Apply(string? text, AssertionOptions options)
+    public static string? Apply(string? text, AssertionOptions options, Action<string>? warning = null)
     {
         if (string.IsNullOrEmpty(text))
         {
@@ -33,7 +33,19 @@ internal static class LogSanitizer
 
         if (options.Redact is not null)
         {
-            text = options.Redact(text);
+            try
+            {
+                text = options.Redact(text);
+                if (text is null)
+                {
+                    warning?.Invoke("Custom log redaction returned null; affected text was masked.");
+                    text = Mask;
+                }
+            } catch (Exception exception)
+            {
+                warning?.Invoke($"Custom log redaction failed ({exception.GetType().Name}); affected text was masked.");
+                text = Mask;
+            }
         }
 
         if (options.MaxDetailLength is { } max && text.Length > max)

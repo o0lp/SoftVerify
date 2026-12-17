@@ -44,6 +44,32 @@ public sealed class LogSafetyAndConcurrencyTests
     }
 
     [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void InvalidCustomRedactionMasksTextAndWritesWarning()
+    {
+        var throwing = Output(
+            _ => Assertions.Verify("account number 123456").Equals("expected", "redactor throws"),
+            new AssertionOptions { Redact = _ => throw new InvalidOperationException() });
+        var nullResult = Output(
+            _ => Assertions.Verify("account number 123456").Equals("expected", "redactor returns null"),
+            new AssertionOptions { Redact = _ => null! });
+
+        Assert.DoesNotContain("123456", throwing);
+        Assert.DoesNotContain("123456", nullResult);
+        Assert.Contains("affected text was masked", throwing);
+        Assert.Contains("affected text was masked", nullResult);
+        Assert.Contains("***", throwing);
+        Assert.Contains("***", nullResult);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void MaximumDetailLengthMustNotBeNegative()
+    {
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new AssertionOptions { MaxDetailLength = -1 });
+    }
+
+    [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void LongDetailsAreTruncated()
     {
@@ -72,5 +98,48 @@ public sealed class LogSafetyAndConcurrencyTests
         var results = await Task.WhenAll(tasks);
 
         Assert.IsTrue(results.All(result => result == (1, 1)));
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public async Task ScopeDisposalIsIndependentAcrossExecutionContexts()
+    {
+        var previous = TestLogs.Log;
+        using var scope = TestLogs.BeginScope();
+
+        await Task.Run(() =>
+        {
+            scope.Dispose();
+            Assert.AreSame(previous, TestLogs.Log);
+            scope.Dispose();
+            Assert.AreSame(previous, TestLogs.Log);
+        });
+
+        Assert.AreSame(scope.Log, TestLogs.Log);
+        scope.Log.ThrowIfFailed();
+        scope.Dispose();
+        Assert.AreSame(previous, TestLogs.Log);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public void ScopeDisposalRemainsIdempotentWhenNestedOrDisposedOutOfOrder()
+    {
+        var previous = TestLogs.Log;
+        var outer = TestLogs.BeginScope();
+        var inner = TestLogs.BeginScope();
+
+        outer.Dispose();
+        Assert.AreSame(previous, TestLogs.Log);
+        outer.Dispose();
+        Assert.AreSame(previous, TestLogs.Log);
+        inner.Dispose();
+        Assert.AreSame(outer.Log, TestLogs.Log);
+        inner.Dispose();
+        Assert.AreSame(outer.Log, TestLogs.Log);
+
+        TestLogs.Log = previous;
+        outer.Log.ThrowIfFailed();
+        inner.Log.ThrowIfFailed();
     }
 }
