@@ -60,6 +60,20 @@ public sealed class AssertionsObjectsTests
     }
 
     [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void StructuralSerializationFailureIsRecordedAsAnAssertionFailure()
+    {
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        var circular = new CircularObject();
+        circular.Next = circular;
+
+        ((object)circular).IsEquivalentTo(new { Value = 1 }, "circular objects cannot be compared");
+
+        Assert.AreEqual(1, scope.Log.AssertionFailCount);
+        Assert.IsTrue(scope.Log.LogEntries.Single(entry => entry.LogLevel == LogLevel.Fail).Error!.FailureReason.Contains("JsonException", StringComparison.Ordinal));
+    }
+
+    [TestMethod]
     [TestCategory(TestTrait.Positive)]
     public void ObjectAssertionsCoverTypeNullAndReferenceIdentity()
     {
@@ -143,5 +157,10 @@ public sealed class AssertionsObjectsTests
         using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
         ((object?)null).IsEquivalentTo(new Dictionary<string, object?>(), "null differs from empty object");
         ((Action)scope.Log.ThrowIfFailed).ThrowsExactly<SoftlyException>("null differs from an empty object", new AssertionOptions { FailHard = true });
+    }
+
+    private sealed class CircularObject
+    {
+        public CircularObject? Next { get; set; }
     }
 }

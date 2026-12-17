@@ -4,6 +4,14 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.2.1]
+
+### Fixed
+- Test log scopes restore their parent independently in each execution context without accumulating disposed scopes, keeping xUnit v3 asynchronous cleanup isolated until it completes.
+- Invalid custom log redactors mask the affected text and emit a warning instead of interrupting assertions or leaving null log values.
+- Negative `MaxDetailLength` values are rejected when options are configured.
+- Structural object comparisons record serialization and comparison errors as assertion failures instead of throwing.
+
 ## [0.2.0]
 
 ### Added
