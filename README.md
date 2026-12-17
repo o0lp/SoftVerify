@@ -116,6 +116,8 @@ public sealed class ExampleTests : SoftlyXUnitTest    // Dispose fails the test 
 }
 ```
 
+For xUnit v3, inherit from `Softly.XUnit.V3.SoftlyXUnitTest`. Override `OnDisposeAsync()` for asynchronous cleanup instead of implementing `DisposeAsync` or `IAsyncDisposable` yourself; Softly checks assertions after the hook completes.
+
 ### Any other framework
 
 Call `TestLogs.BeginScope(writer)` at setup and `log.ThrowIfFailed()` at teardown. The core package has no test-framework dependency. You can also fail with your own assertion when `Failed` is nonzero:

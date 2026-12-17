@@ -9,7 +9,7 @@ namespace Softly.XUnit.V3;
 /// Provides opt-in per-test Softly logging for xUnit v3. Inherit from this class; assertion failures are raised when the
 /// test class instance is disposed, which fails the test.
 /// </summary>
-public abstract class SoftlyXUnitTest : IDisposable
+public abstract class SoftlyXUnitTest : IDisposable, IAsyncDisposable
 {
     private readonly ITestOutputHelper _output;
     private readonly TestLogScope _scope;
@@ -37,6 +37,45 @@ public abstract class SoftlyXUnitTest : IDisposable
         Dispose(true);
         GC.SuppressFinalize(this);
     }
+
+    /// <summary>Runs asynchronous cleanup and then finalizes the Softly log.</summary>
+    public ValueTask DisposeAsync()
+    {
+        GC.SuppressFinalize(this);
+        if (_disposed)
+        {
+            return ValueTask.CompletedTask;
+        }
+
+        ValueTask cleanup;
+        try
+        {
+            cleanup = OnDisposeAsync();
+        } catch
+        {
+            Dispose(true);
+            throw;
+        }
+
+        _scope.Dispose();
+        return CompleteDisposalAsync(cleanup);
+    }
+
+    /// <summary>Override to perform asynchronous cleanup before Softly checks for failures.</summary>
+    protected virtual ValueTask OnDisposeAsync() => ValueTask.CompletedTask;
+
+    private async ValueTask CompleteDisposalAsync(ValueTask cleanup)
+    {
+        try
+        {
+            await cleanup.ConfigureAwait(false);
+        } finally
+        {
+            FinalizeDisposal();
+        }
+    }
+
+    private void FinalizeDisposal() => Dispose(true);
 
     /// <summary>Releases the Softly log, raising a <see cref="SoftlyException"/> when any assertion failed.</summary>
     /// <param name="disposing">True when called from <see cref="Dispose()"/>.</param>
@@ -66,6 +105,12 @@ public abstract class SoftlyXUnitTest : IDisposable
     private sealed class OutputWriter(ITestOutputHelper output) : TextWriter
     {
         public override Encoding Encoding => Encoding.UTF8;
+
+        public override void Write(char value) => output.Write(value.ToString());
+
+        public override void Write(string? value) => output.Write(value ?? string.Empty);
+
+        public override void WriteLine() => output.WriteLine(string.Empty);
 
         public override void WriteLine(string? value) => output.WriteLine(value ?? string.Empty);
     }

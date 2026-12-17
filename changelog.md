@@ -8,6 +8,7 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ### Added
 - `Softly.XUnit.V3` package: xUnit v3 adapter (`Softly.XUnit.V3.SoftlyXUnitTest`) using `Xunit.ITestOutputHelper`. `Softly.XUnit` remains the xUnit v2 adapter.
+- The xUnit v3 adapter supports asynchronous cleanup via `OnDisposeAsync()` and forwards partial and informational writes to test output.
 
 ## [0.1.1]
 
