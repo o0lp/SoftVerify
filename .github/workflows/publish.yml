@@ -68,7 +68,7 @@ jobs:
         run: |
           dotnet tool install --global CycloneDX
           mkdir sbom
-          for p in Softly Softly.MSTest Softly.NUnit Softly.XUnit; do
+          for p in Softly Softly.MSTest Softly.NUnit Softly.XUnit Softly.XUnit.V3; do
             dotnet-CycloneDX "src/$p/$p.csproj" -o sbom -fn "$p.sbom.json" -F Json
           done
       - name: NuGet login (OIDC to short-lived API key)

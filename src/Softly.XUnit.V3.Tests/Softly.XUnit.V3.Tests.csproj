@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <AssemblyName>Softly.XUnit.V3.Tests</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>$(DefineConstants);XUNIT_V3</DefineConstants>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Softly\Softly.csproj" />
+    <ProjectReference Include="..\Softly.XUnit.V3\Softly.XUnit.V3.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3.core" />
+    <PackageReference Include="xunit.v3.assert" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Softly.TestCases\SharedCases.cs" Link="SharedCases.cs" />
+    <Compile Include="..\Softly.XUnit.Tests\BehaviorTests.cs" Link="BehaviorTests.cs" />
+    <Compile Include="..\Softly.XUnit.Tests\SharedCatalogTests.cs" Link="SharedCatalogTests.cs" />
+  </ItemGroup>
+
+</Project>

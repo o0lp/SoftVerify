@@ -31,11 +31,12 @@ If the first line fails, the other three still run, and the test reports all fai
 | `Softly.MSTest` | MSTest adapter: `SoftlyMSTestTest`, `SoftlyMSTestLifecycle` and `SoftlyAssume`. |
 | `Softly.NUnit` | NUnit adapter: `SoftlyNUnitTest`, `SoftlyNUnitLifecycle` and `SoftlyAssume`. |
 | `Softly.XUnit` | xUnit v2 adapter: `SoftlyXUnitTest`. |
+| `Softly.XUnit.V3` | xUnit v3 adapter: `SoftlyXUnitTest` (namespace `Softly.XUnit.V3`). |
 
 Install `Softly` plus the adapter for your test framework:
 
 ```powershell
-dotnet add package Softly.MSTest   # or Softly.NUnit / Softly.XUnit
+dotnet add package Softly.MSTest   # or Softly.NUnit / Softly.XUnit / Softly.XUnit.V3
 ```
 
 Packages target .NET 8, 9, 10 and 11. `Softly` has no third-party dependencies (JSON uses `System.Text.Json`). It uses generic math (`INumber<T>`), so .NET Standard and .NET Framework are not supported.

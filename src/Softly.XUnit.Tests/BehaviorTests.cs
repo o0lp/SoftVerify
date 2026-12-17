@@ -6,6 +6,12 @@ namespace Softly.XUnit.Tests;
 
 public sealed class BehaviorTests
 {
+#if XUNIT_V3
+    private static CancellationToken Token => TestContext.Current.CancellationToken;
+#else
+    private static CancellationToken Token => CancellationToken.None;
+#endif
+
     [Fact]
     public void InvertedRangeThrowsForNumbers() =>
         Assert.Throws<ArgumentException>(() => Assertions.Verify(5, new BaseLog()).IsInRange(10, 1));
@@ -176,7 +182,7 @@ public sealed class BehaviorTests
         var log = new BaseLog();
         var calls = 0;
 
-        await Assertions.EventuallyAsync(() => ++calls >= 3, TimeSpan.FromSeconds(5), "ready", TimeSpan.FromMilliseconds(5), log);
+        await Assertions.EventuallyAsync(() => ++calls >= 3, TimeSpan.FromSeconds(5), "ready", TimeSpan.FromMilliseconds(5), log, cancellationToken: Token);
 
         Assert.Equal(0, log.AssertionFailCount);
         Assert.True(calls >= 3);
@@ -187,7 +193,7 @@ public sealed class BehaviorTests
     {
         var log = new BaseLog();
 
-        await Assertions.EventuallyAsync(() => false, TimeSpan.FromMilliseconds(50), "never", TimeSpan.FromMilliseconds(5), log);
+        await Assertions.EventuallyAsync(() => false, TimeSpan.FromMilliseconds(50), "never", TimeSpan.FromMilliseconds(5), log, cancellationToken: Token);
 
         Assert.Equal(1, log.AssertionFailCount);
     }
@@ -197,7 +203,7 @@ public sealed class BehaviorTests
     {
         var log = new BaseLog();
 
-        await Assertions.EventuallyAsync((Func<bool>)(() => throw new InvalidOperationException("not yet")), TimeSpan.FromMilliseconds(50), "throws", TimeSpan.FromMilliseconds(5), log);
+        await Assertions.EventuallyAsync((Func<bool>)(() => throw new InvalidOperationException("not yet")), TimeSpan.FromMilliseconds(50), "throws", TimeSpan.FromMilliseconds(5), log, cancellationToken: Token);
 
         Assert.Contains("not yet", log.ToReport());
     }
