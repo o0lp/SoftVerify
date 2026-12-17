@@ -57,7 +57,9 @@ public sealed class AssertionsNumbersTests
         5.5m.IsLessThanOrEqualTo(5.5m, "decimal inclusive less than");
         5.5m.IsInRange(5m, 6m, "decimal range");
         1.0f.IsCloseTo(1.05f, 0.1f, "float tolerance");
+#if !SOFTLY_NETSTANDARD
         ((Half)1.0).IsCloseTo((Half)1.05, (Half)0.1, "half tolerance");
+#endif
     }
 
     [TestMethod]

@@ -125,7 +125,9 @@ public static class SharedCases
         Numeric<double>(add, [0d, 1d, -1d, 0.5, 1.5, 1e300, -1e300, double.Epsilon]);
         Numeric<float>(add, [0f, 1f, -1f, 0.5f, 1.5f, 1e30f]);
         Numeric<decimal>(add, [0m, 1m, -1m, 0.5m, 1.5m, 79228162514264337593543950335m]);
+#if !SOFTLY_NETSTANDARD
         Numeric<BigInteger>(add, [BigInteger.Zero, BigInteger.One, BigInteger.MinusOne, BigInteger.Pow(10, 30)]);
+#endif
 
         foreach (var nan in new[] { double.NaN, double.PositiveInfinity, double.NegativeInfinity })
         {
@@ -136,7 +138,11 @@ public static class SharedCases
     }
 
     private static void Numeric<T>(Action<string, bool, Action<BaseLog>> add, T[] values)
-        where T : INumber<T>
+#if SOFTLY_NETSTANDARD
+        where T : struct, IComparable<T>, IConvertible, IFormattable
+#else
+        where T : INumber<T>, IFormattable
+#endif
     {
         var kind = typeof(T).Name;
         foreach (var a in values)
@@ -144,12 +150,12 @@ public static class SharedCases
             foreach (var e in values)
             {
                 var n = $"{kind} {a.ToString(null, CultureInfo.InvariantCulture)} vs {e.ToString(null, CultureInfo.InvariantCulture)}";
-                add($"{n} Equals", a == e, l => Assertions.Verify(a, l).Equals(e));
-                add($"{n} DoesNotEqual", a != e, l => Assertions.Verify(a, l).DoesNotEqual(e));
-                add($"{n} IsGreaterThan", a > e, l => Assertions.Verify(a, l).IsGreaterThan(e));
-                add($"{n} IsGreaterThanOrEqualTo", a >= e, l => Assertions.Verify(a, l).IsGreaterThanOrEqualTo(e));
-                add($"{n} IsLessThan", a < e, l => Assertions.Verify(a, l).IsLessThan(e));
-                add($"{n} IsLessThanOrEqualTo", a <= e, l => Assertions.Verify(a, l).IsLessThanOrEqualTo(e));
+                add($"{n} Equals", a.CompareTo(e) == 0, l => Assertions.Verify(a, l).Equals(e));
+                add($"{n} DoesNotEqual", a.CompareTo(e) != 0, l => Assertions.Verify(a, l).DoesNotEqual(e));
+                add($"{n} IsGreaterThan", a.CompareTo(e) > 0, l => Assertions.Verify(a, l).IsGreaterThan(e));
+                add($"{n} IsGreaterThanOrEqualTo", a.CompareTo(e) >= 0, l => Assertions.Verify(a, l).IsGreaterThanOrEqualTo(e));
+                add($"{n} IsLessThan", a.CompareTo(e) < 0, l => Assertions.Verify(a, l).IsLessThan(e));
+                add($"{n} IsLessThanOrEqualTo", a.CompareTo(e) <= 0, l => Assertions.Verify(a, l).IsLessThanOrEqualTo(e));
             }
         }
 
@@ -160,7 +166,7 @@ public static class SharedCases
         {
             add($"{kind} {a.ToString(null, CultureInfo.InvariantCulture)} IsInRange [min,max]", true, l => Assertions.Verify(a, l).IsInRange(min, max));
             add($"{kind} {a.ToString(null, CultureInfo.InvariantCulture)} IsInRange [a,a]", true, l => Assertions.Verify(a, l).IsInRange(a, a));
-            add($"{kind} {a.ToString(null, CultureInfo.InvariantCulture)} IsCloseTo itself with zero tolerance", true, l => Assertions.Verify(a, l).IsCloseTo(a, T.Zero));
+            add($"{kind} {a.ToString(null, CultureInfo.InvariantCulture)} IsCloseTo itself with zero tolerance", true, l => Assertions.Verify(a, l).IsCloseTo(a, default(T)!));
         }
     }
 
@@ -209,11 +215,11 @@ public static class SharedCases
             foreach (var e in spans)
             {
                 var n = $"TimeSpan {a} vs {e}";
-                add($"{n} Equals", a == e, l => Assertions.Verify(a, l).Equals(e));
-                add($"{n} DoesNotEqual", a != e, l => Assertions.Verify(a, l).DoesNotEqual(e));
-                add($"{n} IsGreaterThan", a > e, l => Assertions.Verify(a, l).IsGreaterThan(e));
-                add($"{n} IsLessThan", a < e, l => Assertions.Verify(a, l).IsLessThan(e));
-                add($"{n} IsInRange [e,e]", a == e, l => Assertions.Verify(a, l).IsInRange(e, e));
+                add($"{n} Equals", a.CompareTo(e) == 0, l => Assertions.Verify(a, l).Equals(e));
+                add($"{n} DoesNotEqual", a.CompareTo(e) != 0, l => Assertions.Verify(a, l).DoesNotEqual(e));
+                add($"{n} IsGreaterThan", a.CompareTo(e) > 0, l => Assertions.Verify(a, l).IsGreaterThan(e));
+                add($"{n} IsLessThan", a.CompareTo(e) < 0, l => Assertions.Verify(a, l).IsLessThan(e));
+                add($"{n} IsInRange [e,e]", a.CompareTo(e) == 0, l => Assertions.Verify(a, l).IsInRange(e, e));
             }
         }
 
@@ -228,9 +234,9 @@ public static class SharedCases
         {
             foreach (var e in Enum.GetValues<Color>())
             {
-                add($"Enum Color.{a} Equals {e}", a == e, l => Assertions.VerifyEnums(a, l).Equals(e));
-                add($"Enum Color.{a} DoesNotEqual {e}", a != e, l => Assertions.VerifyEnums(a, l).DoesNotEqual(e));
-                add($"Enum Color.{a} IsOneOf [{e}]", a == e, l => Assertions.VerifyEnums(a, l).IsOneOf([e]));
+                add($"Enum Color.{a} Equals {e}", a.CompareTo(e) == 0, l => Assertions.VerifyEnums(a, l).Equals(e));
+                add($"Enum Color.{a} DoesNotEqual {e}", a.CompareTo(e) != 0, l => Assertions.VerifyEnums(a, l).DoesNotEqual(e));
+                add($"Enum Color.{a} IsOneOf [{e}]", a.CompareTo(e) == 0, l => Assertions.VerifyEnums(a, l).IsOneOf([e]));
             }
 
             add($"Enum Color.{a} IsDefined", true, l => Assertions.VerifyEnums(a, l).IsDefined());

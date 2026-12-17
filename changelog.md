@@ -6,6 +6,7 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ### Added
 
+- `Softly` and `Softly.NUnit` now target .NET Standard 2.1 (Unity, NUnit 3.x). The numeric assertions use `IComparable<T>`/`IConvertible` there instead of `INumber<T>`, so `BigInteger` and `Half` are not supported on that target.
 - `IsEqualTo`/`IsNotEqualTo` now accept any type (bool, enums, structs, records), not only numbers.
 
 ### Changed

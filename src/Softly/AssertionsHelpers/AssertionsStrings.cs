@@ -40,7 +40,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     /// <inheritdoc/>
     public void Contains(string expected, string? message = null, bool? ignoreCase = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         Expected = expected;
         var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.Contains(expected, comparison) == true, message, $"contain '{expected}'");
@@ -63,7 +63,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     /// <summary>Asserts that the actual string starts with the expected value.</summary>
     public void StartsWith(string expected, string? message = null, bool? ignoreCase = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         Expected = expected;
         var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.StartsWith(expected, comparison) == true, message, $"start with '{expected}'");
@@ -72,7 +72,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     /// <summary>Asserts that the actual string ends with the expected value.</summary>
     public void EndsWith(string expected, string? message = null, bool? ignoreCase = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         Expected = expected;
         var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.EndsWith(expected, comparison) == true, message, $"end with '{expected}'");
@@ -81,7 +81,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     /// <summary>Asserts that the actual string does not contain the expected value.</summary>
     public void DoesNotContain(string expected, string? message = null, bool? ignoreCase = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         Expected = expected;
         var comparison = GetComparison(ignoreCase);
         RecordResult(Actual?.Contains(expected, comparison) != true, message, $"not contain '{expected}'");
@@ -90,7 +90,7 @@ public class AssertionsStrings(string? actual, BaseLog logging, bool failHard = 
     /// <summary>Asserts that the actual string matches the regular expression.</summary>
     public void Matches(string pattern, string? message = null, RegexOptions options = RegexOptions.None)
     {
-        ArgumentNullException.ThrowIfNull(pattern);
+        Guard.ThrowIfNull(pattern);
         Expected = pattern;
         if (GetIgnoreCase(null))
         {

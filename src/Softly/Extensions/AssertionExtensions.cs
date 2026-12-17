@@ -79,22 +79,52 @@ public static class AssertionExtensions
     public static T IsNotEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) => Record(actual, () => new Softly.AssertionsHelpers.AssertionsEquality<T>(actual, TestLogs.Log, options).DoesNotEqual(expected, message));
 
     /// <summary>Asserts that a numeric value is greater than expected.</summary>
-    public static T IsGreaterThan<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsGreaterThan(expected, message));
+    public static T IsGreaterThan<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null)
+#if NET7_0_OR_GREATER
+    where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsGreaterThan(expected, message));
+#else
+    where T : struct, IComparable<T>, IConvertible => Record(actual, () => Assertions.Verify(actual, options: options).IsGreaterThan(expected, message));
+#endif
 
     /// <summary>Asserts that a numeric value is greater than or equal to expected.</summary>
-    public static T IsGreaterThanOrEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsGreaterThanOrEqualTo(expected, message));
+    public static T IsGreaterThanOrEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null)
+#if NET7_0_OR_GREATER
+    where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsGreaterThanOrEqualTo(expected, message));
+#else
+    where T : struct, IComparable<T>, IConvertible => Record(actual, () => Assertions.Verify(actual, options: options).IsGreaterThanOrEqualTo(expected, message));
+#endif
 
     /// <summary>Asserts that a numeric value is less than expected.</summary>
-    public static T IsLessThan<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsLessThan(expected, message));
+    public static T IsLessThan<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null)
+#if NET7_0_OR_GREATER
+    where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsLessThan(expected, message));
+#else
+    where T : struct, IComparable<T>, IConvertible => Record(actual, () => Assertions.Verify(actual, options: options).IsLessThan(expected, message));
+#endif
 
     /// <summary>Asserts that a numeric value is less than or equal to expected.</summary>
-    public static T IsLessThanOrEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsLessThanOrEqualTo(expected, message));
+    public static T IsLessThanOrEqualTo<T>(this T actual, T expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null)
+#if NET7_0_OR_GREATER
+    where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsLessThanOrEqualTo(expected, message));
+#else
+    where T : struct, IComparable<T>, IConvertible => Record(actual, () => Assertions.Verify(actual, options: options).IsLessThanOrEqualTo(expected, message));
+#endif
 
     /// <summary>Asserts that a numeric value is within the inclusive range.</summary>
-    public static T IsInRange<T>(this T actual, T minimum, T maximum, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsInRange(minimum, maximum, message));
+    public static T IsInRange<T>(this T actual, T minimum, T maximum, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null)
+#if NET7_0_OR_GREATER
+    where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsInRange(minimum, maximum, message));
+#else
+    where T : struct, IComparable<T>, IConvertible => Record(actual, () => Assertions.Verify(actual, options: options).IsInRange(minimum, maximum, message));
+#endif
 
     /// <summary>Asserts that a numeric value is within tolerance of expected.</summary>
-    public static T IsCloseTo<T>(this T actual, T expected, T tolerance, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsCloseTo(expected, tolerance, message));
+    public static T IsCloseTo<T>(this T actual, T expected, T tolerance, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null)
+#if NET7_0_OR_GREATER
+    where T : INumber<T> => Record(actual, () => Assertions.Verify(actual, options: options).IsCloseTo(expected, tolerance, message));
+#else
+    where T : struct, IComparable<T>, IConvertible => Record(actual, () => Assertions.Verify(actual, options: options).IsCloseTo(expected, tolerance, message));
+#endif
 
     /// <summary>Asserts that a value is structurally equivalent to the expected object.</summary>
     public static object? IsEquivalentTo(this object? actual, object? expected, [CallerArgumentExpression(nameof(actual))] string message = "", AssertionOptions? options = null) => Record(actual, () => Assertions.Verify(actual, options: options).Equals(expected, message));

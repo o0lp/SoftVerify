@@ -27,18 +27,25 @@ public sealed class AssertionsEnums<TEnum>(TEnum actual, BaseLog logging, bool f
     /// <inheritdoc/>
     public void IsOneOf(IEnumerable<TEnum> expected, string? message = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         var options = expected.ToArray();
         var list = string.Join(", ", options);
         Record(options.Contains(Actual), message, $"Expected '{Actual}' to be one of: {list}.", "IsOneOf", $"one of [{list}]", Actual.ToString());
     }
+    private bool IsActualDefined() =>
+#if NET5_0_OR_GREATER
+        Enum.IsDefined(Actual);
+#else
+        Enum.IsDefined(typeof(TEnum), Actual);
+#endif
+
     /// <inheritdoc/>
-    public void IsDefined(string? message = null) => Record(Enum.IsDefined(Actual), message,
+    public void IsDefined(string? message = null) => Record(IsActualDefined(), message,
         CreateFailureReason($"a defined value of '{typeof(TEnum).Name}'", $"'{Actual}' is not a defined value."),
         "IsDefined", $"a defined value of '{typeof(TEnum).Name}'", Actual.ToString());
 
     /// <inheritdoc/>
-    public void IsNotDefined(string? message = null) => Record(!Enum.IsDefined(Actual), message,
+    public void IsNotDefined(string? message = null) => Record(!IsActualDefined(), message,
         CreateFailureReason($"an undefined value of '{typeof(TEnum).Name}'", $"'{Actual}' is a defined value."),
         "IsNotDefined", $"an undefined value of '{typeof(TEnum).Name}'", Actual.ToString());
 

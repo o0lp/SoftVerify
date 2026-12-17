@@ -14,7 +14,7 @@ public sealed class TextLogFormatter : ILogFormatter
     /// <inheritdoc />
     public string Format(BaseLog log, string? testName = null)
     {
-        ArgumentNullException.ThrowIfNull(log);
+        Guard.ThrowIfNull(log);
 
         var entries = log.LogEntries;
         var passed = entries.Count(entry => entry.IsAssertion && entry.LogLevel == LogLevel.Pass);

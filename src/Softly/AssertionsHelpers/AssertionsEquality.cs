@@ -14,7 +14,9 @@ internal sealed class AssertionsEquality<T>(T actual, BaseLog logging, Assertion
     {
         double l when right is double r => l == r,
         float l when right is float r => l == r,
+#if NET5_0_OR_GREATER
         Half l when right is Half r => l == r,
+#endif
         _ => EqualityComparer<T>.Default.Equals(left, right)
     };
 

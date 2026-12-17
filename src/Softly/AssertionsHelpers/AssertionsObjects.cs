@@ -50,7 +50,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             matches = JsonNode.DeepEquals(expectedToken, actualToken);
             var description = new StringBuilder()
                 .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
-                .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.Order(StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
+                .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.OrderBy(name => name, StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
                 .AppendLine("Expected:")
                 .AppendLine(expectedJson)
                 .AppendLine("Actual:")

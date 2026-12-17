@@ -2,7 +2,12 @@ namespace Softly.AssertionsHelpers.Interfaces;
 
 /// <summary>Defines numeric comparison assertions.</summary>
 /// <typeparam name="T">A numeric type.</typeparam>
-public interface IAssertionsNumbers<T> where T : INumber<T>
+public interface IAssertionsNumbers<T>
+#if NET7_0_OR_GREATER
+    where T : INumber<T>
+#else
+    where T : struct, IComparable<T>, IConvertible
+#endif
 {
     /// <summary>Asserts numeric equality.</summary>
     void Equals(T expected, string? message = null);
