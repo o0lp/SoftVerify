@@ -41,6 +41,10 @@ dotnet add package Softly.MSTest   # or Softly.NUnit / Softly.XUnit / Softly.XUn
 
 Packages target .NET 8, 9, 10 and 11. `Softly` has no third-party dependencies (JSON uses `System.Text.Json`). It uses generic math (`INumber<T>`), so .NET Standard and .NET Framework are not supported.
 
+## Documentation
+
+The [Softly documentation guide](docs/index.md) covers the assertion API, framework adapters, logging, and diagnostics in more detail than this quick start.
+
 ## Why Softly
 
 | | Softly | Typical hard-fail `Assert` | Assertion-library scopes |
