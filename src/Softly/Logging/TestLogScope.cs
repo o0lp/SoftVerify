@@ -5,13 +5,14 @@ namespace Softly.Logging;
 /// </summary>
 public sealed class TestLogScope : IDisposable
 {
+    private static readonly AsyncLocal<ActiveScope?> ActiveScopes = new();
     private readonly BaseLog? _previousLog;
-    private readonly AsyncLocal<bool> _disposed = new();
 
     internal TestLogScope(BaseLog log, BaseLog? previousLog)
     {
         Log = log;
         _previousLog = previousLog;
+        ActiveScopes.Value = new ActiveScope(this, ActiveScopes.Value);
     }
 
     /// <summary>Gets the log associated with this scope.</summary>
@@ -20,12 +21,31 @@ public sealed class TestLogScope : IDisposable
     /// <summary>Restores the log that was active before this scope began.</summary>
     public void Dispose()
     {
-        if (_disposed.Value)
+        var current = ActiveScopes.Value;
+        List<TestLogScope>? newerScopes = null;
+        while (current is not null && current.Scope != this)
+        {
+            (newerScopes ??= []).Add(current.Scope);
+            current = current.Previous;
+        }
+
+        if (current is null)
         {
             return;
         }
 
+        var remaining = current.Previous;
+        if (newerScopes is not null)
+        {
+            for (var i = newerScopes.Count - 1; i >= 0; i--)
+            {
+                remaining = new ActiveScope(newerScopes[i], remaining);
+            }
+        }
+
+        ActiveScopes.Value = remaining;
         TestLogs.Restore(_previousLog);
-        _disposed.Value = true;
     }
+
+    private sealed record ActiveScope(TestLogScope Scope, ActiveScope? Previous);
 }

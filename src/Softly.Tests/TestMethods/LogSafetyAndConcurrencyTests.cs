@@ -99,4 +99,47 @@ public sealed class LogSafetyAndConcurrencyTests
 
         Assert.IsTrue(results.All(result => result == (1, 1)));
     }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public async Task ScopeDisposalIsIndependentAcrossExecutionContexts()
+    {
+        var previous = TestLogs.Log;
+        using var scope = TestLogs.BeginScope();
+
+        await Task.Run(() =>
+        {
+            scope.Dispose();
+            Assert.AreSame(previous, TestLogs.Log);
+            scope.Dispose();
+            Assert.AreSame(previous, TestLogs.Log);
+        });
+
+        Assert.AreSame(scope.Log, TestLogs.Log);
+        scope.Log.ThrowIfFailed();
+        scope.Dispose();
+        Assert.AreSame(previous, TestLogs.Log);
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Positive)]
+    public void ScopeDisposalRemainsIdempotentWhenNestedOrDisposedOutOfOrder()
+    {
+        var previous = TestLogs.Log;
+        var outer = TestLogs.BeginScope();
+        var inner = TestLogs.BeginScope();
+
+        outer.Dispose();
+        Assert.AreSame(previous, TestLogs.Log);
+        outer.Dispose();
+        Assert.AreSame(previous, TestLogs.Log);
+        inner.Dispose();
+        Assert.AreSame(outer.Log, TestLogs.Log);
+        inner.Dispose();
+        Assert.AreSame(outer.Log, TestLogs.Log);
+
+        TestLogs.Log = previous;
+        outer.Log.ThrowIfFailed();
+        inner.Log.ThrowIfFailed();
+    }
 }
