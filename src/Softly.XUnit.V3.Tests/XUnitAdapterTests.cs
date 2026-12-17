@@ -54,6 +54,7 @@ public sealed class XUnitAdapterTests : SoftlyXUnitTest
         var exception = await Assert.ThrowsAsync<SoftlyException>(async () => await disposal);
         Assert.Contains("async cleanup failure", exception.Message);
         Assert.True(inner.CleanupRan);
+        Assert.True(inner.AmbientLogMatches);
         Assert.Same(outer, TestLogs.Log);
         await lifetime.DisposeAsync();
     }
@@ -93,6 +94,7 @@ public sealed class XUnitAdapterTests : SoftlyXUnitTest
     private sealed class AsyncTest(ITestOutputHelper output) : SoftlyXUnitTest(output), IAsyncLifetime
     {
         public bool CleanupRan { get; private set; }
+        public bool AmbientLogMatches { get; private set; }
 
         public ValueTask InitializeAsync() => ValueTask.CompletedTask;
 
@@ -100,6 +102,7 @@ public sealed class XUnitAdapterTests : SoftlyXUnitTest
         {
             await Task.Yield();
             CleanupRan = true;
+            AmbientLogMatches = ReferenceEquals(TestLogs.Log, Logging);
             "a".IsEqualTo("b", "async cleanup failure");
         }
     }

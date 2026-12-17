@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Authors>o0lp</Authors>
     <Copyright>Copyright (c) o0lp</Copyright>
     <PackageReleaseNotes>https://github.com/o0lp/Softly/blob/main/changelog.md</PackageReleaseNotes>
@@ -26,7 +26,7 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnablePackageValidation Condition="'$(IsPackable)' != 'false'">true</EnablePackageValidation>
     <!-- Update to the last published version after each release to block accidental breaking changes. -->
-    <PackageValidationBaselineVersion>0.1.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>0.2.0</PackageValidationBaselineVersion>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
   </PropertyGroup>
 

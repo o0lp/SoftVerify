@@ -6,7 +6,7 @@ namespace Softly.Logging;
 public sealed class TestLogScope : IDisposable
 {
     private readonly BaseLog? _previousLog;
-    private bool _disposed;
+    private readonly AsyncLocal<bool> _disposed = new();
 
     internal TestLogScope(BaseLog log, BaseLog? previousLog)
     {
@@ -20,12 +20,12 @@ public sealed class TestLogScope : IDisposable
     /// <summary>Restores the log that was active before this scope began.</summary>
     public void Dispose()
     {
-        if (_disposed)
+        if (_disposed.Value)
         {
             return;
         }
 
         TestLogs.Restore(_previousLog);
-        _disposed = true;
+        _disposed.Value = true;
     }
 }

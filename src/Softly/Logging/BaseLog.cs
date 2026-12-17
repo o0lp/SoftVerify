@@ -299,9 +299,9 @@ public class BaseLog
         if (isAssertion)
         {
             var options = assertionOptions ?? AssertionOptions;
-            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options)!;
-            assertionDetails = LogSanitizer.Apply(assertionDetails, options);
-            passReason = LogSanitizer.Apply(passReason, options)!;
+            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options, Warning)!;
+            assertionDetails = LogSanitizer.Apply(assertionDetails, options, Warning);
+            passReason = LogSanitizer.Apply(passReason, options, Warning)!;
             RecordAssertion(
                 number => new BaseConsoleLog(msg, LogLevel.Pass, assertionDetails ?? passReason, true) { AssertionNumber = number },
                 entry => BaseConsoleLog.FormatPass(entry, options.LogDetailedPassingAssertions),
@@ -342,9 +342,9 @@ public class BaseLog
         var options = assertionOptions ?? AssertionOptions;
         if (isAssertion)
         {
-            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options)!;
-            assertionDetails = LogSanitizer.Apply(assertionDetails, options);
-            error = new ErrorMessage(LogSanitizer.Apply(error.FailureReason.TrimStart('\r', '\n'), options)!, error.StackTrace);
+            msg = LogSanitizer.Apply(DescribeAssertion(msg, assertionDetails), options, Warning)!;
+            assertionDetails = LogSanitizer.Apply(assertionDetails, options, Warning);
+            error = new ErrorMessage(LogSanitizer.Apply(error.FailureReason.TrimStart('\r', '\n'), options, Warning)!, error.StackTrace);
         }
 
         BaseConsoleLog CreateEntry(int? assertionNumber) => assertionDetails is null

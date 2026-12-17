@@ -3,6 +3,8 @@ namespace Softly.Logging;
 /// <summary>Controls passing assertion output for a test log or an individual assertion.</summary>
 public sealed record AssertionOptions
 {
+    private int? _maxDetailLength;
+
     /// <summary>Gets the default options, which write passing assertions with their details.</summary>
     public static AssertionOptions Default { get; } = new();
 
@@ -30,6 +32,18 @@ public sealed record AssertionOptions
     /// </summary>
     public Action<AssertionFailure>? OnFailure { get; init; }
 
-    /// <summary>Gets the maximum length of the message, details and failure reason written for one assertion; longer text is truncated. <see langword="null"/> means unlimited.</summary>
-    public int? MaxDetailLength { get; init; }
+    /// <summary>Gets the maximum length of the message, details and failure reason written for one assertion; longer text is truncated. <see langword="null"/> means unlimited. Values must be non-negative.</summary>
+    public int? MaxDetailLength
+    {
+        get => _maxDetailLength;
+        init
+        {
+            if (value is < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(MaxDetailLength), "Maximum detail length cannot be negative.");
+            }
+
+            _maxDetailLength = value;
+        }
+    }
 }

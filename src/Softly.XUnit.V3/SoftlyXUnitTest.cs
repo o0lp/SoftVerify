@@ -47,28 +47,19 @@ public abstract class SoftlyXUnitTest : IDisposable, IAsyncDisposable
             return ValueTask.CompletedTask;
         }
 
-        ValueTask cleanup;
-        try
-        {
-            cleanup = OnDisposeAsync();
-        } catch
-        {
-            Dispose(true);
-            throw;
-        }
-
+        var disposal = CompleteDisposalAsync();
         _scope.Dispose();
-        return CompleteDisposalAsync(cleanup);
+        return disposal;
     }
 
     /// <summary>Override to perform asynchronous cleanup before Softly checks for failures.</summary>
     protected virtual ValueTask OnDisposeAsync() => ValueTask.CompletedTask;
 
-    private async ValueTask CompleteDisposalAsync(ValueTask cleanup)
+    private async ValueTask CompleteDisposalAsync()
     {
         try
         {
-            await cleanup.ConfigureAwait(false);
+            await OnDisposeAsync().ConfigureAwait(false);
         } finally
         {
             FinalizeDisposal();

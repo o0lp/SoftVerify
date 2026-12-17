@@ -32,40 +32,60 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
     private void CompareStructure(object? expected, string? message, NullValueHandling nullValueHandling, Formatting formatting, HashSet<string>? ignored, string assertion)
     {
         Expected = expected;
-        var expectedToken = JsonNode.Parse(SoftlyJson.Serialize(expected, nullValueHandling, formatting));
-        var actualToken = JsonNode.Parse(SoftlyJson.Serialize(Actual, nullValueHandling, formatting));
-        if (ignored is { Count: > 0 })
+        bool matches;
+        string details;
+        try
         {
-            expectedToken = RemoveMembers(expectedToken, ignored);
-            actualToken = RemoveMembers(actualToken, ignored);
-        }
+            var expectedToken = JsonNode.Parse(SoftlyJson.Serialize(expected, nullValueHandling, formatting));
+            var actualToken = JsonNode.Parse(SoftlyJson.Serialize(Actual, nullValueHandling, formatting));
+            if (ignored is { Count: > 0 })
+            {
+                expectedToken = RemoveMembers(expectedToken, ignored);
+                actualToken = RemoveMembers(actualToken, ignored);
+            }
 
-        var jsonOptions = SoftlyJson.CreateOptions(nullValueHandling, formatting);
-        var expectedJson = expectedToken?.ToJsonString(jsonOptions) ?? "null";
-        var actualJson = actualToken?.ToJsonString(jsonOptions) ?? "null";
-        var matches = JsonNode.DeepEquals(expectedToken, actualToken);
-        var description = new StringBuilder()
-            .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
-            .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.Order(StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
-            .AppendLine("Expected:")
-            .AppendLine(expectedJson)
-            .AppendLine("Actual:")
-            .AppendLine(actualJson);
+            var jsonOptions = SoftlyJson.CreateOptions(nullValueHandling, formatting);
+            var expectedJson = expectedToken?.ToJsonString(jsonOptions) ?? "null";
+            var actualJson = actualToken?.ToJsonString(jsonOptions) ?? "null";
+            matches = JsonNode.DeepEquals(expectedToken, actualToken);
+            var description = new StringBuilder()
+                .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+                .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.Order(StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
+                .AppendLine("Expected:")
+                .AppendLine(expectedJson)
+                .AppendLine("Actual:")
+                .AppendLine(actualJson);
+
+            if (!matches)
+            {
+                var differences = new List<string>();
+                AddDifferences(expectedToken, actualToken, "$", differences);
+                description.AppendLine("Differences:");
+                foreach (var difference in differences)
+                {
+                    description.AppendLine(difference);
+                }
+            }
+
+            details = description.ToString();
+        } catch (Exception exception)
+        {
+            var reason = $"Structural comparison could not be completed ({exception.GetType().Name}).";
+            var failureDetails = new StringBuilder()
+                .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
+                .AppendLine("Comparison error:")
+                .Append(exception.GetType().Name)
+                .ToString();
+            Logging.Fail(message, new ErrorMessage(reason), true, failHard, failureDetails, _assertionOptions);
+            return;
+        }
 
         if (matches)
         {
-            Logging.Pass(message, $"Objects are equal for '{message}'", true, description.ToString(), _assertionOptions);
+            Logging.Pass(message, $"Objects are equal for '{message}'", true, details, _assertionOptions);
         } else
         {
-            var differences = new List<string>();
-            AddDifferences(expectedToken, actualToken, "$", differences);
-            description.AppendLine("Differences:");
-            foreach (var difference in differences)
-            {
-                description.AppendLine(difference);
-            }
-
-            Logging.Fail(message, new ErrorMessage("Objects are not structurally equal."), true, failHard, description.ToString(), _assertionOptions);
+            Logging.Fail(message, new ErrorMessage("Objects are not structurally equal."), true, failHard, details, _assertionOptions);
         }
     }
 
