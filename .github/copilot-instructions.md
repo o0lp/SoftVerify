@@ -16,7 +16,7 @@
 - Use `System.Text.Json` only; do not reintroduce Newtonsoft.Json or other third-party runtime dependencies in `src/Softly`.
 
 ## Architecture
-- Keep `src/Softly` framework-independent; test-framework dependencies belong in the adapter packages (`Softly.MSTest`, `Softly.NUnit`, `Softly.XUnit`).
+- Keep `src/Softly` framework-independent; test-framework dependencies belong in the adapter packages (`Softly.MSTest`, `Softly.NUnit`, `Softly.XUnit`, `Softly.XUnit.V3`).
 - Assertions must fail softly (record and continue). Failure output must stay copy-paste friendly for bug reports, and assertion names should read fluently.
 - Logged values pass through `LogSanitizer` redaction and truncation. When redacting URL query parameters, handle `password`, `client_secret` and `pw`. Never log secrets unredacted.
 

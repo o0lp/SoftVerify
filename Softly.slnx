@@ -12,6 +12,8 @@
   <Project Path="src/Softly.NUnit.Tests/Softly.NUnit.Tests.csproj" />
   <Project Path="src/Softly.XUnit/Softly.XUnit.csproj" />
   <Project Path="src/Softly.XUnit.Tests/Softly.XUnit.Tests.csproj" />
+  <Project Path="src/Softly.XUnit.V3/Softly.XUnit.V3.csproj" />
+  <Project Path="src/Softly.XUnit.V3.Tests/Softly.XUnit.V3.Tests.csproj" />
   <Project Path="src/Softly.Tests/Softly.Tests.csproj" />
   <Project Path="src/Softly/Softly.csproj" />
 </Solution>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <AssemblyName>Softly.XUnit.V3</AssemblyName>
+    <PackageId>Softly.XUnit.V3</PackageId>
+    <Description>xUnit v3 adapter for Softly: per-test soft assertion logging, test output routing, and a single failure at test disposal.</Description>
+    <PackageTags>testing;assertions;soft-assertions;softly;xunit</PackageTags>
+    <WarningsAsErrors>$(WarningsAsErrors);1591</WarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- New package: nothing published to compare against yet. Remove after the first release. -->
+    <PackageValidationBaselineVersion />
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Softly\Softly.csproj" />
+    <PackageReference Include="xunit.v3.extensibility.core" />
+  </ItemGroup>
+
+</Project>
