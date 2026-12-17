@@ -55,6 +55,64 @@ public sealed class SoftlyTestBaseTests
         fixture.CleanupSoftly();
     }
 
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void InitializeTwiceThrowsAndCleanupWithoutInitializeIsNoOp()
+    {
+        using var previousScope = TestLogs.BeginScope(TextWriter.Null);
+        var fixture = new Fixture(TestContext);
+        fixture.CleanupSoftly();
+
+        fixture.InitializeSoftly();
+        Assert.ThrowsExactly<InvalidOperationException>(fixture.InitializeSoftly);
+        Assert.ThrowsExactly<InvalidOperationException>(() => SoftlyMSTestLifecycle.Initialize(TestContext));
+        fixture.CleanupSoftly();
+
+        SoftlyMSTestLifecycle.Cleanup();
+        Assert.ThrowsExactly<ArgumentNullException>(() => SoftlyMSTestLifecycle.Initialize(null!));
+        Assert.ThrowsExactly<ArgumentNullException>(() => new Fixture(null!).InitializeSoftly());
+        Assert.ThrowsExactly<ArgumentNullException>(() => BaseLogMSTestExtensions.AssertAll(null!));
+    }
+
+    [TestMethod]
+    [DoNotParallelize]
+    [TestCategory(TestTrait.Positive)]
+    public void CleanupWritesAndAttachesLogFileWhenEnabled()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), $"Softly-{Guid.NewGuid():N}");
+        var previousDirectory = SoftlyLogFiles.Directory;
+        var previous = SoftlyLogFiles.Enabled;
+        SoftlyLogFiles.Directory = directory;
+        try
+        {
+            SoftlyLogFiles.Enabled = true;
+            using var previousScope = TestLogs.BeginScope(TextWriter.Null);
+            var fixture = new Fixture(TestContext);
+            fixture.InitializeSoftly();
+            true.IsTrue("logged");
+            fixture.CleanupSoftly();
+
+            Assert.AreEqual(1, Directory.GetFiles(directory).Length);
+        } finally
+        {
+            SoftlyLogFiles.Enabled = previous;
+            SoftlyLogFiles.Directory = previousDirectory;
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+    }
+
+    [TestMethod]
+    [TestCategory(TestTrait.Negative)]
+    public void AssumeUsesDefaultMessage()
+    {
+        var exception = Assert.ThrowsExactly<AssertInconclusiveException>(() => SoftlyAssume.That(false));
+
+        Assert.Contains("Assumption failed.", exception.Message);
+    }
+
     private sealed class Fixture : SoftlyMSTestTest
     {
         private readonly AssertionOptions _assertionOptions;
