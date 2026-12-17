@@ -103,7 +103,7 @@ public static class SoftlyLogFiles
 
     private static (string Path, string Content) Prepare(BaseLog log, string? testName)
     {
-        ArgumentNullException.ThrowIfNull(log);
+        Guard.ThrowIfNull(log);
 
         var formatter = Formatter;
         var directory = ResolveDirectory();

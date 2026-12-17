@@ -11,7 +11,14 @@ public static class SoftlyMSTestLifecycle
     /// <returns>The log associated with the current test.</returns>
     public static BaseLog Initialize(TestContext testContext, AssertionOptions? assertionOptions = null)
     {
+#if NET6_0_OR_GREATER
         ArgumentNullException.ThrowIfNull(testContext);
+#else
+        if (testContext is null)
+        {
+            throw new ArgumentNullException(nameof(testContext));
+        }
+#endif
 
         if (CurrentScope.Value is not null)
         {

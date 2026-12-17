@@ -103,7 +103,12 @@ public static class Assertions
     /// <param name="failHard">Whether to throw immediately on an assertion failure.</param>
     /// <param name="options">Passing output options for this assertion; overrides the active log options.</param>
     /// <returns>Numeric assertions.</returns>
-    public static IAssertionsNumbers<T> Verify<T>(T actual, BaseLog? logging = null, bool failHard = false, AssertionOptions? options = null) where T : INumber<T> => new AssertionsNumbers<T>(actual, logging ?? TestLogs.Log, failHard, options);
+    public static IAssertionsNumbers<T> Verify<T>(T actual, BaseLog? logging = null, bool failHard = false, AssertionOptions? options = null)
+#if NET7_0_OR_GREATER
+    where T : INumber<T> => new AssertionsNumbers<T>(actual, logging ?? TestLogs.Log, failHard, options);
+#else
+    where T : struct, IComparable<T>, IConvertible => new AssertionsNumbers<T>(actual, logging ?? TestLogs.Log, failHard, options);
+#endif
 
     /// <summary>Creates assertions for <see cref="DateTime"/> values.</summary>
     /// <param name="actual">The date/time value to verify.</param>
@@ -180,8 +185,8 @@ public static class Assertions
     public static TException? Throws<TException>(Action action, BaseLog logging, string message, bool failHard = false, bool exactType = false, AssertionOptions? options = null)
         where TException : Exception
     {
-        ArgumentNullException.ThrowIfNull(action);
-        ArgumentNullException.ThrowIfNull(logging);
+        Guard.ThrowIfNull(action);
+        Guard.ThrowIfNull(logging);
 
         try
         {
@@ -227,8 +232,8 @@ public static class Assertions
     public static async Task<TException?> ThrowsAsync<TException>(Func<Task> action, BaseLog logging, string message, bool failHard = false, bool exactType = false, AssertionOptions? options = null)
         where TException : Exception
     {
-        ArgumentNullException.ThrowIfNull(action);
-        ArgumentNullException.ThrowIfNull(logging);
+        Guard.ThrowIfNull(action);
+        Guard.ThrowIfNull(logging);
 
         try
         {
@@ -276,7 +281,7 @@ public static class Assertions
     /// <param name="options">Passing output options for this assertion; overrides the active log options.</param>
     public static void DoesNotThrow(Action action, string? message = null, BaseLog? logging = null, bool failHard = false, AssertionOptions? options = null)
     {
-        ArgumentNullException.ThrowIfNull(action);
+        Guard.ThrowIfNull(action);
         Exception? thrown = null;
         try
         {
@@ -297,7 +302,7 @@ public static class Assertions
     /// <param name="options">Passing output options for this assertion; overrides the active log options.</param>
     public static async Task DoesNotThrowAsync(Func<Task> action, string? message = null, BaseLog? logging = null, bool failHard = false, AssertionOptions? options = null)
     {
-        ArgumentNullException.ThrowIfNull(action);
+        Guard.ThrowIfNull(action);
         Exception? thrown = null;
         try
         {
@@ -360,10 +365,10 @@ public static class Assertions
     /// <param name="cancellationToken">Cancels waiting.</param>
     public static async Task EventuallyAsync(Func<Task<bool>> condition, TimeSpan timeout, string? message = null, TimeSpan? pollInterval = null, BaseLog? logging = null, bool failHard = false, AssertionOptions? options = null, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(condition);
-        ArgumentOutOfRangeException.ThrowIfLessThan(timeout, TimeSpan.Zero);
+        Guard.ThrowIfNull(condition);
+        Guard.ThrowIfLessThan(timeout, TimeSpan.Zero);
         var interval = pollInterval ?? TimeSpan.FromMilliseconds(250);
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero);
+        Guard.ThrowIfLessThanOrEqual(interval, TimeSpan.Zero);
 
         var stopwatch = Stopwatch.StartNew();
         var attempts = 0;
@@ -417,7 +422,7 @@ public static class Assertions
     /// <param name="cancellationToken">Cancels waiting.</param>
     public static Task EventuallyAsync(Func<bool> condition, TimeSpan timeout, string? message = null, TimeSpan? pollInterval = null, BaseLog? logging = null, bool failHard = false, AssertionOptions? options = null, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(condition);
+        Guard.ThrowIfNull(condition);
         return EventuallyAsync(() => Task.FromResult(condition()), timeout, message, pollInterval, logging, failHard, options, cancellationToken);
     }
 
@@ -431,7 +436,7 @@ public static class Assertions
     /// <exception cref="SoftlyException">Thrown after the block when one or more failures were recorded inside it.</exception>
     public static void Soft(Action block, string? name = null, BaseLog? logging = null)
     {
-        ArgumentNullException.ThrowIfNull(block);
+        Guard.ThrowIfNull(block);
         var log = logging ?? TestLogs.Log;
         var start = log.Count;
         try
@@ -452,7 +457,7 @@ public static class Assertions
     /// <exception cref="SoftlyException">Thrown after the block when one or more failures were recorded inside it.</exception>
     public static async Task SoftAsync(Func<Task> block, string? name = null, BaseLog? logging = null)
     {
-        ArgumentNullException.ThrowIfNull(block);
+        Guard.ThrowIfNull(block);
         var log = logging ?? TestLogs.Log;
         var start = log.Count;
         try

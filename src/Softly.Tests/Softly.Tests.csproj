@@ -13,8 +13,13 @@
     <ThresholdStat>total</ThresholdStat>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(SoftlyForceNetStandard)' == 'true'">
+    <DefineConstants>$(DefineConstants);SOFTLY_NETSTANDARD</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
-    <ProjectReference Include="..\Softly\Softly.csproj" />
+    <ProjectReference Include="..\Softly\Softly.csproj" Condition="'$(SoftlyForceNetStandard)' != 'true'" />
+    <ProjectReference Include="..\Softly\Softly.csproj" SetTargetFramework="TargetFramework=netstandard2.1" Condition="'$(SoftlyForceNetStandard)' == 'true'" />
     <ProjectReference Include="..\Softly.MSTest\Softly.MSTest.csproj" />
 	<PackageReference Include="Microsoft.NET.Test.Sdk" />
 	<PackageReference Include="MSTest.TestAdapter" />

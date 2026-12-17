@@ -20,7 +20,14 @@ public abstract class SoftlyXUnitTest : IDisposable, IAsyncDisposable
     /// <param name="assertionOptions">Optional pass-output defaults for this test.</param>
     protected SoftlyXUnitTest(ITestOutputHelper output, AssertionOptions? assertionOptions = null)
     {
+#if NET6_0_OR_GREATER
         ArgumentNullException.ThrowIfNull(output);
+#else
+        if (output is null)
+        {
+            throw new ArgumentNullException(nameof(output));
+        }
+#endif
         _output = output;
         _scope = TestLogs.BeginScope(new OutputWriter(output), assertionOptions);
     }
@@ -44,7 +51,7 @@ public abstract class SoftlyXUnitTest : IDisposable, IAsyncDisposable
         GC.SuppressFinalize(this);
         if (_disposed)
         {
-            return ValueTask.CompletedTask;
+            return default;
         }
 
         var disposal = CompleteDisposalAsync();
@@ -53,7 +60,7 @@ public abstract class SoftlyXUnitTest : IDisposable, IAsyncDisposable
     }
 
     /// <summary>Override to perform asynchronous cleanup before Softly checks for failures.</summary>
-    protected virtual ValueTask OnDisposeAsync() => ValueTask.CompletedTask;
+    protected virtual ValueTask OnDisposeAsync() => default;
 
     private async ValueTask CompleteDisposalAsync()
     {

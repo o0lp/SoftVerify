@@ -61,7 +61,7 @@ public class AssertionsIntegers(int actual, BaseLog logging, bool failHard = fal
     /// <inheritdoc/>
     public void IsCloseTo(int expected, int tolerance, string? message = null)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(tolerance);
+        Guard.ThrowIfNegative(tolerance);
 
         RecordComparison(Math.Abs((long)Actual - expected) <= tolerance, expected, message, $"within tolerance {tolerance} of");
     }

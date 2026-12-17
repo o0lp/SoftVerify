@@ -44,7 +44,7 @@ public class AssertionsCollections(List<List<string>> actual, BaseLog logging, b
             .AppendLine(CultureInfo.InvariantCulture, $"Actual: {Actual.GetJsonFromObject(formatting: Formatting.None)}");
 
         var matches = Actual.Count == Expected.Count &&
-                      Actual.Zip(Expected).All(pair => pair.First.SequenceEqual(pair.Second, StringComparer.Ordinal));
+                      Actual.Zip(Expected, (actual, expected) => actual.SequenceEqual(expected, StringComparer.Ordinal)).All(equal => equal);
 
         if (matches)
         {

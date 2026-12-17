@@ -15,7 +15,7 @@ public sealed class AssertionsUris(Uri? actual, BaseLog logging, bool failHard =
     /// <inheritdoc/>
     public void Equals(Uri expected, string? message = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         Record(actual is not null && actual.Equals(expected), message, $"Expected '{expected}', actual '{Text}'.", "Equals", expected.OriginalString);
     }
 
@@ -34,7 +34,7 @@ public sealed class AssertionsUris(Uri? actual, BaseLog logging, bool failHard =
     /// <inheritdoc/>
     public void HasQueryParameter(string name, string? expectedValue = null, string? message = null)
     {
-        ArgumentException.ThrowIfNullOrEmpty(name);
+        Guard.ThrowIfNullOrEmpty(name);
         var found = false;
         if (IsAbsolute)
         {

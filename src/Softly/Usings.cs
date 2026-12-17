@@ -12,3 +12,7 @@ global using System.Numerics;
 global using System.Text.RegularExpressions;
 global using System.Runtime.CompilerServices;
 global using System.Diagnostics;
+global using System.Diagnostics.CodeAnalysis;
+#if NETSTANDARD2_1
+global using Softly.Polyfills;
+#endif

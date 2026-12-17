@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.1;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <AssemblyName>Softly.MSTest</AssemblyName>
     <PackageId>Softly.MSTest</PackageId>
     <Description>MSTest adapter for Softly: per-test soft assertion logging, log file attachment, and a single failure at test cleanup.</Description>
@@ -11,7 +11,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Softly\Softly.csproj" />
+    <ProjectReference Include="..\Softly\Softly.csproj" Condition="'$(SoftlyForceNetStandard)' != 'true'" />
+    <ProjectReference Include="..\Softly\Softly.csproj" SetTargetFramework="TargetFramework=netstandard2.1" Condition="'$(SoftlyForceNetStandard)' == 'true'" />
     <PackageReference Include="MSTest.TestFramework" />
   </ItemGroup>
 

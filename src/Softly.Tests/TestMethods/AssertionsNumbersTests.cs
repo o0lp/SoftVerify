@@ -57,7 +57,22 @@ public sealed class AssertionsNumbersTests
         5.5m.IsLessThanOrEqualTo(5.5m, "decimal inclusive less than");
         5.5m.IsInRange(5m, 6m, "decimal range");
         1.0f.IsCloseTo(1.05f, 0.1f, "float tolerance");
+#if !SOFTLY_NETSTANDARD
         ((Half)1.0).IsCloseTo((Half)1.05, (Half)0.1, "half tolerance");
+#endif
+    }
+
+    [TestMethod]
+    public void FloatToleranceUsesFloatArithmeticAtBoundary()
+    {
+        1f.IsCloseTo(0.1f, 0.9f, "rounded float difference");
+        float.PositiveInfinity.IsCloseTo(float.PositiveInfinity, 0f, "same infinity");
+        using var failures = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        1f.IsCloseTo(0.1f, 0.89f, "outside float tolerance");
+        float.NaN.IsCloseTo(0f, 1f, "NaN is not close");
+        float.PositiveInfinity.IsCloseTo(float.NegativeInfinity, float.PositiveInfinity, "opposite infinities are not close");
+        Assert.AreEqual(3, failures.Log.AssertionFailCount);
+        Assert.ThrowsExactly<SoftlyException>(failures.Log.ThrowIfFailed);
     }
 
     [TestMethod]

@@ -38,7 +38,7 @@ public sealed class AssertionsHttpResponses(HttpResponseMessage? actual, BaseLog
     /// <inheritdoc/>
     public async Task ContentContainsAsync(string expected, string? message = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         var body = actual?.Content is null ? null : await actual.Content.ReadAsStringAsync().ConfigureAwait(false);
         Record(body is not null && body.Contains(expected, StringComparison.Ordinal), message, $"Expected the response body to contain '{expected}'.",
             "ContentContains", $"body contains '{expected}'", body ?? "<no content>");

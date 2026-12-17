@@ -26,7 +26,7 @@ public sealed class AssertionsDictionaries<TKey, TValue>(IEnumerable<KeyValuePai
     /// <inheritdoc/>
     public void HasCount(int expectedCount, string? message = null)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(expectedCount);
+        Guard.ThrowIfNegative(expectedCount);
         Record(_actual?.Length == expectedCount, message, $"Expected {expectedCount} entries, but was {_actual?.Length.ToString(CultureInfo.InvariantCulture) ?? "null"}.",
             "HasCount", expectedCount.ToString(CultureInfo.InvariantCulture));
     }
@@ -61,7 +61,7 @@ public sealed class AssertionsDictionaries<TKey, TValue>(IEnumerable<KeyValuePai
     /// <inheritdoc/>
     public void ContainsAll(IEnumerable<KeyValuePair<TKey, TValue>> expected, string? message = null, IEqualityComparer<TValue>? comparer = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         var valueComparer = comparer ?? EqualityComparer<TValue>.Default;
         var missing = expected
             .Where(pair =>

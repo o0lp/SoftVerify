@@ -4,6 +4,29 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-17
+
+### Fixed
+
+- Format generic equality operands once and keep diagnostic formatting failures from interrupting soft assertions.
+
+## [0.3.1] - 2026-12-17
+
+### Fixed
+
+- Preserve structural enum comparisons, numeric BigInteger diagnostics, soft handling of cyclic values, and consistent float tolerance across targets.
+
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- `Softly` and `Softly.NUnit` now target .NET Standard 2.1 (Unity, NUnit 3.x). The numeric assertions use `IComparable<T>`/`IConvertible` there instead of `INumber<T>`, so `BigInteger` and `Half` are not supported on that target.
+- `IsEqualTo`/`IsNotEqualTo` now accept any type (bool, enums, structs, records), not only numbers.
+
+### Changed
+
+- Generic equality failures and structural (`IsEquivalentTo`) failures show enum names instead of numbers.
+
 ## [0.2.1]
 
 ### Fixed

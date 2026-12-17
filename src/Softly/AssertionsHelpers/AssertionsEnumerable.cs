@@ -27,7 +27,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     /// <inheritdoc/>
     public void HasCount(int expectedCount, string? message = null)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(expectedCount);
+        Guard.ThrowIfNegative(expectedCount);
         var actualItems = _actual?.ToArray();
         Record(actualItems is not null && actualItems.Length == expectedCount, message,
             $"Expected sequence count {expectedCount}, but was {(actualItems is null ? "null" : actualItems.Length)}.",
@@ -53,7 +53,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     /// <inheritdoc/>
     public void Equals(IEnumerable<T> expected, string? message = null, bool ignoreOrder = false, IEqualityComparer<T>? comparer = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         var actualItems = _actual?.ToArray();
         var expectedItems = expected.ToArray();
         var equalityComparer = comparer ?? EqualityComparer<T>.Default;
@@ -72,7 +72,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     /// <inheritdoc/>
     public void AllSatisfy(Func<T, bool> predicate, string? message = null)
     {
-        ArgumentNullException.ThrowIfNull(predicate);
+        Guard.ThrowIfNull(predicate);
         var items = _actual?.ToArray();
         Record(items is not null && items.All(predicate), message, "Not every sequence element satisfied the predicate.",
             FormatDetails("AllSatisfy", "every element satisfies the predicate", FormatSequence(items)));
@@ -81,7 +81,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     /// <inheritdoc/>
     public void AnySatisfy(Func<T, bool> predicate, string? message = null)
     {
-        ArgumentNullException.ThrowIfNull(predicate);
+        Guard.ThrowIfNull(predicate);
         var items = _actual?.ToArray();
         Record(items is not null && items.Any(predicate), message, "No sequence element satisfied the predicate.",
             FormatDetails("AnySatisfy", "at least one element satisfies the predicate", FormatSequence(items)));
@@ -94,7 +94,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     /// <inheritdoc/>
     public void ContainsAll(IEnumerable<T> expected, string? message = null, IEqualityComparer<T>? comparer = null)
     {
-        ArgumentNullException.ThrowIfNull(expected);
+        Guard.ThrowIfNull(expected);
         var equalityComparer = comparer ?? EqualityComparer<T>.Default;
         var actualItems = _actual?.ToArray();
         var expectedItems = expected.ToArray();
@@ -124,7 +124,7 @@ public sealed class AssertionsEnumerable<T>(IEnumerable<T>? actual, BaseLog logg
     /// <inheritdoc/>
     public void NoneSatisfy(Func<T, bool> predicate, string? message = null)
     {
-        ArgumentNullException.ThrowIfNull(predicate);
+        Guard.ThrowIfNull(predicate);
         var items = _actual?.ToArray();
         Record(items is not null && !items.Any(predicate), message, "At least one sequence element satisfied the predicate.",
             FormatDetails("NoneSatisfy", "no element satisfies the predicate", FormatSequence(items)));

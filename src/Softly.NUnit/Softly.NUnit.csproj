@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.1;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <AssemblyName>Softly.NUnit</AssemblyName>
     <PackageId>Softly.NUnit</PackageId>
     <Description>NUnit adapter for Softly: per-test soft assertion logging, log file attachment, and a single failure at test teardown.</Description>
@@ -12,7 +12,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Softly\Softly.csproj" />
-    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit" Condition="'$(TargetFramework)' != 'netstandard2.1' and '$(SoftlyForceNetStandard)' != 'true'" />
+    <PackageReference Include="NUnit" VersionOverride="3.14.0" Condition="'$(TargetFramework)' == 'netstandard2.1' or '$(SoftlyForceNetStandard)' == 'true'" />
   </ItemGroup>
 
 </Project>

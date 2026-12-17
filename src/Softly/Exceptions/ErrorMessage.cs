@@ -21,7 +21,7 @@ public class ErrorMessage
     /// <param name="e">The exception to extract failure reason and stack trace from.</param>
     public ErrorMessage(Exception e)
     {
-        ArgumentNullException.ThrowIfNull(e);
+        Guard.ThrowIfNull(e);
         FailureReason = new StringBuilder()
             .AppendLine()
             .Append(e.Message)

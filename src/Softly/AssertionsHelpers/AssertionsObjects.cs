@@ -36,21 +36,25 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         string details;
         try
         {
-            var expectedToken = JsonNode.Parse(SoftlyJson.Serialize(expected, nullValueHandling, formatting));
-            var actualToken = JsonNode.Parse(SoftlyJson.Serialize(Actual, nullValueHandling, formatting));
+            var expectedToken = JsonNode.Parse(SoftlyJson.Serialize(expected, nullValueHandling, formatting, enumNames: false));
+            var actualToken = JsonNode.Parse(SoftlyJson.Serialize(Actual, nullValueHandling, formatting, enumNames: false));
+            var expectedDisplay = JsonNode.Parse(SoftlyJson.Serialize(expected, nullValueHandling, formatting));
+            var actualDisplay = JsonNode.Parse(SoftlyJson.Serialize(Actual, nullValueHandling, formatting));
             if (ignored is { Count: > 0 })
             {
                 expectedToken = RemoveMembers(expectedToken, ignored);
                 actualToken = RemoveMembers(actualToken, ignored);
+                expectedDisplay = RemoveMembers(expectedDisplay, ignored);
+                actualDisplay = RemoveMembers(actualDisplay, ignored);
             }
 
             var jsonOptions = SoftlyJson.CreateOptions(nullValueHandling, formatting);
-            var expectedJson = expectedToken?.ToJsonString(jsonOptions) ?? "null";
-            var actualJson = actualToken?.ToJsonString(jsonOptions) ?? "null";
+            var expectedJson = expectedDisplay?.ToJsonString(jsonOptions) ?? "null";
+            var actualJson = actualDisplay?.ToJsonString(jsonOptions) ?? "null";
             matches = JsonNode.DeepEquals(expectedToken, actualToken);
             var description = new StringBuilder()
                 .AppendLine(CultureInfo.InvariantCulture, $"Assertion: {assertion}")
-                .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.Order(StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
+                .AppendLine(ignored is { Count: > 0 } ? $"Ignored members: {string.Join(", ", ignored.OrderBy(name => name, StringComparer.OrdinalIgnoreCase))}" : "Ignored members: none")
                 .AppendLine("Expected:")
                 .AppendLine(expectedJson)
                 .AppendLine("Actual:")
@@ -59,7 +63,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             if (!matches)
             {
                 var differences = new List<string>();
-                AddDifferences(expectedToken, actualToken, "$", differences);
+                AddDifferences(expectedToken, actualToken, expectedDisplay, actualDisplay, "$", differences);
                 description.AppendLine("Differences:");
                 foreach (var difference in differences)
                 {
@@ -173,7 +177,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
         return node;
     }
 
-    private static void AddDifferences(JsonNode? expected, JsonNode? actual, string path, ICollection<string> differences)
+    private static void AddDifferences(JsonNode? expected, JsonNode? actual, JsonNode? expectedDisplay, JsonNode? actualDisplay, string path, ICollection<string> differences)
     {
         if (JsonNode.DeepEquals(expected, actual))
         {
@@ -190,7 +194,7 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             {
                 var expectedValue = expectedObject[propertyName];
                 var actualValue = actualObject[propertyName];
-                AddDifferences(expectedValue, actualValue, $"{path}.{propertyName}", differences);
+                AddDifferences(expectedValue, actualValue, (expectedDisplay as JsonObject)?[propertyName], (actualDisplay as JsonObject)?[propertyName], $"{path}.{propertyName}", differences);
             }
 
             return;
@@ -202,13 +206,21 @@ public class AssertionsObjects(object? actual, BaseLog logging, bool failHard = 
             {
                 var expectedValue = index < expectedArray.Count ? expectedArray[index] : null;
                 var actualValue = index < actualArray.Count ? actualArray[index] : null;
-                AddDifferences(expectedValue, actualValue, $"{path}[{index}]", differences);
+                var expectedDisplayValue = expectedDisplay is JsonArray expectedDisplayArray && index < expectedDisplayArray.Count ? expectedDisplayArray[index] : null;
+                var actualDisplayValue = actualDisplay is JsonArray actualDisplayArray && index < actualDisplayArray.Count ? actualDisplayArray[index] : null;
+                AddDifferences(expectedValue, actualValue, expectedDisplayValue, actualDisplayValue, $"{path}[{index}]", differences);
             }
 
             return;
         }
 
-        differences.Add($"{path}: expected {FormatToken(expected)}, actual {FormatToken(actual)}");
+        if (JsonNode.DeepEquals(expectedDisplay, actualDisplay))
+        {
+            expectedDisplay = expected;
+            actualDisplay = actual;
+        }
+
+        differences.Add($"{path}: expected {FormatToken(expectedDisplay)}, actual {FormatToken(actualDisplay)}");
     }
 
     private static string FormatToken(JsonNode? token) => token?.ToJsonString() ?? "null";

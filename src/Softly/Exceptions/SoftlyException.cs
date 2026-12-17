@@ -12,7 +12,7 @@ public sealed class SoftlyException : Exception
     public SoftlyException(IReadOnlyCollection<BaseConsoleLog> failures)
         : base(CreateMessage(failures))
     {
-        ArgumentNullException.ThrowIfNull(failures);
+        Guard.ThrowIfNull(failures);
         Failures = failures.ToArray();
     }
 
@@ -23,7 +23,7 @@ public sealed class SoftlyException : Exception
 
     private static string CreateMessage(IReadOnlyCollection<BaseConsoleLog> failures)
     {
-        ArgumentNullException.ThrowIfNull(failures);
+        Guard.ThrowIfNull(failures);
 
         var message = new StringBuilder()
             .AppendLine(CultureInfo.InvariantCulture, $"{failures.Count} soft assertion(s) failed.");
