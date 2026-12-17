@@ -31,7 +31,16 @@ internal static class NumberOperations
 
     public static bool IsWithinTolerance<T>(T actual, T expected, T tolerance) where T : struct, IComparable<T>, IConvertible
     {
-        if (actual is double or float)
+        if (actual is float actualFloat)
+        {
+            var expectedFloat = (float)(object)expected;
+            var toleranceFloat = (float)(object)tolerance;
+            return actualFloat == expectedFloat
+                || (!float.IsNaN(actualFloat) && !float.IsInfinity(actualFloat) && !float.IsNaN(expectedFloat) && !float.IsInfinity(expectedFloat)
+                    && MathF.Abs(actualFloat - expectedFloat) <= toleranceFloat);
+        }
+
+        if (actual is double)
         {
             var actualValue = actual.ToDouble(CultureInfo.InvariantCulture);
             var expectedValue = expected.ToDouble(CultureInfo.InvariantCulture);

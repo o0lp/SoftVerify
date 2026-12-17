@@ -4,6 +4,12 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-17
+
+### Fixed
+
+- Preserve structural enum comparisons, numeric BigInteger diagnostics, soft handling of cyclic values, and consistent float tolerance across targets.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

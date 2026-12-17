@@ -24,6 +24,7 @@ internal sealed class AssertionsEquality<T>(T actual, BaseLog logging, Assertion
     {
         null => "<null>",
         string text => text,
+        BigInteger number => number.ToString(CultureInfo.InvariantCulture),
         Enum or IConvertible or Guid or TimeSpan or DateTimeOffset => Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty,
         _ => FormatComplex(value)
     };
@@ -34,7 +35,7 @@ internal sealed class AssertionsEquality<T>(T actual, BaseLog logging, Assertion
         {
             var json = SoftlyJson.Serialize(value, NullValueHandling.Include, Formatting.None);
             return json.Length > 2 ? json : value?.ToString() ?? string.Empty;
-        } catch (NotSupportedException)
+        } catch (Exception exception) when (exception is NotSupportedException or JsonException)
         {
             return value?.ToString() ?? string.Empty;
         }

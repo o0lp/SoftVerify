@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace Softly.Tests.TestMethods;
 
 [TestClass]
@@ -5,6 +7,12 @@ namespace Softly.Tests.TestMethods;
 public sealed class GenericEqualityTests
 {
     private readonly record struct Point(int X, int Y);
+
+    private sealed class CircularValue
+    {
+        public CircularValue? Next { get; set; }
+        public override string ToString() => "circular";
+    }
 
     public TestContext TestContext { get; set; } = null!;
 
@@ -67,5 +75,45 @@ public sealed class GenericEqualityTests
         var exception = Assert.ThrowsExactly<SoftlyException>(scope.Log.ThrowIfFailed);
         StringAssert.Contains(exception.Message, "$.Score: expected \"Tuesday\", actual \"Monday\"");
         StringAssert.Contains(exception.Message, "$.Tick: expected 2, actual 1");
+    }
+
+    [TestMethod]
+    public void StructuralComparisonUsesNumericEnumValues()
+    {
+        new { Score = DayOfWeek.Monday }.IsEquivalentTo(new { Score = 1 }, "enum and underlying value");
+        var log = new BaseLog();
+        Assertions.Verify((object)new { Score = DayOfWeek.Monday }, log).IsEquivalentTo(new { Score = "Monday" }, "ignored enum", ignoreMembers: ["Score"]);
+        log.ThrowIfFailed();
+
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        new { Score = DayOfWeek.Monday, Tick = 1 }.IsEquivalentTo(new { Score = "Monday", Tick = 2 }, "different types");
+        var exception = Assert.ThrowsExactly<SoftlyException>(scope.Log.ThrowIfFailed);
+        StringAssert.Contains(exception.Message, "$.Score: expected \"Monday\", actual 1");
+        StringAssert.Contains(exception.Message, "$.Tick: expected 2, actual 1");
+    }
+
+    [TestMethod]
+    public void BigIntegerFailuresShowNumericValues()
+    {
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        new BigInteger(2).IsEqualTo(new BigInteger(4), "big integers");
+        var exception = Assert.ThrowsExactly<SoftlyException>(scope.Log.ThrowIfFailed);
+        StringAssert.Contains(exception.Message, "Expected: 4");
+        StringAssert.Contains(exception.Message, "Actual: 2");
+    }
+
+    [TestMethod]
+    public void CircularValuesDoNotInterruptSoftEqualityAssertions()
+    {
+        var value = new CircularValue();
+        value.Next = value;
+        using var scope = TestLogs.BeginScope(new TestContextLogWriter(TestContext));
+        value.IsEqualTo(value, "same circular object");
+        value.IsEqualTo(new CircularValue(), "different circular object");
+        1.IsEqualTo(2, "subsequent assertion");
+        Assert.AreEqual(2, scope.Log.AssertionFailCount);
+        var exception = Assert.ThrowsExactly<SoftlyException>(scope.Log.ThrowIfFailed);
+        StringAssert.Contains(exception.Message, "Actual: circular");
+        StringAssert.Contains(exception.Message, "subsequent assertion");
     }
 }
