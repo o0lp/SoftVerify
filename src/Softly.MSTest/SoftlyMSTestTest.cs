@@ -22,7 +22,14 @@ public abstract class SoftlyMSTestTest
     [TestInitialize]
     public void InitializeSoftly()
     {
+#if NET6_0_OR_GREATER
         ArgumentNullException.ThrowIfNull(TestContext);
+#else
+        if (TestContext is null)
+        {
+            throw new ArgumentNullException(nameof(TestContext));
+        }
+#endif
 
         if (_initialized)
         {

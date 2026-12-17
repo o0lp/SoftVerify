@@ -11,7 +11,14 @@ public static class BaseLogMSTestExtensions
     /// <param name="log">The log containing assertion results.</param>
     public static void AssertAll(this BaseLog log)
     {
+#if NET6_0_OR_GREATER
         ArgumentNullException.ThrowIfNull(log);
+#else
+        if (log is null)
+        {
+            throw new ArgumentNullException(nameof(log));
+        }
+#endif
 
         try
         {

@@ -20,7 +20,14 @@ public abstract class SoftlyXUnitTest : IDisposable
     /// <param name="assertionOptions">Optional pass-output defaults for this test.</param>
     protected SoftlyXUnitTest(ITestOutputHelper output, AssertionOptions? assertionOptions = null)
     {
+#if NET6_0_OR_GREATER
         ArgumentNullException.ThrowIfNull(output);
+#else
+        if (output is null)
+        {
+            throw new ArgumentNullException(nameof(output));
+        }
+#endif
         _output = output;
         _scope = TestLogs.BeginScope(new OutputWriter(output), assertionOptions);
     }
