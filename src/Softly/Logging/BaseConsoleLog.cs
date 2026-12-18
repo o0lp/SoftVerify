@@ -137,7 +137,7 @@ public class BaseConsoleLog
             var firstLine = reader.ReadLine();
             if (firstLine?.StartsWith("Assertion: ", StringComparison.Ordinal) == true)
             {
-                output.Append(": ").AppendLine(firstLine["Assertion: ".Length..]);
+                output.Append(": ").AppendLine(firstLine.Substring("Assertion: ".Length));
                 if (includeDetails)
                 {
                     while (reader.ReadLine() is { } line)
@@ -180,7 +180,7 @@ public class BaseConsoleLog
             var firstLine = reader.ReadLine();
             if (firstLine?.StartsWith("Assertion: ", StringComparison.Ordinal) == true)
             {
-                output.Append(": ").AppendLine(firstLine["Assertion: ".Length..]);
+                output.Append(": ").AppendLine(firstLine.Substring("Assertion: ".Length));
                 while (reader.ReadLine() is { } line)
                 {
                     output.AppendLine(line);

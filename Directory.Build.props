@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>0.3.2</Version>
+    <Version>0.4.0</Version>
     <Authors>o0lp</Authors>
     <Copyright>Copyright (c) o0lp</Copyright>
     <PackageReleaseNotes>https://github.com/o0lp/Softly/blob/main/changelog.md</PackageReleaseNotes>

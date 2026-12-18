@@ -5,6 +5,7 @@ namespace Softly.Logging;
 /// </summary>
 public class BaseLog
 {
+    private static readonly char[] NewLineSeparator = ['\n'];
     private readonly object _logEntriesLock = new();
     private readonly List<BaseConsoleLog> _logEntries;
     private readonly object _assertionNumberLock = new();
@@ -560,13 +561,13 @@ public class BaseLog
     {
         if (!string.IsNullOrWhiteSpace(message))
         {
-            return message;
+            return message!;
         }
 
         const string prefix = "Assertion:";
-        var firstLine = assertionDetails?.TrimStart().Split('\n', 2)[0].Trim();
+        var firstLine = assertionDetails?.TrimStart().Split(NewLineSeparator, 2)[0].Trim();
         return firstLine is not null && firstLine.StartsWith(prefix, StringComparison.Ordinal)
-            ? firstLine[prefix.Length..].Trim()
+            ? firstLine.Substring(prefix.Length).Trim()
             : "Assertion";
     }
 }
