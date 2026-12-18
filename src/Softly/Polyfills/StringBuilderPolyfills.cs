@@ -1,4 +1,4 @@
-#if NETSTANDARD2_1
+#if NETSTANDARD2_0 || NETSTANDARD2_1
 namespace Softly.Polyfills;
 
 internal static class StringBuilderPolyfills

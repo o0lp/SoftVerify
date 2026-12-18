@@ -25,6 +25,13 @@ public static class StringExtensions
         /// <returns>A <see cref="Boolean"/> value. (<see langword="true"/> or <see langword="false"/>) value.</returns>
         public bool HasValue(
             string value,
-            StringComparison comparison = StringComparison.OrdinalIgnoreCase) => !s.IsNullOrEmpty() && s.Contains(value, comparison);
+            StringComparison comparison = StringComparison.OrdinalIgnoreCase)
+        {
+#if NETSTANDARD2_0
+            return !s.IsNullOrEmpty() && s.IndexOf(value, comparison) >= 0;
+#else
+            return !s.IsNullOrEmpty() && s.Contains(value, comparison);
+#endif
+        }
     }
 }

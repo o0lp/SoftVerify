@@ -73,7 +73,7 @@ public sealed class TextLogFormatter : ILogFormatter
         var text = new StringBuilder().Append("[ERROR] ").Append(entry.Message.Trim());
         if (!string.IsNullOrWhiteSpace(entry.Error?.StackTrace))
         {
-            text.AppendLine().Append("Stack Trace: ").Append(entry.Error.StackTrace.Trim());
+            text.AppendLine().Append("Stack Trace: ").Append(entry.Error!.StackTrace!.Trim());
         }
 
         return text.ToString();

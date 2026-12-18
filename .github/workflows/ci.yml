@@ -45,9 +45,9 @@ jobs:
       - run: dotnet build Softly.slnx -c Release --no-restore
       - name: Test (enforces the 91% line-coverage threshold)
         run: dotnet test Softly.slnx -c Release --no-build --logger trx --results-directory TestResults
-      - name: Test the netstandard2.1 build of Softly (runs on net8.0)
+      - name: Test the netstandard2.0 build of Softly (runs on net8.0)
         run: dotnet test src/Softly.Tests -c Release -f net8.0 -p:SoftlyForceNetStandard=true -p:CollectCoverage=false
-      - name: Test Softly.NUnit (netstandard2.1 build) against NUnit 3.x, as used by Unity
+      - name: Test Softly.NUnit (netstandard2.0 build) against NUnit 3.x
         run: dotnet test src/Softly.NUnit.Tests -c Release -f net8.0 -p:SoftlyForceNetStandard=true
       - uses: actions/upload-artifact@v7
         if: always()

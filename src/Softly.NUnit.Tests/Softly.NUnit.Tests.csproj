@@ -14,8 +14,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Softly\Softly.csproj" Condition="'$(SoftlyForceNetStandard)' != 'true'" />
     <ProjectReference Include="..\Softly.NUnit\Softly.NUnit.csproj" Condition="'$(SoftlyForceNetStandard)' != 'true'" />
-    <ProjectReference Include="..\Softly\Softly.csproj" SetTargetFramework="TargetFramework=netstandard2.1" Condition="'$(SoftlyForceNetStandard)' == 'true'" />
-    <ProjectReference Include="..\Softly.NUnit\Softly.NUnit.csproj" SetTargetFramework="TargetFramework=netstandard2.1" Condition="'$(SoftlyForceNetStandard)' == 'true'" />
+    <ProjectReference Include="..\Softly\Softly.csproj" SetTargetFramework="TargetFramework=netstandard2.0" Condition="'$(SoftlyForceNetStandard)' == 'true'" />
+    <ProjectReference Include="..\Softly.NUnit\Softly.NUnit.csproj" SetTargetFramework="TargetFramework=netstandard2.0" Condition="'$(SoftlyForceNetStandard)' == 'true'" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NUnit" Condition="'$(SoftlyForceNetStandard)' != 'true'" />
     <PackageReference Include="NUnit" VersionOverride="3.14.0" Condition="'$(SoftlyForceNetStandard)' == 'true'" />

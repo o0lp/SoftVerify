@@ -37,7 +37,7 @@ internal static class NumberOperations
             var toleranceFloat = (float)(object)tolerance;
             return actualFloat == expectedFloat
                 || (!float.IsNaN(actualFloat) && !float.IsInfinity(actualFloat) && !float.IsNaN(expectedFloat) && !float.IsInfinity(expectedFloat)
-                    && MathF.Abs(actualFloat - expectedFloat) <= toleranceFloat);
+                    && Math.Abs(actualFloat - expectedFloat) <= toleranceFloat);
         }
 
         if (actual is double)

@@ -40,8 +40,13 @@ public sealed class AssertionsHttpResponses(HttpResponseMessage? actual, BaseLog
     {
         Guard.ThrowIfNull(expected);
         var body = actual?.Content is null ? null : await actual.Content.ReadAsStringAsync().ConfigureAwait(false);
+#if NETSTANDARD2_0
+        Record(body is not null && body.IndexOf(expected, StringComparison.Ordinal) >= 0, message, $"Expected the response body to contain '{expected}'.",
+            "ContentContains", $"body contains '{expected}'", body ?? "<no content>");
+#else
         Record(body is not null && body.Contains(expected, StringComparison.Ordinal), message, $"Expected the response body to contain '{expected}'.",
             "ContentContains", $"body contains '{expected}'", body ?? "<no content>");
+#endif
     }
 
     private string StatusText => actual is null ? "<null response>" : $"{(int)actual.StatusCode} ({actual.StatusCode})";

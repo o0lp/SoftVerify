@@ -3,6 +3,9 @@ namespace Softly.AssertionsHelpers;
 /// <summary>Implements soft assertions for <see cref="Uri"/> values.</summary>
 public sealed class AssertionsUris(Uri? actual, BaseLog logging, bool failHard = false, AssertionOptions? assertionOptions = null) : IAssertionsUris
 {
+    private static readonly char[] QuerySeparator = ['&'];
+    private static readonly char[] ValueSeparator = ['='];
+
     /// <summary>Gets the log used to record assertion results.</summary>
     public BaseLog Logging { get; } = logging;
 
@@ -38,9 +41,9 @@ public sealed class AssertionsUris(Uri? actual, BaseLog logging, bool failHard =
         var found = false;
         if (IsAbsolute)
         {
-            foreach (var pair in actual!.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
+            foreach (var pair in actual!.Query.TrimStart('?').Split(QuerySeparator, StringSplitOptions.RemoveEmptyEntries))
             {
-                var parts = pair.Split('=', 2);
+                var parts = pair.Split(ValueSeparator, 2);
                 if (string.Equals(Uri.UnescapeDataString(parts[0]), name, StringComparison.Ordinal) &&
                     (expectedValue is null || (parts.Length == 2 && string.Equals(Uri.UnescapeDataString(parts[1]), expectedValue, StringComparison.Ordinal))))
                 {

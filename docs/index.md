@@ -12,7 +12,7 @@ This guide expands on the [README quick start](../README.md) with practical guid
 
 ## Supported platforms
 
-The packages target .NET 8, 9, 10, and 11. The core `Softly` package does not depend on a test framework; install one adapter package alongside it when using an adapter. See [Framework adapters](framework-adapters.md) for the package matrix.
+The packages target .NET Standard 2.0, .NET Standard 2.1, and .NET 8, 9, 10, and 11. This supports .NET Framework 4.6.1 and later, plus compatible Mono and Unity hosts. The core `Softly` package does not depend on a test framework; install one adapter package alongside it when using an adapter. See [Framework adapters](framework-adapters.md) for the package matrix.
 
 Public members have XML documentation enabled in the package projects. IDEs show these comments through IntelliSense; the [API reference map](api-reference.md) groups the public surface by task and links to the declarations in the repository.
 

@@ -46,7 +46,7 @@ public static class SoftlyLogFiles
     {
         if (!string.IsNullOrWhiteSpace(Directory))
         {
-            return Directory;
+            return Directory!;
         }
 
         var configured = Environment.GetEnvironmentVariable(DirectoryVariable);
@@ -92,7 +92,15 @@ public static class SoftlyLogFiles
         {
             try
             {
+#if NETSTANDARD2_0
+                using (var stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.Read, 4096, useAsync: true))
+                {
+                    var bytes = Encoding.UTF8.GetBytes(content);
+                    await stream.WriteAsync(bytes, 0, bytes.Length).ConfigureAwait(false);
+                }
+#else
                 await File.WriteAllTextAsync(path, content).ConfigureAwait(false);
+#endif
                 return path;
             } catch (IOException) when (attempt < 3)
             {
@@ -109,7 +117,7 @@ public static class SoftlyLogFiles
         var directory = ResolveDirectory();
         System.IO.Directory.CreateDirectory(directory);
 
-        var unique = $"{DateTime.UtcNow:yyyyMMddHHmmssffffff}_{Guid.NewGuid().ToString("N")[..8]}";
+        var unique = $"{DateTime.UtcNow:yyyyMMddHHmmssffffff}_{Guid.NewGuid().ToString("N").Substring(0, 8)}";
         var prefix = SanitizeFileName(testName);
         var fileName = prefix.Length == 0
             ? $"Output{unique}{formatter.FileExtension}"
@@ -129,7 +137,7 @@ public static class SoftlyLogFiles
 
         // Windows-reserved characters are always replaced so file names match on every OS.
         var invalid = Path.GetInvalidFileNameChars();
-        var cleaned = new string([.. name.Trim().Select(character => invalid.Contains(character) || ReservedCharacters.Contains(character) || char.IsWhiteSpace(character) ? '_' : character)]);
-        return cleaned.Length > MaxFileNamePrefixLength ? cleaned[..MaxFileNamePrefixLength] : cleaned;
+        var cleaned = new string(name!.Trim().Select(character => invalid.Contains(character) || ReservedCharacters.Contains(character) || char.IsWhiteSpace(character) ? '_' : character).ToArray());
+        return cleaned.Length > MaxFileNamePrefixLength ? cleaned.Substring(0, MaxFileNamePrefixLength) : cleaned;
     }
 }

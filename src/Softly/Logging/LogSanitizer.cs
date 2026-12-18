@@ -35,7 +35,7 @@ internal static class LogSanitizer
         {
             try
             {
-                text = options.Redact(text);
+                text = options.Redact(text!);
                 if (text is null)
                 {
                     warning?.Invoke("Custom log redaction returned null; affected text was masked.");
@@ -48,9 +48,9 @@ internal static class LogSanitizer
             }
         }
 
-        if (options.MaxDetailLength is { } max && text.Length > max)
+        if (options.MaxDetailLength is { } max && text!.Length > max)
         {
-            text = $"{text[..max]}... [truncated {text.Length - max} characters]";
+            text = $"{text.Substring(0, max)}... [truncated {text.Length - max} characters]";
         }
 
         return text;

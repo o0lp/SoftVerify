@@ -4,6 +4,10 @@ All notable changes to Softly are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- Add .NET Standard 2.0 assets so Softly packages can be consumed by .NET Framework 4.6.1 and later.
+
 ## [0.3.2] - 2026-12-17
 
 ### Fixed
